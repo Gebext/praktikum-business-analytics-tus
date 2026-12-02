@@ -1,0 +1,111 @@
+# Praktikum Business Analytics — Prodi S1 Bisnis Digital, Telkom University Surabaya
+
+![Python](https://img.shields.io/badge/Python-3.10%2B-blue?logo=python&logoColor=white)
+![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
+![License](https://img.shields.io/badge/License-MIT-green)
+
+Repository resmi untuk berbagi **modul praktikum, dataset latihan, notebook interaktif, dan template laporan** mata kuliah **Business Analytics** pada **Program Studi S1 Bisnis Digital, Telkom University Surabaya**.
+
+---
+
+## 🎯 Tujuan Pembelajaran
+
+Melalui rangkaian praktikum ini, mahasiswa diharapkan mampu:
+1. Menggunakan **Python** dan **Jupyter Notebook** (atau Google Colab) untuk pengolahan data bisnis.
+2. Melakukan **data cleaning & data wrangling** menggunakan `pandas` dan `numpy`.
+3. Menerapkan **Exploratory Data Analysis (EDA)** serta visualisasi data yang komunikatif menggunakan `matplotlib` dan `seaborn`.
+4. Menghitung dan menganalisis **Key Performance Indicators (KPI)** bisnis digital (seperti *revenue*, *AOV*, *repeat rate*, dan *conversion*).
+5. Membangun model analitik lanjutan seperti **segmentasi pelanggan (RFM & K-Means Clustering)** serta **prediksi bisnis (Regresi & Klasifikasi)** dengan `scikit-learn`.
+6. Menyajikan *business insights* dan rekomendasi strategis berbasis data (*data-driven decision making*).
+
+---
+
+## 📚 Daftar Modul Praktikum
+
+| No | Modul | Folder | Status |
+| :-: | :--- | :--- | :-: |
+| 10 | **Modul 10** | [`modul-10`](./modul/modul-10/) | 📝 Siap diisi |
+
+---
+
+## 📂 Struktur Repository
+
+```text
+praktikum-business-analytics-tus/
+├── README.md                                  # Informasi utama & daftar modul
+├── requirements.txt                           # Daftar library Python praktikum
+├── CONTRIBUTING.md                            # Panduan kontribusi untuk dosen & asisten
+├── LICENSE                                    # Lisensi MIT
+├── docs/
+│   └── panduan-instalasi.md                   # Panduan setup lokal & Google Colab
+├── datasets/
+│   ├── README.md                              # Katalog & kamus data (data dictionary)
+│   └── sample_ecommerce_sales.csv             # Dataset latihan e-commerce
+├── templates/
+│   ├── template_modul.md                      # Template penyusunan modul baru
+│   └── template_laporan_praktikum.ipynb       # Template laporan praktikum mahasiswa
+└── modul/
+    └── modul-10/
+        └── README.md
+```
+
+---
+
+## 🚀 Cara Memulai
+
+### Opsi 1 — Menjalankan di Lokal (Direkomendasikan)
+
+1. **Clone repository ini:**
+   ```bash
+   git clone https://github.com/Gebext/praktikum-business-analytics-tus.git
+   cd praktikum-business-analytics-tus
+   ```
+2. **Buat dan aktifkan virtual environment:**
+   ```bash
+   python -m venv .venv
+   # Windows (PowerShell):
+   .venv\Scripts\Activate.ps1
+   # macOS / Linux:
+   source .venv/bin/activate
+   ```
+3. **Install library yang dibutuhkan:**
+   ```bash
+   pip install -r requirements.txt
+   ```
+4. **Jalankan Jupyter Notebook / VS Code:**
+   ```bash
+   jupyter notebook
+   ```
+
+Panduan instalasi lebih lengkap (termasuk Anaconda & VS Code) dapat dibaca di [`docs/panduan-instalasi.md`](./docs/panduan-instalasi.md).
+
+### Opsi 2 — Menjalankan di Google Colab (Tanpa Instalasi)
+
+1. Buka [Google Colab](https://colab.research.google.com/).
+2. Pilih tab **GitHub**, lalu masukkan URL repository ini.
+3. Pilih file `.ipynb` pada folder `modul/` yang ingin dijalankan.
+
+---
+
+## 📝 Ketentuan Praktikum & Pengumpulan Tugas
+
+- Gunakan [`templates/template_laporan_praktikum.ipynb`](./templates/template_laporan_praktikum.ipynb) sebagai dasar penyusunan laporan praktikum.
+- Format penamaan file pengumpulan: `NIM_NamaLengkap_ModulXX.ipynb` (contoh: `1201230001_BudiSantoso_Modul02.ipynb`).
+- Pastikan seluruh *cell* sudah dijalankan (*Run All*) dan tidak ada *error* sebelum dikumpulkan.
+- Sertakan **interpretasi bisnis** di setiap hasil analisis — kode dan grafik tanpa *insight* bisnis dianggap belum lengkap.
+
+---
+
+## 🤝 Kontribusi
+
+Dosen pengampu maupun asisten praktikum yang ingin menambahkan modul, memperbarui dataset, atau memperbaiki *typo* silakan mengikuti panduan pada [`CONTRIBUTING.md`](./CONTRIBUTING.md).
+
+---
+
+## 📄 Lisensi
+
+Seluruh materi di repository ini dirilis di bawah lisensi [MIT](./LICENSE) untuk keperluan pembelajaran dan pengembangan akademik.
+
+---
+
+*Program Studi S1 Bisnis Digital — Telkom University Surabaya*
