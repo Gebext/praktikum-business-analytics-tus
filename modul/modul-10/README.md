@@ -205,18 +205,14 @@ flowchart LR
 
 | File | Deskripsi |
 | :--- | :--- |
-| [`Exponential_Smoothing_SES_Holt_HoltWinters.ipynb`](./Exponential_Smoothing_SES_Holt_HoltWinters.ipynb) | Notebook praktikum lengkap (12 bagian: konsep, load CSV, dekomposisi, SES manual & otomatis, Holt linear/damped, HW additive/multiplicative, evaluasi sklearn, visualisasi, forecast 2024, dan tips). |
+| [`Exponential_Smoothing_SES_Holt_HoltWinters.ipynb`](./Exponential_Smoothing_SES_Holt_HoltWinters.ipynb) | Notebook praktikum (19 cell kode: load CSV, dekomposisi 2×2, split train–test, SES, Holt linear/damped, HW additive/multiplicative, evaluasi MAE/MSE/RMSE/MAPE/$R^2$ tiap model, visualisasi akhir, & proyeksi 2024). |
 | [`data_penjualan.csv`](./data_penjualan.csv) | Dataset praktikum (`Date,Penjualan`, 72 bulan: Jan 2018 – Des 2023). |
 | [`simulasi_interaktif.html`](./simulasi_interaktif.html) | Simulator interaktif berbasis browser — geser slider $\alpha, \beta, \gamma, \phi$ untuk melihat perubahan bobot eksponensial, kurva prediksi 2023, dan MAPE secara *real-time*. |
 
 ### 🚀 Cara Menjalankan Praktikum
-1. **Google Colab (1 Klik):** Klik tombol **Open in Colab** di bagian atas halaman ini, unduh [`data_penjualan.csv`](./data_penjualan.csv), lalu upload saat menjalankan Cell 3 (`files.upload()`).
+1. **Google Colab (1 Klik):** Klik tombol **Open in Colab** di bagian atas halaman ini, unduh [`data_penjualan.csv`](./data_penjualan.csv), lalu upload ke folder `/content/` pada panel *Files* Colab sebelum menjalankan Cell 2 (`pd.read_csv('/content/data_penjualan.csv')`).
 2. **Lokal (VS Code / Jupyter):**
-   ```bash
-   cd modul/modul-10
-   jupyter notebook Exponential_Smoothing_SES_Holt_HoltWinters.ipynb
-   ```
-   *(File `data_penjualan.csv` sudah berada satu folder dengan notebook sehingga langsung terbaca otomatis).*
+   - Ubah path pada Cell 2 dari `'/content/data_penjualan.csv'` menjadi `'data_penjualan.csv'`, lalu jalankan notebook dari folder `modul/modul-10/`.
 3. **Simulator Interaktif:** Buka langsung [`simulasi_interaktif.html`](./simulasi_interaktif.html) di browser tanpa perlu instalasi Python.
 
 ---
