@@ -4,7 +4,7 @@
 ![Jupyter](https://img.shields.io/badge/Jupyter-Notebook-F37626?logo=jupyter&logoColor=white)
 ![License](https://img.shields.io/badge/License-MIT-green)
 
-Repository resmi untuk berbagi **modul praktikum, dataset latihan, notebook interaktif, dan template laporan** mata kuliah **Business Analytics** pada **Program Studi S1 Bisnis Digital, Telkom University Surabaya**.
+Repository untuk berbagi **modul praktikum, dataset latihan, notebook interaktif, dan template laporan** mata kuliah **Business Analytics** pada **Program Studi S1 Bisnis Digital, Telkom University Surabaya**.
 
 ---
 
