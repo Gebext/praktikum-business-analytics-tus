@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Simulator Interaktif Modul 10 — Exponential Smoothing</title>
+  <title>Simulator Interaktif Modul 10 — Exponential Smoothing (data_penjualan.csv)</title>
   <style>
     :root {
       --bg: #0f172a;
@@ -13,6 +13,7 @@
       --muted: #94a3b8;
       --rose: #fb7185;
       --amber: #f59e0b;
+      --purple: #c084fc;
       --emerald: #34d399;
       --sky: #38bdf8;
     }
@@ -22,19 +23,19 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      padding: 24px;
+      padding: 22px;
     }
-    .container { max-width: 1120px; margin: 0 auto; }
+    .container { max-width: 1160px; margin: 0 auto; }
     header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
       gap: 12px;
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
-    h1 { font-size: 1.45rem; margin: 0 0 4px; }
-    .sub { color: var(--muted); font-size: 0.92rem; margin: 0; }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
     .badge {
       background: rgba(56, 189, 248, 0.14);
       border: 1px solid var(--sky);
@@ -46,56 +47,57 @@
     }
     .grid {
       display: grid;
-      grid-template-columns: 320px 1fr;
+      grid-template-columns: 330px 1fr;
       gap: 18px;
     }
-    @media (max-width: 880px) { .grid { grid-template-columns: 1fr; } }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
     .card {
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 14px;
       padding: 18px;
     }
-    .card h2 { font-size: 1.02rem; margin: 0 0 12px; color: #e2e8f0; }
-    .control { margin-bottom: 16px; }
+    .card h2 { font-size: 1rem; margin: 0 0 12px; color: #e2e8f0; }
+    .control { margin-bottom: 13px; }
     .control label {
       display: flex;
       justify-content: space-between;
-      font-size: 0.88rem;
-      margin-bottom: 6px;
+      font-size: 0.86rem;
+      margin-bottom: 5px;
       color: #cbd5e1;
     }
     .control label span.val { font-weight: 700; color: var(--sky); }
     input[type="range"] { width: 100%; accent-color: var(--sky); cursor: pointer; }
-    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 10px; }
     button {
       background: #0f172a;
       color: var(--text);
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 7px 11px;
       border-radius: 9px;
-      font-size: 0.84rem;
+      font-size: 0.82rem;
       font-weight: 600;
       cursor: pointer;
-      transition: all 0.15s ease;
     }
     button:hover { border-color: var(--sky); }
     button.active { background: #0c4a6e; border-color: var(--sky); color: #e0f2fe; }
     button.play { background: #064e3b; border-color: var(--emerald); color: #d1fae5; }
     .metrics {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(4, 1fr);
       gap: 10px;
       margin-top: 14px;
     }
+    @media (max-width: 680px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
     .metric-box {
       background: #0f172a;
       border: 1px solid var(--border);
       border-radius: 10px;
       padding: 10px 12px;
     }
-    .metric-box .m-name { font-size: 0.76rem; color: var(--muted); }
-    .metric-box .m-val { font-size: 1.15rem; font-weight: 700; margin-top: 3px; }
+    .metric-box .m-name { font-size: 0.74rem; color: var(--muted); }
+    .metric-box .m-val { font-size: 1.08rem; font-weight: 700; margin-top: 3px; }
+    .metric-box .m-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
     .legend {
       display: flex;
       flex-wrap: wrap;
@@ -107,7 +109,7 @@
     .legend-item { display: flex; align-items: center; gap: 6px; }
     .dot { width: 11px; height: 11px; border-radius: 50%; display: inline-block; }
     svg { width: 100%; height: auto; display: block; }
-    .note { font-size: 0.8rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
+    .note { font-size: 0.78rem; color: var(--muted); margin-top: 10px; line-height: 1.5; }
   </style>
 </head>
 <body>
@@ -117,11 +119,10 @@
         <h1>Simulator Interaktif — Exponential Smoothing (Modul 10)</h1>
         <p class="sub">Praktikum Business Analytics • Program Studi S1 Bisnis Digital, Telkom University Surabaya</p>
       </div>
-      <span class="badge">Dataset: 36 Bulan Penjualan E-Commerce</span>
+      <span class="badge">data_penjualan.csv • 72 Bulan (2018–2023)</span>
     </header>
 
     <div class="grid">
-      <!-- Controls Panel -->
       <div class="card">
         <h2>Parameter Smoothing</h2>
         <div class="control">
@@ -129,58 +130,71 @@
           <input type="range" id="alpha" min="0.05" max="0.95" step="0.05" value="0.30" />
         </div>
         <div class="control">
-          <label><span>β (Trend — Holt &amp; Holt-Winters)</span><span class="val" id="valBeta">0.15</span></label>
-          <input type="range" id="beta" min="0.05" max="0.90" step="0.05" value="0.15" />
+          <label><span>β (Trend — Holt &amp; HW)</span><span class="val" id="valBeta">0.15</span></label>
+          <input type="range" id="beta" min="0.00" max="0.90" step="0.05" value="0.15" />
         </div>
         <div class="control">
-          <label><span>γ (Seasonality — Holt-Winters)</span><span class="val" id="valGamma">0.35</span></label>
-          <input type="range" id="gamma" min="0.05" max="0.95" step="0.05" value="0.35" />
+          <label><span>γ (Seasonal — Holt-Winters)</span><span class="val" id="valGamma">0.10</span></label>
+          <input type="range" id="gamma" min="0.00" max="0.95" step="0.05" value="0.10" />
+        </div>
+        <div class="control">
+          <label><span>φ (Damping — Holt Damped)</span><span class="val" id="valPhi">0.80</span></label>
+          <input type="range" id="phi" min="0.50" max="1.00" step="0.05" value="0.80" />
         </div>
 
-        <h2>Pilih Model</h2>
+        <h2>Tampilkan Model</h2>
         <div class="btn-row" id="modeBtns">
-          <button data-mode="all" class="active">Bandingkan Semua</button>
+          <button data-mode="all" class="active">Semua</button>
           <button data-mode="ses">SES</button>
-          <button data-mode="holt">Holt</button>
-          <button data-mode="hw">Holt-Winters</button>
+          <button data-mode="holt">Holt Damped</button>
+          <button data-mode="hwa">HW Add</button>
+          <button data-mode="hwm">HW Mul</button>
         </div>
 
         <div class="btn-row">
           <button id="btnPlay" class="play">▶ Animasi Sweep α</button>
-          <button id="btnReset">↺ Reset Default</button>
+          <button id="btnReset">↺ Reset</button>
         </div>
 
-        <h2 style="margin-top: 20px;">Peluruhan Bobot (wₖ = α(1−α)ᵏ⁻¹)</h2>
-        <svg id="weightsSvg" viewBox="0 0 280 120"></svg>
+        <h2 style="margin-top: 18px;">Peluruhan Bobot wₖ = α(1−α)ᵏ</h2>
+        <svg id="weightsSvg" viewBox="0 0 280 116"></svg>
         <p class="note">
-          Perhatikan: saat <strong>α</strong> digeser mendekati 1, bobot terkonsentrasi di periode terakhir (<code>t-1</code>).
-          Prinsip Exponential Smoothing: <em>tidak menganggap semua data masa lalu sama pentingnya</em>.
+          Train: 60 bulan (2018–2022) • Test: 12 bulan (2023). Bandingkan langsung bagaimana <strong>HW Multiplicative</strong>
+          menangkap amplitudo musiman yang ikut membesar seiring tren naik.
         </p>
       </div>
 
-      <!-- Chart & Metrics Panel -->
       <div class="card">
-        <h2>Visualisasi Aktual (Train 2024–2025, Test 2026) &amp; Prediksi</h2>
-        <svg id="mainChart" viewBox="0 0 740 340"></svg>
+        <h2>Aktual vs Prediksi Periode Test 2023 (24 Bulan Terakhir: 2022–2023)</h2>
+        <svg id="mainChart" viewBox="0 0 740 350"></svg>
         <div class="legend">
-          <span class="legend-item"><i class="dot" style="background:#cbd5e1"></i>Aktual (Rp Juta)</span>
-          <span class="legend-item"><i class="dot" style="background:var(--rose)"></i>SES (Level)</span>
-          <span class="legend-item"><i class="dot" style="background:var(--amber)"></i>Holt (Level + Trend)</span>
-          <span class="legend-item"><i class="dot" style="background:var(--emerald)"></i>Holt-Winters (+ Seasonality)</span>
+          <span class="legend-item"><i class="dot" style="background:#cbd5e1"></i>Aktual (`Penjualan`)</span>
+          <span class="legend-item"><i class="dot" style="background:var(--rose)"></i>SES</span>
+          <span class="legend-item"><i class="dot" style="background:var(--amber)"></i>Holt (Damped)</span>
+          <span class="legend-item"><i class="dot" style="background:var(--purple)"></i>Holt-Winters Add</span>
+          <span class="legend-item"><i class="dot" style="background:var(--emerald)"></i>Holt-Winters Mul</span>
         </div>
 
         <div class="metrics">
           <div class="metric-box">
-            <div class="m-name">MAPE — SES (Level)</div>
+            <div class="m-name">SES (Level)</div>
             <div class="m-val" id="mapeSes" style="color:var(--rose)">-</div>
+            <div class="m-sub" id="rmseSes">RMSE: -</div>
           </div>
           <div class="metric-box">
-            <div class="m-name">MAPE — Holt (Double)</div>
+            <div class="m-name">Holt (Damped)</div>
             <div class="m-val" id="mapeHolt" style="color:var(--amber)">-</div>
+            <div class="m-sub" id="rmseHolt">RMSE: -</div>
           </div>
           <div class="metric-box">
-            <div class="m-name">MAPE — Holt-Winters (Triple)</div>
-            <div class="m-val" id="mapeHw" style="color:var(--emerald)">-</div>
+            <div class="m-name">Holt-Winters Add</div>
+            <div class="m-val" id="mapeHwa" style="color:var(--purple)">-</div>
+            <div class="m-sub" id="rmseHwa">RMSE: -</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-name">Holt-Winters Mul</div>
+            <div class="m-val" id="mapeHwm" style="color:var(--emerald)">-</div>
+            <div class="m-sub" id="rmseHwm">RMSE: -</div>
           </div>
         </div>
       </div>
@@ -188,56 +202,82 @@
   </div>
 
   <script>
+    // Exact 72-month data_penjualan.csv (2018-01 to 2023-12)
     const data = [
-      103.4,105.0,135.0,144.5,120.9,138.4,133.8,132.8,136.2,151.4,172.0,189.2,
-      135.3,148.5,169.9,181.3,157.4,175.9,178.2,165.4,177.7,183.9,216.1,221.5,
-      178.5,180.1,207.8,210.8,202.2,209.0,214.3,202.9,215.8,221.7,253.7,258.2
+      85.16,92.09,107.57,123.55,126.26,131.04,137.17,127.53,113.03,107.42,96.82,95.76,
+      104.1,106.79,122.31,141.8,151.41,162.03,155.26,145.01,144.54,125.75,118.68,111.13,
+      120.91,136.69,148.83,172.14,181.32,188.4,184.52,184.27,162.4,143.83,141.43,131.15,
+      143.89,150.2,172.35,198.02,214.95,219.04,214.5,201.85,180.31,166.59,156.03,159.47,
+      164.39,172.79,203.18,222.29,237.55,249.6,247.13,232.99,206.64,189.64,178.94,178.35,
+      181.06,200.9,221.69,245.64,271.77,281.37,270.76,259.48,235.22,209.7,198.79,199.81
     ];
-    const train = data.slice(0, 24);
-    const test = data.slice(24);
+    const train = data.slice(0, 60);
+    const test = data.slice(60);
     let mode = 'all';
     let animTimer = null;
 
-    function calcSES(series, alpha, h) {
-      let level = series[0];
-      for (let i = 1; i < series.length; i++) level = alpha * series[i - 1] + (1 - alpha) * level;
-      const next = alpha * series[series.length - 1] + (1 - alpha) * level;
-      return Array.from({ length: h }, () => next);
+    function calcSES(s, alpha, h) {
+      let l = s[0];
+      for (let i = 1; i < s.length; i++) l = alpha * s[i] + (1 - alpha) * l;
+      return Array(h).fill(l);
     }
 
-    function calcHolt(series, alpha, beta, h) {
-      let level = series[0];
-      let trend = (series[12] - series[0]) / 12;
-      for (let i = 1; i < series.length; i++) {
-        const prevL = level;
-        level = alpha * series[i] + (1 - alpha) * (prevL + trend);
-        trend = beta * (level - prevL) + (1 - beta) * trend;
+    function calcHoltDamped(s, alpha, beta, phi, h) {
+      let l = s[0], b = (s[12] - s[0]) / 12;
+      for (let i = 1; i < s.length; i++) {
+        const pl = l;
+        l = alpha * s[i] + (1 - alpha) * (pl + phi * b);
+        b = beta * (l - pl) + (1 - beta) * phi * b;
       }
-      return Array.from({ length: h }, (_, k) => level + (k + 1) * trend);
+      const out = [];
+      let pSum = 0;
+      for (let k = 1; k <= h; k++) { pSum += Math.pow(phi, k); out.push(l + pSum * b); }
+      return out;
     }
 
-    function calcHW(series, m, alpha, beta, gamma, h) {
-      const mean1 = series.slice(0, m).reduce((a, b) => a + b, 0) / m;
-      const mean2 = series.slice(m, 2 * m).reduce((a, b) => a + b, 0) / m;
-      let trend = (mean2 - mean1) / m;
-      let level = mean1 - ((m - 1) / 2) * trend;
-      const rawS = Array.from({ length: m }, (_, i) => ((series[i] - (level + i * trend)) + (series[i + m] - (level + (i + m) * trend))) / 2);
-      const sMean = rawS.reduce((a, b) => a + b, 0) / m;
-      const seasonals = rawS.map(s => s - sMean);
-      for (let t = 0; t < series.length; t++) {
-        const sIdx = t % m;
-        const prevL = level;
-        level = alpha * (series[t] - seasonals[sIdx]) + (1 - alpha) * (prevL + trend);
-        trend = beta * (level - prevL) + (1 - beta) * trend;
-        seasonals[sIdx] = gamma * (series[t] - level) + (1 - gamma) * seasonals[sIdx];
+    function calcHW(s, m, alpha, beta, gamma, h, mult) {
+      const means = [];
+      for (let yr = 0; yr < 5; yr++) means.push(s.slice(yr * m, (yr + 1) * m).reduce((a, b) => a + b, 0) / m);
+      let b = (means[4] - means[0]) / (4 * m);
+      let l = means[0] - ((m - 1) / 2) * b;
+      const seas = Array.from({ length: m }, (_, i) => {
+        let sum = 0;
+        for (let yr = 0; yr < 5; yr++) {
+          const base = l + (yr * m + i) * b;
+          sum += mult ? (s[yr * m + i] / base) : (s[yr * m + i] - base);
+        }
+        return sum / 5;
+      });
+      const sm = seas.reduce((a, c) => a + c, 0) / m;
+      for (let i = 0; i < m; i++) seas[i] = mult ? seas[i] / sm : seas[i] - sm;
+
+      for (let t = 0; t < s.length; t++) {
+        const si = t % m, pl = l;
+        l = mult
+          ? alpha * (s[t] / seas[si]) + (1 - alpha) * (pl + b)
+          : alpha * (s[t] - seas[si]) + (1 - alpha) * (pl + b);
+        b = beta * (l - pl) + (1 - beta) * b;
+        seas[si] = mult
+          ? gamma * (s[t] / l) + (1 - gamma) * seas[si]
+          : gamma * (s[t] - l) + (1 - gamma) * seas[si];
       }
-      return Array.from({ length: h }, (_, k) => level + (k + 1) * trend + seasonals[(series.length + k) % m]);
+      return Array.from({ length: h }, (_, k) => {
+        const si = (s.length + k) % m;
+        return mult ? (l + (k + 1) * b) * seas[si] : (l + (k + 1) * b) + seas[si];
+      });
     }
 
-    function mape(actual, pred) {
-      let sum = 0;
-      for (let i = 0; i < actual.length; i++) sum += Math.abs((actual[i] - pred[i]) / actual[i]);
-      return ((sum / actual.length) * 100).toFixed(2) + '%';
+    function evalMetrics(actual, pred) {
+      let mape = 0, mse = 0;
+      for (let i = 0; i < actual.length; i++) {
+        const e = actual[i] - pred[i];
+        mse += e * e;
+        mape += Math.abs(e / actual[i]);
+      }
+      return {
+        mape: ((mape / actual.length) * 100).toFixed(2) + '%',
+        rmse: Math.sqrt(mse / actual.length).toFixed(2)
+      };
     }
 
     function pathD(pts) {
@@ -248,60 +288,75 @@
       const alpha = parseFloat(document.getElementById('alpha').value);
       const beta = parseFloat(document.getElementById('beta').value);
       const gamma = parseFloat(document.getElementById('gamma').value);
+      const phi = parseFloat(document.getElementById('phi').value);
       document.getElementById('valAlpha').textContent = alpha.toFixed(2);
       document.getElementById('valBeta').textContent = beta.toFixed(2);
       document.getElementById('valGamma').textContent = gamma.toFixed(2);
+      document.getElementById('valPhi').textContent = phi.toFixed(2);
 
       const fcSes = calcSES(train, alpha, 12);
-      const fcHolt = calcHolt(train, alpha, beta, 12);
-      const fcHw = calcHW(train, 12, alpha, beta, gamma, 12);
+      const fcHolt = calcHoltDamped(train, alpha, beta, phi, 12);
+      const fcHwa = calcHW(train, 12, alpha, beta, gamma, 12, false);
+      const fcHwm = calcHW(train, 12, alpha, beta, gamma, 12, true);
 
-      document.getElementById('mapeSes').textContent = mape(test, fcSes);
-      document.getElementById('mapeHolt').textContent = mape(test, fcHolt);
-      document.getElementById('mapeHw').textContent = mape(test, fcHw);
+      const mSes = evalMetrics(test, fcSes);
+      const mHolt = evalMetrics(test, fcHolt);
+      const mHwa = evalMetrics(test, fcHwa);
+      const mHwm = evalMetrics(test, fcHwm);
 
-      // Render main chart
-      const W = 740, H = 340, padL = 54, padR = 18, padT = 20, padB = 34;
+      document.getElementById('mapeSes').textContent = mSes.mape;
+      document.getElementById('rmseSes').textContent = 'RMSE: ' + mSes.rmse;
+      document.getElementById('mapeHolt').textContent = mHolt.mape;
+      document.getElementById('rmseHolt').textContent = 'RMSE: ' + mHolt.rmse;
+      document.getElementById('mapeHwa').textContent = mHwa.mape;
+      document.getElementById('rmseHwa').textContent = 'RMSE: ' + mHwa.rmse;
+      document.getElementById('mapeHwm').textContent = mHwm.mape;
+      document.getElementById('rmseHwm').textContent = 'RMSE: ' + mHwm.rmse;
+
+      // Render 24 months (2022 Train + 2023 Test)
+      const view24 = data.slice(48);
+      const W = 740, H = 350, padL = 48, padR = 18, padT = 20, padB = 34;
       const cw = W - padL - padR, ch = H - padT - padB;
-      const minY = 90, maxY = 285;
-      const xOf = i => padL + (i / (data.length - 1)) * cw;
+      const minY = 140, maxY = 300;
+      const xOf = i => padL + (i / 23) * cw;
       const yOf = v => padT + ch - ((v - minY) / (maxY - minY)) * ch;
 
       let svg = '';
-      // Test zone background
-      const splitX = xOf(23);
+      const splitX = xOf(11);
       svg += `<rect x="${splitX}" y="${padT}" width="${padL + cw - splitX}" height="${ch}" fill="#0f172a" opacity="0.55"/>`;
       svg += `<line x1="${splitX}" y1="${padT}" x2="${splitX}" y2="${padT + ch}" stroke="#475569" stroke-dasharray="4 4"/>`;
+      svg += `<text x="${splitX - 8}" y="${padT + 14}" text-anchor="end" fill="#94a3b8" font-size="10.5">Train (2022)</text>`;
+      svg += `<text x="${splitX + 8}" y="${padT + 14}" fill="#38bdf8" font-size="10.5">Test (2023)</text>`;
 
-      // Grid
-      [100, 150, 200, 250].forEach(v => {
+      [160, 200, 240, 280].forEach(v => {
         const y = yOf(v);
         svg += `<line x1="${padL}" y1="${y}" x2="${padL + cw}" y2="${y}" stroke="#334155" stroke-dasharray="3 4"/>`;
-        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11">Rp ${v}</text>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" fill="#94a3b8" font-size="11">${v}</text>`;
       });
 
-      // X labels
-      [[0,'Jan 24'],[11,'Des 24'],[23,'Des 25'],[34,'Nov 26 (11.11)'],[35,'Des 26']].forEach(([i, lbl]) => {
-        svg += `<text x="${xOf(i)}" y="${H - 10}" text-anchor="middle" fill="#94a3b8" font-size="11">${lbl}</text>`;
+      [[0,'Jan 22'],[5,'Jun 22'],[11,'Des 22'],[17,'Jun 23'],[23,'Des 23']].forEach(([i, lbl], idx, arr) => {
+        svg += `<text x="${xOf(i)}" y="${H - 10}" text-anchor="${idx === arr.length - 1 ? 'end' : 'middle'}" fill="#94a3b8" font-size="11">${lbl}</text>`;
       });
 
-      // Actual
-      const actPts = data.map((v, i) => [xOf(i), yOf(v)]);
-      svg += `<path d="${pathD(actPts)}" fill="none" stroke="#cbd5e1" stroke-width="2.2"/>`;
+      const actPts = view24.map((v, i) => [xOf(i), yOf(v)]);
+      svg += `<path d="${pathD(actPts)}" fill="none" stroke="#cbd5e1" stroke-width="2.5"/>`;
 
       if (mode === 'all' || mode === 'ses') {
-        const pts = [[xOf(23), yOf(data[23])], ...fcSes.map((v, i) => [xOf(24 + i), yOf(v)])];
-        svg += `<path d="${pathD(pts)}" fill="none" stroke="#fb7185" stroke-width="2.8" stroke-dasharray="6 4"/>`;
+        const pts = [[xOf(11), yOf(view24[11])], ...fcSes.map((v, i) => [xOf(12 + i), yOf(v)])];
+        svg += `<path d="${pathD(pts)}" fill="none" stroke="#fb7185" stroke-width="2.6" stroke-dasharray="6 4"/>`;
       }
       if (mode === 'all' || mode === 'holt') {
-        const pts = [[xOf(23), yOf(data[23])], ...fcHolt.map((v, i) => [xOf(24 + i), yOf(v)])];
-        svg += `<path d="${pathD(pts)}" fill="none" stroke="#f59e0b" stroke-width="2.8"/>`;
+        const pts = [[xOf(11), yOf(view24[11])], ...fcHolt.map((v, i) => [xOf(12 + i), yOf(v)])];
+        svg += `<path d="${pathD(pts)}" fill="none" stroke="#f59e0b" stroke-width="2.6" stroke-dasharray="4 3"/>`;
       }
-      if (mode === 'all' || mode === 'hw') {
-        const pts = [[xOf(23), yOf(data[23])], ...fcHw.map((v, i) => [xOf(24 + i), yOf(v)])];
+      if (mode === 'all' || mode === 'hwa') {
+        const pts = [[xOf(11), yOf(view24[11])], ...fcHwa.map((v, i) => [xOf(12 + i), yOf(v)])];
+        svg += `<path d="${pathD(pts)}" fill="none" stroke="#c084fc" stroke-width="2.8"/>`;
+      }
+      if (mode === 'all' || mode === 'hwm') {
+        const pts = [[xOf(11), yOf(view24[11])], ...fcHwm.map((v, i) => [xOf(12 + i), yOf(v)])];
         svg += `<path d="${pathD(pts)}" fill="none" stroke="#34d399" stroke-width="3.2"/>`;
       }
-
       document.getElementById('mainChart').innerHTML = svg;
 
       // Render weight decay bars
@@ -309,17 +364,17 @@
       const barW = 28;
       for (let k = 0; k < 7; k++) {
         const w = alpha * Math.pow(1 - alpha, k);
-        const bh = Math.max(2, w * 92);
+        const bh = Math.max(2, w * 90);
         const bx = 10 + k * 38;
-        const by = 98 - bh;
+        const by = 96 - bh;
         wSvg += `<rect x="${bx}" y="${by.toFixed(1)}" width="${barW}" height="${bh.toFixed(1)}" rx="4" fill="${k === 0 ? '#38bdf8' : '#0ea5e9'}" opacity="${(1 - k * 0.1).toFixed(2)}"/>`;
         wSvg += `<text x="${bx + barW / 2}" y="${(by - 4).toFixed(1)}" text-anchor="middle" fill="#e2e8f0" font-size="9.5">${(w * 100).toFixed(0)}%</text>`;
-        wSvg += `<text x="${bx + barW / 2}" y="113" text-anchor="middle" fill="#94a3b8" font-size="10">t-${k + 1}</text>`;
+        wSvg += `<text x="${bx + barW / 2}" y="110" text-anchor="middle" fill="#94a3b8" font-size="10">t-${k + 1}</text>`;
       }
       document.getElementById('weightsSvg').innerHTML = wSvg;
     }
 
-    ['alpha', 'beta', 'gamma'].forEach(id => document.getElementById(id).addEventListener('input', render));
+    ['alpha', 'beta', 'gamma', 'phi'].forEach(id => document.getElementById(id).addEventListener('input', render));
     document.querySelectorAll('#modeBtns button').forEach(btn => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#modeBtns button').forEach(b => b.classList.remove('active'));
@@ -342,7 +397,7 @@
         a = a >= 0.95 ? 0.05 : +(a + 0.05).toFixed(2);
         document.getElementById('alpha').value = a;
         render();
-      }, 280);
+      }, 260);
     });
 
     document.getElementById('btnReset').addEventListener('click', () => {
@@ -353,7 +408,8 @@
       }
       document.getElementById('alpha').value = 0.30;
       document.getElementById('beta').value = 0.15;
-      document.getElementById('gamma').value = 0.35;
+      document.getElementById('gamma').value = 0.10;
+      document.getElementById('phi').value = 0.80;
       render();
     });
 

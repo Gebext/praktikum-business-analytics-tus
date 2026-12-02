@@ -27,14 +27,11 @@ Dataset transaksi penjualan sintetis sebuah toko ritel *e-commerce* digital di I
 
 ---
 
-## 2. `penjualan_bulanan_ecommerce.csv`
+## 2. `data_penjualan.csv`
 
-Dataset *time series* bulanan (36 bulan, Januari 2024 – Desember 2026) yang dirancang khusus untuk **Modul 10 — Time Series Forecasting (Exponential Smoothing)**. Dataset ini memiliki komponen **Level**, **Trend naik**, **Seasonality** (lonjakan periode Ramadan/Lebaran dan promo **tanggal kembar 11.11 & 12.12**), serta **Noise** realistis.
+Dataset *time series* bulanan (72 bulan, Januari 2018 – Desember 2023) yang digunakan pada **Modul 10 — Time Series Forecasting: Exponential Smoothing** (tersedia juga langsung di [`modul/modul-10/data_penjualan.csv`](../modul/modul-10/data_penjualan.csv)). Dataset ini memiliki pola **Trend naik** dan **Seasonality Multiplicative** dengan siklus tahunan (`period = 12`).
 
 | Kolom | Tipe Data | Deskripsi |
 | :--- | :--- | :--- |
-| `tanggal` | `date` (`YYYY-MM-DD`) | Tanggal awal bulan (frekuensi bulanan `MS`) |
-| `bulan` | `string` (`YYYY-MM`) | Label periode bulan |
-| `penjualan_juta` | `float` | Total penjualan bulanan dalam satuan **Rp Juta** |
-| `jumlah_transaksi` | `integer` | Estimasi jumlah transaksi/pesanan pada bulan tersebut |
-| `promo_tanggal_kembar_besar` | `string` | Penanda bulan puncak promo tanggal kembar 11.11 / 12.12 (`Ya` / `Tidak`) |
+| `Date` | `date` (`YYYY-MM-DD`) | Tanggal awal bulan (frekuensi bulanan `MS`) |
+| `Penjualan` | `float` | Nilai penjualan bulanan (`85.16` s.d. `281.37`) |

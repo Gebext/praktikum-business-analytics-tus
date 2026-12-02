@@ -2,8 +2,8 @@
 
 ![Modul](https://img.shields.io/badge/Modul-10-E11D48?style=flat-square)
 ![Topik](https://img.shields.io/badge/Topik-Time%20Series%20Forecasting-2563EB?style=flat-square)
-![Metode](https://img.shields.io/badge/Metode-Exponential%20Smoothing-10B981?style=flat-square)
-![Tools](https://img.shields.io/badge/Python-Pandas%20%7C%20Statsmodels%20%7C%20Matplotlib-F59E0B?style=flat-square)
+![Metode](https://img.shields.io/badge/Metode-SES%20%7C%20Holt%20%7C%20Holt--Winters-10B981?style=flat-square)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Gebext/praktikum-business-analytics-tus/blob/main/modul/modul-10/Exponential_Smoothing_SES_Holt_HoltWinters.ipynb)
 
 > **Program Studi S1 Bisnis Digital — Telkom University Surabaya**  
 > Mata Kuliah: **Praktikum Business Analytics**
@@ -14,16 +14,16 @@
 
 Setelah menyelesaikan Modul 10 ini, mahasiswa mampu:
 1. Memahami konsep **Forecasting** dan karakteristik data **Time Series** dalam konteks bisnis digital.
-2. Mengidentifikasi **4 pola utama Time Series** (*Trend*, *Seasonality*, *Noise*, dan *Level*) secara visual maupun melalui dekomposisi data.
-3. Memahami prinsip **Exponential Smoothing** (*bobot eksponensial yang lebih besar pada data terbaru*).
-4. Memilih dan mengimplementasikan metode **Simple Exponential Smoothing (SES)**, **Holt's Linear Trend (Double)**, dan **Holt-Winters (Triple)** menggunakan Python (`statsmodels`).
-5. Mengevaluasi akurasi prediksi menggunakan **MAE**, **RMSE**, dan **MAPE**, lalu menerjemahkannya menjadi rekomendasi keputusan bisnis (stok, promo tanggal kembar, dan anggaran).
+2. Mengidentifikasi **4 pola utama Time Series** (*Trend*, *Seasonality*, *Noise*, dan *Level*) serta membedakan *seasonal additive* vs *multiplicative* melalui `seasonal_decompose`.
+3. Memahami prinsip **Exponential Smoothing** (*bobot eksponensial yang lebih besar pada data terbaru*) dan menghitung **SES secara manual** maupun otomatis via `statsmodels`.
+4. Membangun dan membandingkan 5 variasi model: **SES**, **Holt (Linear)**, **Holt (Damped)**, **Holt-Winters Additive**, dan **Holt-Winters Multiplicative**.
+5. Mengevaluasi model menggunakan `scikit-learn` (**MAE, MSE, RMSE, MAPE, $R^2$**) dan melakukan *forecasting* 12 bulan ke depan menggunakan model terbaik.
 
 ---
 
 ## 🧠 Peta Konsep Modul 10
 
-Diagram alur berikut merangkum keterkaitan antara **Forecasting**, **Time Series**, **4 Pola Data**, dan **Exponential Smoothing** hingga pemilihan model peramalan yang tepat:
+Diagram alur berikut merangkum keterkaitan antara **Forecasting**, **Time Series**, **4 Pola Data**, dan **Exponential Smoothing** hingga pemilihan model yang tepat:
 
 ```mermaid
 flowchart TD
@@ -37,7 +37,7 @@ flowchart TD
     %% Cabang 2: Time Series
     ROOT --> TS["Time Series"]
     TS --> TS_DEF["Data yang dikumpulkan<br/>berdasarkan urutan waktu"]
-    TS_DEF --> POLA["4 Pola pada Time Series:<br/>1. Trend (arah naik/turun)<br/>2. Seasonality (pola berulang, mis. tanggal kembar)<br/>3. Noise (perubahan acak)<br/>4. Level (titik tengah aktual)"]
+    TS_DEF --> POLA["4 Pola pada Time Series:<br/>1. Trend (arah naik/turun)<br/>2. Seasonality (pola berulang, mis. tanggal kembar/tahunan)<br/>3. Noise (perubahan acak)<br/>4. Level (titik tengah aktual)"]
 
     %% Cabang 3: Exponential Smoothing
     ROOT --> ES["Exponential Smoothing"]
@@ -48,9 +48,9 @@ flowchart TD
     POLA --> MATCH{"Sesuaikan Pola Time Series<br/>dengan Varian Exponential Smoothing"}
     ES_KEY --> MATCH
 
-    MATCH -->|"Hanya Level"| M1["Simple Exponential Smoothing (SES)<br/>Parameter: α"]
-    MATCH -->|"Level + Trend"| M2["Holt's Double Exponential Smoothing<br/>Parameter: α, β"]
-    MATCH -->|"Level + Trend + Seasonality"| M3["Holt-Winters Triple Exponential Smoothing<br/>Parameter: α, β, γ"]
+    MATCH -->|"Hanya Level"| M1["SES (Simple Exponential Smoothing)<br/>Parameter: α"]
+    MATCH -->|"Level + Trend"| M2["Holt / HES (Double Exponential Smoothing)<br/>Parameter: α, β (+ φ jika damped)"]
+    MATCH -->|"Level + Trend + Seasonal"| M3["Holt-Winters (Triple Exponential Smoothing)<br/>Parameter: α, β, γ (Add / Mul)"]
 
     style ROOT fill:#0F172A,stroke:#38BDF8,stroke-width:2px,color:#F8FAFC
     style GOAL fill:#1E3A8A,stroke:#60A5FA,color:#EFF6FF
@@ -61,11 +61,11 @@ flowchart TD
 
 ---
 
-## 1. Apa itu Time Series Forecasting?
+## 1. Konsep Time Series & Forecasting
 
-- **Forecasting** adalah proses memprediksi nilai yang akan terjadi pada masa depan berdasarkan pola data historis.
-- **Time Series** adalah kumpulan data yang dicatat secara berurutan berdasarkan indeks waktu (harian, mingguan, bulanan, atau tahunan).
-- **Pertanyaan bisnis utama (*goal*):** *"Kalau penjualan sebelumnya seperti ini, kira-kira berapa penjualan bulan depan?"*
+- **Forecasting:** memprediksi nilai yang akan terjadi pada masa depan berdasarkan pola data historis.
+- **Time Series:** data yang dicatat **berurutan menurut waktu** dengan interval tetap (harian, bulanan, kuartalan, dst.).
+- Pada praktikum ini kita menggunakan dataset [`data_penjualan.csv`](./data_penjualan.csv) yang berisi **72 data bulanan (`2018-01-01` s/d `2023-12-01`)** untuk memproyeksikan penjualan **12 bulan ke depan (2024)**.
 
 <p align="center">
   <img src="./assets/01_konsep_forecasting_timeseries.svg" alt="Animasi Konsep Time Series Forecasting" width="100%"/>
@@ -75,116 +75,121 @@ flowchart TD
 
 ## 2. Empat Pola Utama pada Data Time Series
 
-Sebelum memilih model *forecasting*, seorang *business analyst* wajib mengenali 4 komponen pembentuk data *time series*:
+Sebelum memilih metode, kita melihat pola data melalui plot dan `seasonal_decompose(y, model="multiplicative", period=12)`:
 
 <p align="center">
   <img src="./assets/02_empat_pola_timeseries.svg" alt="Animasi 4 Pola Time Series" width="100%"/>
 </p>
 
-| No | Komponen | Definisi | Contoh Kasus Bisnis Digital |
+| No | Komponen | Definisi | Pengamatan pada `data_penjualan.csv` |
 | :-: | :--- | :--- | :--- |
-| **1** | **Trend ($T_t$)** | Kecenderungan arah penjualan dalam jangka panjang (naik, turun, atau stagnan). | Pertumbuhan pengguna aktif & omzet bulanan toko *e-commerce* selama 3 tahun terakhir. |
-| **2** | **Seasonality ($S_t$)** | Pola fluktuasi yang berulang pada interval waktu tetap (mingguan, bulanan, tahunan). | Lonjakan pesanan setiap **tanggal kembar** (10.10, **11.11**, **12.12 Harbolnas**), *payday*, atau menjelang Ramadan/Lebaran. |
-| **3** | **Noise / Residual ($\varepsilon_t$)** | Perubahan acak tidak terduga yang sulit diprediksi oleh model. | Lonjakan sesaat karena satu konten tiba-tiba viral atau gangguan server *payment gateway*. |
-| **4** | **Level ($L_t$)** | Titik tengah (*baseline*) aktual dari data pada suatu waktu setelah efek musiman dan acak dibersihkan. | Rata-rata dasar penjualan normal di luar efek promo musiman dan fluktuasi acak. |
-
-Secara matematis, data aktual $y_t$ dapat didekomposisi ke dalam dua bentuk:
-- **Model Aditif** *(besar lonjakan musiman relatif konstan)*:
-  $$y_t = L_t + T_t + S_t + \varepsilon_t$$
-- **Model Multiplikatif** *(besar lonjakan musiman makin melebar seiring naiknya tren)*:
-  $$y_t = L_t \times T_t \times S_t \times \varepsilon_t$$
+| **1** | **Trend ($b_t$)** | Kecenderungan arah penjualan jangka panjang (naik/turun). | Penjualan naik konsisten dari ~85 (2018) hingga ~281 (2023). |
+| **2** | **Seasonality ($s_t$)** | Pola berulang dengan periode tetap (misal tanggal kembar atau siklus tahunan). | Pola berulang tiap **12 bulan** (puncak di Juni–Juli, lembah di Des–Jan) dengan amplitudo yang ikut membesar → **multiplicative**. |
+| **3** | **Noise / Residual ($\varepsilon_t$)** | Fluktuasi acak yang tidak bisa dijelaskan pola utama. | Acak di sekitar `1.0` (model *multiplicative*) atau `0` (model *additive*). |
+| **4** | **Level ($\ell_t$)** | Titik tengah (*baseline*) aktual data setelah efek musiman dan acak dibersihkan. | Nilai rata-rata dasar penjualan yang terus bergeser naik setiap tahun. |
 
 ---
 
 ## 3. Prinsip Kerja Exponential Smoothing
 
-**Exponential Smoothing** adalah metode peramalan yang menggunakan seluruh data historis, tetapi **tidak menganggap semua data masa lalu sama pentingnya** — data terbaru mendapatkan bobot paling besar, dan bobot tersebut **meluruh secara eksponensial** untuk periode yang semakin lampau.
+**Exponential Smoothing** membuat forecast dari **rata-rata tertimbang** data masa lalu, dengan prinsip utama: **tidak menganggap semua data masa lalu sama pentingnya** — data terbaru mendapat bobot paling besar dan meluruh secara eksponensial untuk periode yang semakin lama:
+
+$$w_k = \alpha (1 - \alpha)^k, \quad 0 < \alpha \le 1$$
+
+Contoh pada $\alpha = 0.5$: bobotnya $0.5 \rightarrow 0.25 \rightarrow 0.125 \rightarrow 0.0625 \rightarrow \dots$
 
 <p align="center">
   <img src="./assets/03_bobot_exponential_smoothing.svg" alt="Animasi Peluruhan Bobot Exponential Smoothing" width="100%"/>
 </p>
 
-### Rumus Dasar Simple Exponential Smoothing (SES)
-
-$$\hat{y}_{t+1} = \alpha \cdot y_t + (1 - \alpha) \cdot \hat{y}_t$$
-
-Jika dijabarkan ke belakang, setiap observasi masa lalu $y_{t-k}$ memperoleh bobot:
-
-$$w_k = \alpha (1 - \alpha)^k, \quad \text{dengan } 0 < \alpha \le 1$$
-
-- **$\alpha$ kecil (misal `0.1 – 0.3`)**: kurva lebih halus (*smooth*), bobot tersebar ke banyak periode sebelumnya, cocok untuk data dengan banyak *noise*.
-- **$\alpha$ besar (misal `0.7 – 0.9`)**: kurva sangat responsif terhadap perubahan data terbaru, cocok ketika pola bisnis berubah cepat.
+- Nilai parameter ($\alpha, \beta, \gamma$) **mendekati 1** → model cepat bereaksi terhadap data terbaru (*ingatan pendek*).
+- Nilai parameter **mendekati 0** → model lebih halus/stabil, mengandalkan riwayat panjang (*ingatan panjang*).
+- Di `statsmodels`, parameter ini **dicari otomatis** dengan meminimalkan **SSE (*Sum of Squared Errors*)** pada data latih.
 
 ---
 
 ## 4. Diagram Alur Pemilihan Metode Exponential Smoothing
 
-Gunakan diagram keputusan berikut untuk menentukan varian *Exponential Smoothing* yang paling sesuai dengan karakteristik dataset bisnis Anda:
-
 ```mermaid
 flowchart TD
-    START(["Mulai: Visualisasikan & Dekomposisi<br/>Data Time Series"]) --> Q1{"Apakah data memiliki<br/>pola TREND (naik/turun)?"}
+    START(["Mulai: Plot & seasonal_decompose<br/>Data Time Series"]) --> Q1{"Apakah data memiliki<br/>pola TREND (naik/turun)?"}
 
-    Q1 -->|"Tidak (Stasioner / Datar)"| Q2A{"Apakah ada pola<br/>SEASONALITY berulang?"}
-    Q1 -->|"Ya (Ada Trend)"| Q2B{"Apakah ada pola<br/>SEASONALITY berulang?"}
+    Q1 -->|"Tidak"| Q2A{"Apakah ada pola<br/>SEASONALITY berulang?"}
+    Q1 -->|"Ya"| Q2B{"Apakah ada pola<br/>SEASONALITY berulang?"}
 
-    Q2A -->|"Tidak"| SES["Simple Exponential Smoothing (SES)<br/>Fokus: Level (α)<br/>Hasil forecast: garis datar"]
-    Q2A -->|"Ya"| HW_NT["Holt-Winters Seasonal (Tanpa Trend)<br/>Fokus: Level (α) + Seasonality (γ)"]
+    Q2A -->|"Tidak"| SES["SES (Simple Exponential Smoothing)<br/>Komponen: Level (α)<br/>Forecast: Garis datar"]
+    Q2A -->|"Ya"| HW_NT["Holt-Winters (Tanpa Trend)<br/>Komponen: Level (α) + Seasonal (γ)"]
 
-    Q2B -->|"Tidak"| HOLT["Holt's Linear Trend (Double ES)<br/>Fokus: Level (α) + Trend (β)<br/>Hasil forecast: garis miring naik/turun"]
-    Q2B -->|"Ya"| Q3{"Apakah amplitudo musiman<br/>makin besar seiring tren?"}
+    Q2B -->|"Tidak"| Q_DAMP{"Forecast jangka panjang /<br/>perlu redaman tren?"}
+    Q_DAMP -->|"Tidak"| HOLT["Holt Linear (Double / HES)<br/>Komponen: Level (α) + Trend (β)<br/>Forecast: Garis miring lurus"]
+    Q_DAMP -->|"Ya"| HOLT_D["Holt Damped Trend<br/>Parameter: α, β, φ<br/>Forecast: Miring lalu melandai"]
 
-    Q3 -->|"Konstan (Tetap)"| HWA["Holt-Winters Additive (Triple ES)<br/>Parameter: α, β, γ<br/>trend='add', seasonal='add'"]
-    Q3 -->|"Membesar proporsional"| HWM["Holt-Winters Multiplicative (Triple ES)<br/>Parameter: α, β, γ<br/>trend='add', seasonal='mul'"]
+    Q2B -->|"Ya"| Q3{"Bagaimana tinggi gelombang<br/>musiman saat level naik?"}
+    Q3 -->|"Konstan / atau ada nilai ≤ 0"| HWA["Holt-Winters Additive (Triple ES)<br/>trend='add', seasonal='add'<br/>Parameter: α, β, γ"]
+    Q3 -->|"Makin besar & semua data > 0"| HWM["Holt-Winters Multiplicative (Triple ES)<br/>trend='add', seasonal='mul'<br/>Parameter: α, β, γ"]
 
     style START fill:#0F172A,stroke:#38BDF8,color:#F8FAFC
     style SES fill:#881337,stroke:#FB7185,color:#FFE4E6
     style HOLT fill:#78350F,stroke:#F59E0B,color:#FEF3C7
-    style HWA fill:#064E3B,stroke:#34D399,color:#ECFDF5
-    style HWM fill:#064E3B,stroke:#34D399,color:#ECFDF5
+    style HOLT_D fill:#78350F,stroke:#F59E0B,color:#FEF3C7
+    style HWA fill:#3B0764,stroke:#C084FC,color:#F3E8FF
+    style HWM fill:#064E3B,stroke:#34D399,stroke-width:2px,color:#ECFDF5
 ```
 
-### Ringkasan Varian Metode & Parameter
+### Ringkasan Rumus & Parameter
 
-| Metode | Komponen yang Dimodelkan | Parameter Smoothing | Persamaan Prediksi $h$ Langkah ke Depan |
+| Metode | Komponen | Parameter | Bentuk Forecast |
 | :--- | :--- | :---: | :--- |
-| **Simple (SES)** | Level | $\alpha$ | $\hat{y}_{t+h} = L_t$ |
-| **Holt (Double ES)** | Level + Trend | $\alpha, \beta$ | $\hat{y}_{t+h} = L_t + h \cdot T_t$ |
-| **Holt-Winters Additive (Triple ES)** | Level + Trend + Seasonality | $\alpha, \beta, \gamma$ | $\hat{y}_{t+h} = L_t + h \cdot T_t + S_{t+h-m}$ |
-| **Holt-Winters Multiplicative (Triple ES)** | Level + Trend + Seasonality | $\alpha, \beta, \gamma$ | $\hat{y}_{t+h} = (L_t + h \cdot T_t) \cdot S_{t+h-m}$ |
-
-*Keterangan: $m$ adalah panjang periode musiman (misal $m = 12$ untuk data bulanan dengan siklus tahunan, atau $m = 7$ untuk data harian dengan siklus mingguan).*
+| **SES** | Level ($\ell_t$) | $\alpha$ | Garis datar: $\hat{y}_{t+h} = \ell_t$ |
+| **Holt (Linear)** | Level + Trend ($\ell_t, b_t$) | $\alpha, \beta$ | Garis miring: $\hat{y}_{t+h} = \ell_t + h\,b_t$ |
+| **Holt (Damped)** | Level + Damped Trend | $\alpha, \beta, \phi$ | Garis melandai: $\hat{y}_{t+h} = \ell_t + (\phi + \phi^2 + \dots + \phi^h)\,b_t$ |
+| **Holt-Winters Add** | Level + Trend + Seasonal | $\alpha, \beta, \gamma$ | Gelombang konstan: $\hat{y}_{t+h} = \ell_t + h\,b_t + s_{t+h-m}$ |
+| **Holt-Winters Mul** | Level + Trend + Seasonal | $\alpha, \beta, \gamma$ | Gelombang membesar: $\hat{y}_{t+h} = (\ell_t + h\,b_t)\,s_{t+h-m}$ |
 
 ---
 
-## 5. Perbandingan Hasil Model pada Studi Kasus E-Commerce
+## 5. Hasil Evaluasi 5 Model pada `data_penjualan.csv` (Test: 2023)
 
-Pada dataset praktikum [`penjualan_bulanan_ecommerce.csv`](../../datasets/penjualan_bulanan_ecommerce.csv) (36 bulan penjualan *e-commerce* Indonesia dengan tren pertumbuhan + lonjakan tanggal kembar **11.11** & **12.12**), kita melatih model pada 24 bulan pertama (2024–2025) lalu mengujinya pada 12 bulan terakhir (2026):
+Pembagian data dilakukan **secara kronologis** (tanpa diacak):
+- **Train:** 60 bulan (`2018-01-01` → `2022-12-01`)
+- **Test:** 12 bulan (`2023-01-01` → `2023-12-01`)
 
 <p align="center">
-  <img src="./assets/04_perbandingan_ses_holt_hw.svg" alt="Animasi Perbandingan SES, Holt, dan Holt-Winters" width="100%"/>
+  <img src="./assets/04_perbandingan_ses_holt_hw.svg" alt="Animasi Perbandingan Model pada Data Uji 2023" width="100%"/>
 </p>
 
-| Model | Pola yang Ditangkap | MAE (Rp Juta) | RMSE (Rp Juta) | MAPE (%) | Kesimpulan |
-| :--- | :--- | :---: | :---: | :---: | :--- |
-| **Simple (SES)** | Level saja | 24,61 | 30,40 | 10,95% | Gagal mengikuti tren naik & lonjakan musiman |
-| **Holt (Double ES)** | Level + Trend | 16,16 | 18,30 | 7,93% | Menangkap tren naik, tapi melewati puncak 11.11 & 12.12 |
-| **Holt-Winters (Triple ES)** | **Level + Trend + Seasonality** | **3,41** | **4,29** | **1,63%** | **Paling akurat!** Menangkap tren & siklus tanggal kembar |
+### Tabel Evaluasi (`sklearn.metrics`, diurutkan berdasarkan RMSE terkecil)
+
+| Peringkat | Model | MAE | MSE | RMSE | MAPE (%) | $R^2$ |
+| :-: | :--- | :---: | :---: | :---: | :---: | :---: |
+| **1** | **Holt-Winters Mul** (`trend="add", seasonal="mul"`) | **3,190** | **14,181** | **3,766** | **1,423%** | **0,987** |
+| 2 | Holt-Winters Add (`trend="add", seasonal="add"`) | 11,402 | 211,539 | 14,544 | 4,536% | 0,801 |
+| 3 | SES (`SimpleExpSmoothing`) | 52,999 | 3873,299 | 62,236 | 21,350% | -2,639 |
+| 4 | Holt (damped) | 55,958 | 4213,655 | 64,913 | 22,636% | -2,959 |
+| 5 | Holt (linear) | 60,872 | 4785,699 | 69,179 | 24,813% | -3,496 |
+
+> 💡 **Insight Penting:**
+> - **SES** dan **Holt** menghasilkan error sangat besar ($R^2$ negatif) karena tidak memiliki komponen *seasonal*.
+> - **Holt-Winters Multiplicative** unggul jauh (**MAPE 1,42%**) karena amplitudo musiman pada dataset ikut membesar seiring naiknya level penjualan.
+> - Jadikan **MAE / RMSE / MAPE** sebagai patokan utama evaluasi time series (jangan hanya mengandalkan $R^2$).
+
+### Proyeksi 12 Bulan ke Depan (2024) — Refit Model Terbaik (`Holt-Winters Mul`)
+
+| Bulan | Jan 24 | Feb 24 | Mar 24 | Apr 24 | Mei 24 | Jun 24 | Jul 24 | Agu 24 | Sep 24 | Okt 24 | Nov 24 | Des 24 |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Forecast** | 204,52 | 219,61 | 248,40 | 278,93 | 299,64 | **310,67** | 303,30 | 288,03 | 259,22 | 233,58 | 220,20 | 216,76 |
 
 ---
 
-## 6. Diagram Alur Praktikum (*End-to-End Workflow*)
-
-Ikuti alur kerja berikut saat mengerjakan notebook praktikum Modul 10:
+## 6. Diagram Alur Langkah Praktikum (*Workflow Notebook*)
 
 ```mermaid
 flowchart LR
-    S1["1. Load Dataset<br/>penjualan_bulanan_ecommerce.csv"] --> S2["2. Visualisasi &<br/>Dekomposisi<br/>(Level, Trend, Seasonal, Noise)"]
-    S2 --> S3["3. Split Chronological<br/>Train (24 bln) & Test (12 bln)<br/>(Jangan di-shuffle!)"]
-    S3 --> S4["4. Fitting Model<br/>SES, Holt, Holt-Winters<br/>(statsmodels)"]
-    S4 --> S5["5. Evaluasi Akurasi<br/>MAE, RMSE, MAPE"]
-    S5 --> S6["6. Refit & Forecast<br/>6–12 Bulan ke Depan"]
-    S6 --> S7["7. Business Insights<br/>Stok, Promo 11.11/12.12,<br/>Target Revenue"]
+    S1["1. Load CSV<br/>data_penjualan.csv<br/>asfreq('MS')"] --> S2["2. Eksplorasi &<br/>seasonal_decompose<br/>(multiplicative, m=12)"]
+    S2 --> S3["3. Split Kronologis<br/>Train: 60 bln (2018–22)<br/>Test: 12 bln (2023)"]
+    S3 --> S4["4. Fitting 5 Model<br/>SES Manual & sm,<br/>Holt, Holt-Winters"]
+    S4 --> S5["5. Evaluasi sklearn<br/>MAE, MSE, RMSE,<br/>MAPE, R²"]
+    S5 --> S6["6. Refit Seluruh Data<br/>& Forecast 12 Bulan<br/>(2024)"]
 
     style S1 fill:#1E293B,stroke:#94A3B8,color:#F8FAFC
     style S2 fill:#1E293B,stroke:#38BDF8,color:#F8FAFC
@@ -192,10 +197,7 @@ flowchart LR
     style S4 fill:#1E293B,stroke:#A78BFA,color:#F8FAFC
     style S5 fill:#1E293B,stroke:#FB7185,color:#F8FAFC
     style S6 fill:#064E3B,stroke:#34D399,color:#ECFDF5
-    style S7 fill:#1E3A8A,stroke:#60A5FA,color:#EFF6FF
 ```
-
-> ⚠️ **Aturan Penting Time Series:** Jangan pernah mengacak (*random shuffle*) data saat membagi *Train* dan *Test*! Pembagian wajib dilakukan **secara kronologis** (masa lalu untuk melatih, masa yang lebih baru untuk menguji) agar tidak terjadi *data leakage*.
 
 ---
 
@@ -203,41 +205,30 @@ flowchart LR
 
 | File | Deskripsi |
 | :--- | :--- |
-| [`modul_10_forecasting_exponential_smoothing.ipynb`](./modul_10_forecasting_exponential_smoothing.ipynb) | Notebook praktikum lengkap (dekomposisi, SES manual & `statsmodels`, Holt, Holt-Winters, evaluasi MAE/RMSE/MAPE, forecast, dan kode animasi `FuncAnimation`). |
-| [`simulasi_interaktif.html`](./simulasi_interaktif.html) | Simulator interaktif berbasis browser — geser slider $\alpha, \beta, \gamma$ untuk melihat perubahan bobot eksponensial, kurva forecast, dan MAPE secara *real-time*. |
-| [`../../datasets/penjualan_bulanan_ecommerce.csv`](../../datasets/penjualan_bulanan_ecommerce.csv) | Dataset transaksi bulanan *e-commerce* (36 bulan, Jan 2024 – Des 2026). |
+| [`Exponential_Smoothing_SES_Holt_HoltWinters.ipynb`](./Exponential_Smoothing_SES_Holt_HoltWinters.ipynb) | Notebook praktikum lengkap (12 bagian: konsep, load CSV, dekomposisi, SES manual & otomatis, Holt linear/damped, HW additive/multiplicative, evaluasi sklearn, visualisasi, forecast 2024, dan tips). |
+| [`data_penjualan.csv`](./data_penjualan.csv) | Dataset praktikum (`Date,Penjualan`, 72 bulan: Jan 2018 – Des 2023). |
+| [`simulasi_interaktif.html`](./simulasi_interaktif.html) | Simulator interaktif berbasis browser — geser slider $\alpha, \beta, \gamma, \phi$ untuk melihat perubahan bobot eksponensial, kurva prediksi 2023, dan MAPE secara *real-time*. |
 
-### Cara Menjalankan
-1. **Notebook (Python / Google Colab):**
-   - Pastikan paket terpasang: `pip install -r ../../requirements.txt` (membutuhkan `statsmodels`).
-   - Buka [`modul_10_forecasting_exponential_smoothing.ipynb`](./modul_10_forecasting_exponential_smoothing.ipynb) melalui VS Code, Jupyter Notebook, atau Google Colab.
-2. **Simulator Interaktif (Tanpa Instalasi):**
-   - Unduh / buka langsung file [`simulasi_interaktif.html`](./simulasi_interaktif.html) di browser (Chrome/Edge/Firefox) untuk bereksperimen dengan parameter $\alpha, \beta, \gamma$ secara interaktif.
+### 🚀 Cara Menjalankan Praktikum
+1. **Google Colab (1 Klik):** Klik tombol **Open in Colab** di bagian atas halaman ini, unduh [`data_penjualan.csv`](./data_penjualan.csv), lalu upload saat menjalankan Cell 3 (`files.upload()`).
+2. **Lokal (VS Code / Jupyter):**
+   ```bash
+   cd modul/modul-10
+   jupyter notebook Exponential_Smoothing_SES_Holt_HoltWinters.ipynb
+   ```
+   *(File `data_penjualan.csv` sudah berada satu folder dengan notebook sehingga langsung terbaca otomatis).*
+3. **Simulator Interaktif:** Buka langsung [`simulasi_interaktif.html`](./simulasi_interaktif.html) di browser tanpa perlu instalasi Python.
 
 ---
 
-## 📝 Tugas & Studi Kasus Praktikum
+## ⚠️ Kesalahan yang Sering Terjadi (Checklist Praktikum)
 
-Kerjakan tugas berikut pada bagian akhir notebook atau gunakan [`templates/template_laporan_praktikum.ipynb`](../../templates/template_laporan_praktikum.ipynb):
-
-1. **Eksperimen Parameter $\alpha$ (SES):**
-   - Bandingkan hasil *Simple Exponential Smoothing* dengan $\alpha = 0.1$, $\alpha = 0.5$, dan $\alpha = 0.9$ pada data `penjualan_juta`.
-   - Plot ketiga kurva dalam satu grafik dan jelaskan perbedaannya terhadap responsivitas dan *noise*.
-2. **Pembandingan Model (SES vs Holt vs Holt-Winters):**
-   - Lakukan pembagian kronologis (Train: 24 bulan pertama, Test: 12 bulan terakhir).
-   - Hitung **MAE**, **RMSE**, dan **MAPE** untuk ketiga model (termasuk membandingkan `seasonal='add'` vs `seasonal='mul'` pada Holt-Winters).
-3. **Forecasting & Rekomendasi Bisnis Digital:**
-   - Gunakan model terbaik untuk memprediksi **jumlah transaksi (`jumlah_transaksi`)** selama **6 bulan ke depan (Jan–Jun 2027)**.
-   - Tuliskan minimal **3 rekomendasi keputusan bisnis** untuk tim operasional & pemasaran (misalnya: persiapan stok gudang, kapasitas kurir/CS, dan alokasi *budget* iklan menjelang periode puncak).
-
-### 📊 Rubrik Penilaian Singkat
-
-| Komponen | Bobot | Indikator |
-| :--- | :---: | :--- |
-| Eksplorasi & Dekomposisi Time Series | 20% | Visualisasi rapi + interpretasi tepat terhadap Level, Trend, Seasonality, Noise |
-| Implementasi Model & Eksperimen Parameter | 30% | Kode SES, Holt, Holt-Winters berjalan tanpa error + split kronologis benar |
-| Evaluasi Akurasi (MAE, RMSE, MAPE) | 20% | Perbandingan metrik jelas dan pemilihan model terbaik beralasan |
-| Interpretasi & Rekomendasi Bisnis | 30% | Rekomendasi strategis terukur, relevan dengan angka forecast |
+- ❌ **Mengacak data** saat split train–test (wajib berurutan waktu).
+- ❌ Index bukan `DatetimeIndex` atau tidak punya `freq` (`asfreq("MS")`).
+- ❌ Memakai `seasonal="mul"` pada data yang mengandung angka `0` atau negatif.
+- ❌ Data latih kurang dari **2 siklus musiman penuh** (misal kurang dari 24 bulan untuk $m = 12$).
+- ❌ Salah mengatur `seasonal_periods` (bulanan = `12`, kuartalan = `4`, harian pola mingguan = `7`).
+- ❌ Menilai kualitas model time series hanya dari nilai **$R^2$**.
 
 ---
 
