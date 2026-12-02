@@ -15,7 +15,7 @@
 Setelah menyelesaikan Modul 10 ini, mahasiswa mampu:
 1. Memahami konsep **Forecasting** dan karakteristik data **Time Series** dalam konteks bisnis digital.
 2. Mengidentifikasi **4 pola utama Time Series** (*Trend*, *Seasonality*, *Noise*, dan *Level*) serta membedakan *seasonal additive* vs *multiplicative* melalui `seasonal_decompose`.
-3. Memahami prinsip **Exponential Smoothing** (*bobot eksponensial yang lebih besar pada data terbaru*) dan menghitung **SES secara manual** maupun otomatis via `statsmodels`.
+3. Memahami prinsip **Exponential Smoothing** (*bobot eksponensial yang lebih besar pada data terbaru*) dan mengoptimalkan parameternya menggunakan `statsmodels`.
 4. Membangun dan membandingkan 5 variasi model: **SES**, **Holt (Linear)**, **Holt (Damped)**, **Holt-Winters Additive**, dan **Holt-Winters Multiplicative**.
 5. Mengevaluasi model menggunakan `scikit-learn` (**MAE, MSE, RMSE, MAPE, $R^2$**) dan melakukan *forecasting* 12 bulan ke depan menggunakan model terbaik.
 
@@ -187,7 +187,7 @@ Pembagian data dilakukan **secara kronologis** (tanpa diacak):
 flowchart LR
     S1["1. Load CSV<br/>data_penjualan.csv<br/>asfreq('MS')"] --> S2["2. Eksplorasi &<br/>seasonal_decompose<br/>(multiplicative, m=12)"]
     S2 --> S3["3. Split Kronologis<br/>Train: 60 bln (2018–22)<br/>Test: 12 bln (2023)"]
-    S3 --> S4["4. Fitting 5 Model<br/>SES Manual & sm,<br/>Holt, Holt-Winters"]
+    S3 --> S4["4. Fitting 5 Model<br/>SES, Holt (Linear/Damped),<br/>Holt-Winters (Add/Mul)"]
     S4 --> S5["5. Evaluasi sklearn<br/>MAE, MSE, RMSE,<br/>MAPE, R²"]
     S5 --> S6["6. Refit Seluruh Data<br/>& Forecast 12 Bulan<br/>(2024)"]
 
