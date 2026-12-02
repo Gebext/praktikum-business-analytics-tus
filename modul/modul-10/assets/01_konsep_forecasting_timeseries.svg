@@ -97,7 +97,7 @@
   <text x="369.7" y="378" text-anchor="middle" class="axis">Des 24 (12.12)</text>
   <text x="533.1" y="378" text-anchor="middle" class="axis">Jun 25</text>
   <text x="696.6" y="378" text-anchor="middle" class="axis">Des 25</text>
-  <text x="860.0" y="378" text-anchor="middle" class="axis">Jun 26 (Prediksi)</text>
+  <text x="860.0" y="378" text-anchor="end" class="axis">Jun 26 (Prediksi)</text>
 
   <!-- Historical area & animated line -->
   <path d="M 70.0 322.3 L 97.2 319.9 L 124.5 276.7 L 151.7 263.0 L 179.0 297.0 L 206.2 271.8 L 233.4 278.4 L 260.7 279.9 L 287.9 275.0 L 315.2 253.0 L 342.4 223.3 L 369.7 198.5 L 396.9 276.3 L 424.1 257.2 L 451.4 227.8 L 478.6 211.4 L 505.9 245.5 L 533.1 218.9 L 560.3 215.5 L 587.6 234.0 L 614.8 216.5 L 642.1 207.6 L 669.3 161.2 L 696.6 153.4 L 696.6 356.0 L 70.0 356.0 Z" fill="url(#histFill)" class="hist-area"/>
