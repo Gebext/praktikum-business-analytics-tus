@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" role="img" aria-label="Perbandingan SES, Holt, dan Holt-Winters">
+  <defs>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .axis { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .legend-t { font: 700 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .legend-s { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .ses-line { stroke-dasharray: 441; stroke-dashoffset: 441; animation: animSes 9s ease-in-out infinite; }
+      .holt-line { stroke-dasharray: 433; stroke-dashoffset: 433; animation: animHolt 9s ease-in-out infinite; }
+      .hw-line { stroke-dasharray: 571; stroke-dashoffset: 571; animation: animHw 9s ease-in-out infinite; }
+      @keyframes animSes {
+        0%, 6% { stroke-dashoffset: 441; opacity: 0; }
+        10% { opacity: 1; }
+        25%, 90% { stroke-dashoffset: 0; opacity: 0.9; }
+        100% { stroke-dashoffset: 441; opacity: 0; }
+      }
+      @keyframes animHolt {
+        0%, 28% { stroke-dashoffset: 433; opacity: 0; }
+        32% { opacity: 1; }
+        50%, 90% { stroke-dashoffset: 0; opacity: 0.95; }
+        100% { stroke-dashoffset: 433; opacity: 0; }
+      }
+      @keyframes animHw {
+        0%, 52% { stroke-dashoffset: 571; opacity: 0; }
+        56% { opacity: 1; }
+        76%, 92% { stroke-dashoffset: 0; opacity: 1; }
+        100% { stroke-dashoffset: 571; opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="450" rx="16" fill="#0F172A"/>
+  <text x="28" y="36" class="title">Perbandingan Metode Exponential Smoothing pada Data Penjualan E-Commerce</text>
+  <text x="28" y="57" class="subtitle">Mengapa memilih metode yang sesuai dengan pola (Level, Trend, Seasonality) sangat menentukan akurasi prediksi?</text>
+
+  <!-- Test region tint -->
+  <rect x="449.7" y="86" width="414.3" height="274" fill="#1E293B" opacity="0.65"/>
+  <line x1="449.7" y1="86" x2="449.7" y2="360" stroke="#64748B" stroke-width="1.5" stroke-dasharray="5 5"/>
+  <text x="439.7" y="104" text-anchor="end" class="axis">Data Latih (Train)</text>
+  <text x="459.7" y="104" class="axis" fill="#38BDF8">Periode Uji / Forecast (2026)</text>
+
+  <!-- Gridlines -->
+  <line x1="70" y1="324.6" x2="864" y2="324.6" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="60" y="328.6" text-anchor="end" class="axis">Rp 140jt</text>
+  <line x1="70" y1="253.9" x2="864" y2="253.9" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="60" y="257.9" text-anchor="end" class="axis">Rp 180jt</text>
+  <line x1="70" y1="183.2" x2="864" y2="183.2" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="60" y="187.2" text-anchor="end" class="axis">Rp 220jt</text>
+  <line x1="70" y1="112.5" x2="864" y2="112.5" stroke="#334155" stroke-width="1" stroke-dasharray="3 4"/>
+  <text x="60" y="116.5" text-anchor="end" class="axis">Rp 260jt</text>
+  <line x1="70" y1="360" x2="864" y2="360" stroke="#475569" stroke-width="1.2"/>
+  <text x="70.0" y="380" text-anchor="middle" class="axis">Jan 25</text>
+  <text x="242.6" y="380" text-anchor="middle" class="axis">Jun 25</text>
+  <text x="449.7" y="380" text-anchor="middle" class="axis">Des 25</text>
+  <text x="656.9" y="380" text-anchor="middle" class="axis">Jun 26</text>
+  <text x="829.5" y="380" text-anchor="middle" class="axis">Nov 26 (11.11)</text>
+  <text x="864.0" y="380" text-anchor="middle" class="axis">Des 26</text>
+
+  <!-- Actual Data -->
+  <path d="M 70.0 333.0 L 104.5 309.6 L 139.0 273.6 L 173.6 253.4 L 208.1 295.3 L 242.6 262.6 L 277.1 258.5 L 311.7 281.2 L 346.2 259.8 L 380.7 248.8 L 415.2 191.9 L 449.7 182.3 L 484.3 256.6 L 518.8 253.8 L 553.3 201.3 L 587.8 196.0 L 622.3 216.1 L 656.9 204.1 L 691.4 194.7 L 725.9 214.9 L 760.4 192.1 L 795.0 181.6 L 829.5 125.1 L 864.0 117.1" fill="none" stroke="#94A3B8" stroke-width="2.6" stroke-linejoin="round"/>
+  <circle cx="70.0" cy="333.0" r="2.8" fill="#E2E8F0"/><circle cx="104.5" cy="309.6" r="2.8" fill="#E2E8F0"/><circle cx="139.0" cy="273.6" r="2.8" fill="#E2E8F0"/><circle cx="173.6" cy="253.4" r="2.8" fill="#E2E8F0"/><circle cx="208.1" cy="295.3" r="2.8" fill="#E2E8F0"/><circle cx="242.6" cy="262.6" r="2.8" fill="#E2E8F0"/><circle cx="277.1" cy="258.5" r="2.8" fill="#E2E8F0"/><circle cx="311.7" cy="281.2" r="2.8" fill="#E2E8F0"/><circle cx="346.2" cy="259.8" r="2.8" fill="#E2E8F0"/><circle cx="380.7" cy="248.8" r="2.8" fill="#E2E8F0"/><circle cx="415.2" cy="191.9" r="2.8" fill="#E2E8F0"/><circle cx="449.7" cy="182.3" r="2.8" fill="#E2E8F0"/><circle cx="484.3" cy="256.6" r="2.8" fill="#E2E8F0"/><circle cx="518.8" cy="253.8" r="2.8" fill="#E2E8F0"/><circle cx="553.3" cy="201.3" r="2.8" fill="#E2E8F0"/><circle cx="587.8" cy="196.0" r="2.8" fill="#E2E8F0"/><circle cx="622.3" cy="216.1" r="2.8" fill="#E2E8F0"/><circle cx="656.9" cy="204.1" r="2.8" fill="#E2E8F0"/><circle cx="691.4" cy="194.7" r="2.8" fill="#E2E8F0"/><circle cx="725.9" cy="214.9" r="2.8" fill="#E2E8F0"/><circle cx="760.4" cy="192.1" r="2.8" fill="#E2E8F0"/><circle cx="795.0" cy="181.6" r="2.8" fill="#E2E8F0"/><circle cx="829.5" cy="125.1" r="2.8" fill="#E2E8F0"/><circle cx="864.0" cy="117.1" r="2.8" fill="#E2E8F0"/>
+
+  <!-- Animated Forecasts -->
+  <path d="M 449.7 182.3 L 484.3 231.8 L 518.8 231.8 L 553.3 231.8 L 587.8 231.8 L 622.3 231.8 L 656.9 231.8 L 691.4 231.8 L 725.9 231.8 L 760.4 231.8 L 795.0 231.8 L 829.5 231.8 L 864.0 231.8" fill="none" stroke="#FB7185" stroke-width="3" stroke-linecap="round" class="ses-line"/>
+  <path d="M 449.7 182.3 L 484.3 211.7 L 518.8 204.7 L 553.3 197.7 L 587.8 190.8 L 622.3 183.8 L 656.9 176.8 L 691.4 169.8 L 725.9 162.9 L 760.4 155.9 L 795.0 148.9 L 829.5 141.9 L 864.0 135.0" fill="none" stroke="#F59E0B" stroke-width="3" stroke-linecap="round" class="holt-line"/>
+  <path d="M 449.7 182.3 L 484.3 266.4 L 518.8 252.5 L 553.3 208.8 L 587.8 190.1 L 622.3 231.9 L 656.9 200.1 L 691.4 201.9 L 725.9 215.1 L 760.4 200.8 L 795.0 182.7 L 829.5 135.4 L 864.0 116.5" fill="none" stroke="#34D399" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" class="hw-line"/>
+
+  <!-- Legend Cards with real MAPE -->
+  <g transform="translate(28, 390)">
+    <rect x="0" y="0" width="268" height="44" rx="10" fill="#1E293B" stroke="#FB7185" stroke-width="1.2"/>
+    <circle cx="16" cy="22" r="5" fill="#FB7185"/>
+    <text x="28" y="19" class="legend-t">1. Simple (SES) — Level saja</text>
+    <text x="28" y="35" class="legend-s">Garis datar • MAPE: 10.95%</text>
+
+    <rect x="288" y="0" width="268" height="44" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+    <circle cx="304" cy="22" r="5" fill="#F59E0B"/>
+    <text x="316" y="19" class="legend-t">2. Holt (Double) — Level + Trend</text>
+    <text x="316" y="35" class="legend-s">Garis miring naik • MAPE: 7.93%</text>
+
+    <rect x="576" y="0" width="268" height="44" rx="10" fill="#064E3B" fill-opacity="0.6" stroke="#34D399" stroke-width="1.5"/>
+    <circle cx="592" cy="22" r="5" fill="#34D399"/>
+    <text x="604" y="19" class="legend-t">3. Holt-Winters — + Seasonality</text>
+    <text x="604" y="35" class="legend-s" fill="#A7F3D0">Tangkap 11.11/12.12 • MAPE: 1.63% ✓</text>
+  </g>
+</svg>

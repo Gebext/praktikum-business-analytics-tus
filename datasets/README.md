@@ -24,3 +24,17 @@ Dataset transaksi penjualan sintetis sebuah toko ritel *e-commerce* digital di I
 | `metode_bayar` | `string` | Metode pembayaran (`QRIS`, `E-Wallet`, `Virtual Account`, `COD`) |
 | `kanal_penjualan` | `string` | Kanal transaksi (`Aplikasi`, `Website`, `Marketplace`) |
 | `rating_pelanggan` | `float` | Rating kepuasan pelanggan (skala 1.0–5.0; bisa kosong) |
+
+---
+
+## 2. `penjualan_bulanan_ecommerce.csv`
+
+Dataset *time series* bulanan (36 bulan, Januari 2024 – Desember 2026) yang dirancang khusus untuk **Modul 10 — Time Series Forecasting (Exponential Smoothing)**. Dataset ini memiliki komponen **Level**, **Trend naik**, **Seasonality** (lonjakan periode Ramadan/Lebaran dan promo **tanggal kembar 11.11 & 12.12**), serta **Noise** realistis.
+
+| Kolom | Tipe Data | Deskripsi |
+| :--- | :--- | :--- |
+| `tanggal` | `date` (`YYYY-MM-DD`) | Tanggal awal bulan (frekuensi bulanan `MS`) |
+| `bulan` | `string` (`YYYY-MM`) | Label periode bulan |
+| `penjualan_juta` | `float` | Total penjualan bulanan dalam satuan **Rp Juta** |
+| `jumlah_transaksi` | `integer` | Estimasi jumlah transaksi/pesanan pada bulan tersebut |
+| `promo_tanggal_kembar_besar` | `string` | Penanda bulan puncak promo tanggal kembar 11.11 / 12.12 (`Ya` / `Tidak`) |

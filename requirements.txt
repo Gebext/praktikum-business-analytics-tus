@@ -7,8 +7,10 @@ scipy>=1.12.0
 matplotlib>=3.8.0
 seaborn>=0.13.0
 
-# Machine Learning / Predictive Analytics
+# Machine Learning & Time Series Forecasting
 scikit-learn>=1.4.0
+statsmodels>=0.14.0
+pillow>=10.0.0
 
 # Spreadsheet & File I/O
 openpyxl>=3.1.2

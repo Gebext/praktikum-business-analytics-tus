@@ -22,9 +22,9 @@ Melalui rangkaian praktikum ini, mahasiswa diharapkan mampu:
 
 ## 📚 Daftar Modul Praktikum
 
-| No | Modul | Folder | Status |
-| :-: | :--- | :--- | :-: |
-| 10 | **Modul 10** | [`modul-10`](./modul/modul-10/) | 📝 Siap diisi |
+| No | Modul | Topik Utama | Folder | Status |
+| :-: | :--- | :--- | :--- | :-: |
+| 10 | **Time Series Forecasting: Exponential Smoothing** | Konsep Forecasting, 4 Pola Time Series (Level, Trend, Seasonality, Noise), SES, Holt, Holt-Winters + Visualisasi Animasi | [`modul-10`](./modul/modul-10/) | ✅ Tersedia |
 
 ---
 
@@ -40,13 +40,17 @@ praktikum-business-analytics-tus/
 │   └── panduan-instalasi.md                   # Panduan setup lokal & Google Colab
 ├── datasets/
 │   ├── README.md                              # Katalog & kamus data (data dictionary)
-│   └── sample_ecommerce_sales.csv             # Dataset latihan e-commerce
+│   ├── sample_ecommerce_sales.csv             # Dataset transaksi e-commerce
+│   └── penjualan_bulanan_ecommerce.csv        # Dataset time series bulanan (Modul 10)
 ├── templates/
 │   ├── template_modul.md                      # Template penyusunan modul baru
 │   └── template_laporan_praktikum.ipynb       # Template laporan praktikum mahasiswa
 └── modul/
     └── modul-10/
-        └── README.md
+        ├── README.md                                        # Modul lengkap + diagram alur Mermaid + animasi SVG
+        ├── modul_10_forecasting_exponential_smoothing.ipynb # Notebook praktikum Python & Statsmodels
+        ├── simulasi_interaktif.html                         # Simulator interaktif slider α, β, γ
+        └── assets/                                          # 4 visualisasi animasi vektor (SVG)
 ```
 
 ---
