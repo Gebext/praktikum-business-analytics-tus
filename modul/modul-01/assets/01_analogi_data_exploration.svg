@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" role="img" aria-label="Animasi Analogi Data Exploration Medical Check-Up">
+  <defs>
+    <linearGradient id="bgM1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .code { font: 700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .card-title { font: 700 14.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .card-analogy { font: 400 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .result { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .flow-dot { animation: moveFlow 10s linear infinite; }
+      @keyframes moveFlow {
+        0% { cx: 163; cy: 84; fill: #38BDF8; }
+        20% { cx: 445; cy: 84; fill: #34D399; }
+        40% { cx: 727; cy: 84; fill: #A78BFA; }
+        60% { cx: 303; cy: 248; fill: #F59E0B; }
+        80% { cx: 605; cy: 248; fill: #FB7185; }
+        100% { cx: 163; cy: 84; fill: #38BDF8; }
+      }
+      
+      .border-0 { animation: glowS0 10s ease-in-out infinite; }
+      @keyframes glowS0 {
+        0%, 0% { stroke: #334155; stroke-width: 1.5; }
+        2%, 16% { stroke: #38BDF8; stroke-width: 3; }
+        20%, 100% { stroke: #334155; stroke-width: 1.5; }
+      }
+
+      .border-1 { animation: glowS1 10s ease-in-out infinite; }
+      @keyframes glowS1 {
+        0%, 19% { stroke: #334155; stroke-width: 1.5; }
+        22%, 36% { stroke: #34D399; stroke-width: 3; }
+        40%, 100% { stroke: #334155; stroke-width: 1.5; }
+      }
+
+      .border-2 { animation: glowS2 10s ease-in-out infinite; }
+      @keyframes glowS2 {
+        0%, 39% { stroke: #334155; stroke-width: 1.5; }
+        42%, 56% { stroke: #A78BFA; stroke-width: 3; }
+        60%, 100% { stroke: #334155; stroke-width: 1.5; }
+      }
+
+      .border-3 { animation: glowS3 10s ease-in-out infinite; }
+      @keyframes glowS3 {
+        0%, 59% { stroke: #334155; stroke-width: 1.5; }
+        62%, 76% { stroke: #F59E0B; stroke-width: 3; }
+        80%, 100% { stroke: #334155; stroke-width: 1.5; }
+      }
+
+      .border-4 { animation: glowS4 10s ease-in-out infinite; }
+      @keyframes glowS4 {
+        0%, 79% { stroke: #334155; stroke-width: 1.5; }
+        82%, 96% { stroke: #FB7185; stroke-width: 3; }
+        99%, 100% { stroke: #334155; stroke-width: 1.5; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="450" rx="16" fill="url(#bgM1)"/>
+  <text x="30" y="36" class="title">Analogi Data Exploration: "Medical Check-Up" Sebelum Analisis Bisnis</text>
+  <text x="30" y="57" class="subtitle">Seperti dokter memeriksa tanda vital pasien sebelum memberi resep, analis memeriksa data sebelum mengambil keputusan</text>
+
+  <!-- Connecting flow lines -->
+  <line x1="163" y1="84" x2="727" y2="84" stroke="#334155" stroke-width="2" stroke-dasharray="5 5"/>
+  <line x1="303" y1="248" x2="605" y2="248" stroke="#334155" stroke-width="2" stroke-dasharray="5 5"/>
+  <circle cx="163" cy="84" r="6" fill="#38BDF8" class="flow-dot"/>
+
+  
+    <g class="step-0">
+      <rect x="30" y="100" width="266" height="136" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5" class="border-0"/>
+      <rect x="44" y="114" width="118" height="26" rx="7" fill="#0C4A6E" stroke="#38BDF8" stroke-width="1"/>
+      <text x="103" y="131" text-anchor="middle" class="code" fill="#38BDF8">df.shape</text>
+      <text x="44" y="162" class="card-title">1. Ukur Dimensi</text>
+      <text x="44" y="182" class="card-analogy">Analogi: Tinggi &amp; berat badan data</text>
+      <rect x="44" y="196" width="238" height="26" rx="6" fill="#0F172A"/>
+      <text x="54" y="213" class="result" fill="#38BDF8">▸ 1.076 baris × 5 kolom</text>
+    </g>
+
+    <g class="step-1">
+      <rect x="312" y="100" width="266" height="136" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5" class="border-1"/>
+      <rect x="326" y="114" width="118" height="26" rx="7" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+      <text x="385" y="131" text-anchor="middle" class="code" fill="#34D399">df.head(10)</text>
+      <text x="326" y="162" class="card-title">2. Intip Awal Data</text>
+      <text x="326" y="182" class="card-analogy">Analogi: Lihat 10 halaman pertama buku</text>
+      <rect x="326" y="196" width="238" height="26" rx="6" fill="#0F172A"/>
+      <text x="336" y="213" class="result" fill="#34D399">▸ 05/08/2022 • Foodpak260...</text>
+    </g>
+
+    <g class="step-2">
+      <rect x="594" y="100" width="266" height="136" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5" class="border-2"/>
+      <rect x="608" y="114" width="118" height="26" rx="7" fill="#3B0764" stroke="#A78BFA" stroke-width="1"/>
+      <text x="667" y="131" text-anchor="middle" class="code" fill="#A78BFA">df.tail(5)</text>
+      <text x="608" y="162" class="card-title">3. Intip Akhir Data</text>
+      <text x="608" y="182" class="card-analogy">Analogi: Cek halaman terakhir catatan</text>
+      <rect x="608" y="196" width="238" height="26" rx="6" fill="#0F172A"/>
+      <text x="618" y="213" class="result" fill="#A78BFA">▸ 15/11/2023 • GreaseProof...</text>
+    </g>
+
+    <g class="step-3">
+      <rect x="170" y="264" width="266" height="136" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5" class="border-3"/>
+      <rect x="184" y="278" width="118" height="26" rx="7" fill="#78350F" stroke="#F59E0B" stroke-width="1"/>
+      <text x="243" y="295" text-anchor="middle" class="code" fill="#F59E0B">df.info()</text>
+      <text x="184" y="326" class="card-title">4. Cek Organ &amp; Tipe</text>
+      <text x="184" y="346" class="card-analogy">Analogi: Pastikan tipe angka &amp; cek kosong</text>
+      <rect x="184" y="360" width="238" height="26" rx="6" fill="#0F172A"/>
+      <text x="194" y="377" class="result" fill="#F59E0B">▸ 2 object, 3 int64 • 0 null</text>
+    </g>
+
+    <g class="step-4">
+      <rect x="472" y="264" width="266" height="136" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.5" class="border-4"/>
+      <rect x="486" y="278" width="118" height="26" rx="7" fill="#881337" stroke="#FB7185" stroke-width="1"/>
+      <text x="545" y="295" text-anchor="middle" class="code" fill="#FB7185">df.describe()</text>
+      <text x="486" y="326" class="card-title">5. Ringkasan Vital</text>
+      <text x="486" y="346" class="card-analogy">Analogi: Rapor cepat Min, Median, Mean, Max</text>
+      <rect x="486" y="360" width="238" height="26" rx="6" fill="#0F172A"/>
+      <text x="496" y="377" class="result" fill="#FB7185">▸ Harga: Rp 100 – Rp 99.970</text>
+    </g>
+
+  <text x="30" y="432" class="footer">Dataset Praktikum: data_praktikum.csv (sep=';') • 1.076 transaksi kemasan/percetakan</text>
+  <text x="870" y="432" text-anchor="end" class="footer">Modul 1 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

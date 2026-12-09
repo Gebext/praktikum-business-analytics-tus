@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" role="img" aria-label="Animasi Mean vs Median vs Mode dan Dampak Outlier">
+  <defs>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .panel-t { font: 700 14.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .panel-s { font: 400 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .lbl { font: 600 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .val { font: 700 12px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      /* Left panel: Sultan enters at 45% -> Mean bar rockets up while Median stays calm */
+      .sultan-bar {
+        transform-origin: 368px 318px;
+        animation: sultanEnter 8s ease-in-out infinite;
+      }
+      .sultan-tag {
+        animation: sultanFade 8s ease-in-out infinite;
+      }
+      .mean-line-anim {
+        animation: meanJump 8s ease-in-out infinite;
+      }
+      .mean-badge-before { animation: showBefore 8s ease-in-out infinite; }
+      .mean-badge-after { animation: showAfter 8s ease-in-out infinite; }
+
+      @keyframes sultanEnter {
+        0%, 32% { transform: scaleY(0.02); opacity: 0; }
+        46%, 84% { transform: scaleY(1); opacity: 1; }
+        96%, 100% { transform: scaleY(0.02); opacity: 0; }
+      }
+      @keyframes sultanFade {
+        0%, 38% { opacity: 0; }
+        48%, 84% { opacity: 1; }
+        95%, 100% { opacity: 0; }
+      }
+      @keyframes meanJump {
+        0%, 34% { transform: translateY(0px); }
+        48%, 84% { transform: translateY(-92px); }
+        96%, 100% { transform: translateY(0px); }
+      }
+      @keyframes showBefore {
+        0%, 36% { opacity: 1; }
+        44%, 88% { opacity: 0; }
+        96%, 100% { opacity: 1; }
+      }
+      @keyframes showAfter {
+        0%, 40% { opacity: 0; }
+        48%, 84% { opacity: 1; }
+        94%, 100% { opacity: 0; }
+      }
+
+      /* Right panel: Real dataset bars pulse */
+      .real-bar { animation: realPulse 6s ease-in-out infinite; }
+      @keyframes realPulse {
+        0%, 100% { opacity: 0.92; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="450" rx="16" fill="#0F172A"/>
+  <text x="28" y="36" class="title">Pemusatan Data: Mean vs Median vs Mode &amp; Efek Outlier</text>
+  <text x="28" y="57" class="subtitle">Analogi "Warung Kopi Kedatangan Sultan" — mengapa Mean mudah tertipu outlier sementara Median tetap stabil</text>
+
+  <!-- LEFT PANEL: Analogy -->
+  <rect x="28" y="80" width="414" height="330" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+  <text x="46" y="106" class="panel-t">Analogi: Uang Saku di Warung Kopi</text>
+  <text x="46" y="125" class="panel-s">5 mahasiswa normal [15, 20, 20, 25, 30 rb] + 1 Sultan [500 rb]</text>
+
+  <line x1="56" y1="318" x2="418" y2="318" stroke="#475569" stroke-width="1.2"/>
+
+  <!-- 5 normal students -->
+  <rect x="68" y="294" width="38" height="24" rx="5" fill="#38BDF8"/>
+  <text x="87" y="334" text-anchor="middle" class="lbl">15rb</text>
+  <rect x="122" y="286" width="38" height="32" rx="5" fill="#34D399"/>
+  <text x="141" y="334" text-anchor="middle" class="lbl">20rb</text>
+  <rect x="176" y="286" width="38" height="32" rx="5" fill="#34D399"/>
+  <text x="195" y="334" text-anchor="middle" class="lbl">20rb</text>
+  <rect x="230" y="278" width="38" height="40" rx="5" fill="#38BDF8"/>
+  <text x="249" y="334" text-anchor="middle" class="lbl">25rb</text>
+  <rect x="284" y="270" width="38" height="48" rx="5" fill="#38BDF8"/>
+  <text x="303" y="334" text-anchor="middle" class="lbl">30rb</text>
+
+  <!-- 6th bar: Sultan outlier -->
+  <rect x="348" y="152" width="42" height="166" rx="6" fill="#FB7185" class="sultan-bar"/>
+  <text x="369" y="334" text-anchor="middle" class="lbl" fill="#FDA4AF">Sultan!</text>
+  <g class="sultan-tag">
+    <rect x="328" y="128" width="84" height="20" rx="6" fill="#881337" stroke="#FB7185" stroke-width="1"/>
+    <text x="370" y="142" text-anchor="middle" class="val" fill="#FFE4E6">Rp 500rb!</text>
+  </g>
+
+  <!-- Median Line (stays calm!) -->
+  <line x1="56" y1="284" x2="418" y2="284" stroke="#34D399" stroke-width="2" stroke-dasharray="5 4"/>
+  <text x="62" y="278" class="val" fill="#34D399">Median ≈ 20–22,5rb (Stabil!)</text>
+
+  <!-- Animated Mean Line (jumps way up when Sultan enters!) -->
+  <g class="mean-line-anim">
+    <line x1="56" y1="280" x2="418" y2="280" stroke="#F59E0B" stroke-width="2.5"/>
+    <text x="62" y="264" class="val mean-badge-before" fill="#FDE68A">Mean Awal: 22rb</text>
+    <text x="62" y="271" class="val mean-badge-after" fill="#FBBF24">Mean Melonjak: 101,7rb! (Tarik Outlier)</text>
+  </g>
+
+  <!-- Mode note -->
+  <rect x="46" y="352" width="378" height="44" rx="9" fill="#0F172A" stroke="#334155"/>
+  <text x="58" y="370" class="panel-s"><tspan fill="#34D399" font-weight="700">Mode = 20rb</tspan> (paling sering muncul) • <tspan fill="#38BDF8" font-weight="700">Median</tspan> tahan outlier</text>
+  <text x="58" y="387" class="panel-s"><tspan fill="#F59E0B" font-weight="700">Mean</tspan> sensitif nilai ekstrem → selalu cek Mean &amp; Median bersamaan!</text>
+
+  <!-- RIGHT PANEL: Real Dataset Proof -->
+  <rect x="458" y="80" width="414" height="330" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+  <text x="476" y="106" class="panel-t">Bukti Nyata pada data_praktikum.csv (1.076 Baris)</text>
+  <text x="476" y="125" class="panel-s">Perbandingan Mode, Median, Mean &amp; Outlier ekstrem di 3 kolom numerik</text>
+
+  <!-- Real Row 1: Harga -->
+  <rect x="476" y="142" width="378" height="76" rx="10" fill="#0F172A" stroke="#FB7185" stroke-width="1.2" class="real-bar"/>
+  <text x="490" y="162" class="panel-t" fill="#FDA4AF">Kolom: Harga (Rp / unit)</text>
+  <text x="490" y="182" class="val" fill="#34D399">Median: Rp 1.500</text>
+  <text x="635" y="182" class="val" fill="#38BDF8">Mode: Rp 1.700</text>
+  <text x="490" y="203" class="val" fill="#F59E0B">Mean: Rp 1.703,78</text>
+  <text x="635" y="203" class="val" fill="#FB7185">Max: Rp 99.970 (!)</text>
+
+  <!-- Real Row 2: Jumlah Order -->
+  <rect x="476" y="228" width="378" height="76" rx="10" fill="#0F172A" stroke="#38BDF8" stroke-width="1.2" class="real-bar"/>
+  <text x="490" y="248" class="panel-t" fill="#7DD3FC">Kolom: Jumlah Order (lembar)</text>
+  <text x="490" y="268" class="val" fill="#34D399">Median: 1.000</text>
+  <text x="635" y="268" class="val" fill="#38BDF8">Mode: 1.000 (55,4%)</text>
+  <text x="490" y="289" class="val" fill="#F59E0B">Mean: 1.904,93</text>
+  <text x="635" y="289" class="val" fill="#FB7185">Max: 40.000 (HVS!)</text>
+
+  <!-- Real Row 3: Total -->
+  <rect x="476" y="314" width="378" height="82" rx="10" fill="#0F172A" stroke="#34D399" stroke-width="1.2" class="real-bar"/>
+  <text x="490" y="334" class="panel-t" fill="#6EE7B7">Kolom: Total Nilai Transaksi (Rp)</text>
+  <text x="490" y="354" class="val" fill="#34D399">Median: Rp 1,80 Jt</text>
+  <text x="635" y="354" class="val" fill="#38BDF8">Mode: Rp 1,70 Jt</text>
+  <text x="490" y="375" class="val" fill="#F59E0B">Mean: Rp 2,35 Jt</text>
+  <text x="635" y="375" class="val" fill="#FB7185">Max: Rp 21,49 Jt</text>
+
+  <text x="872" y="436" text-anchor="end" class="footer">Modul 1 — Praktikum Business Analytics (S1 Bisnis Digital TUS)</text>
+</svg>

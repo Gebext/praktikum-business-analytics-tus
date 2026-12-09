@@ -35,3 +35,17 @@ Dataset *time series* bulanan (72 bulan, Januari 2018 – Desember 2023) yang di
 | :--- | :--- | :--- |
 | `Date` | `date` (`YYYY-MM-DD`) | Tanggal awal bulan (frekuensi bulanan `MS`) |
 | `Penjualan` | `float` | Nilai penjualan bulanan (`85.16` s.d. `281.37`) |
+
+---
+
+## 3. `data_praktikum_modul1.csv`
+
+Dataset transaksi penjualan bahan kemasan & percetakan (1.076 baris, periode `05/08/2022` – `15/11/2023`, pemisah titik koma `sep=';'`) yang digunakan pada **Modul 1 — Data Exploration** (tersedia juga langsung di [`modul/modul-01/data_praktikum.csv`](../modul/modul-01/data_praktikum.csv)).
+
+| Kolom | Tipe Data | Deskripsi |
+| :--- | :--- | :--- |
+| `Tanggal` | `string` (`DD/MM/YYYY`) | Tanggal transaksi penjualan |
+| `Jenis Produk` | `string` | Nama/kode jenis kertas kemasan (94 variasi, mis. `Dupleks310`, `Ivory230`, `CraftLaminasi290`) |
+| `Jumlah Order` | `integer` | Jumlah unit/lembar yang dipesan (`5` s.d. `40.000`) |
+| `Harga` | `integer` | Harga satuan per unit dalam Rupiah (`Rp 100` s.d. `Rp 99.970`) |
+| `Total` | `integer` | Total nilai transaksi dalam Rupiah (`Jumlah Order × Harga`) |

@@ -24,6 +24,7 @@ Melalui rangkaian praktikum ini, mahasiswa diharapkan mampu:
 
 | No | Modul | Topik Utama | Folder | Status |
 | :-: | :--- | :--- | :--- | :-: |
+| 01 | **Data Exploration** | Python & Google Colab, Import CSV (`sep=';'`), `.head/.tail/.shape/.info`, Mean/Median/Mode, Statistika Deskriptif, Korelasi Kendall & Scatterplot + Animasi & Analogi | [`modul-01`](./modul/modul-01/) | ✅ Tersedia |
 | 10 | **Time Series Forecasting: Exponential Smoothing** | Konsep Forecasting, 4 Pola Time Series (Level, Trend, Seasonality, Noise), SES, Holt, Holt-Winters + Visualisasi Animasi | [`modul-10`](./modul/modul-10/) | ✅ Tersedia |
 
 ---
@@ -41,17 +42,24 @@ praktikum-business-analytics-tus/
 ├── datasets/
 │   ├── README.md                              # Katalog & kamus data (data dictionary)
 │   ├── sample_ecommerce_sales.csv             # Dataset transaksi e-commerce
+│   ├── data_praktikum_modul1.csv              # Dataset transaksi kemasan/percetakan (Modul 1)
 │   └── data_penjualan.csv                     # Dataset time series bulanan 2018–2023 (Modul 10)
 ├── templates/
 │   ├── template_modul.md                      # Template penyusunan modul baru
 │   └── template_laporan_praktikum.ipynb       # Template laporan praktikum mahasiswa
 └── modul/
+    ├── modul-01/
+    │   ├── README.md                                        # Modul 1 + diagram alur Mermaid + analogi + 4 animasi SVG
+    │   ├── Modul_01_Data_Exploration.ipynb                  # Notebook praktikum Data Exploration (Google Colab)
+    │   ├── data_praktikum.csv                               # Dataset praktikum Modul 1 (1.076 baris, sep=';')
+    │   ├── simulasi_interaktif.html                         # Simulator Mean vs Median (Outlier) & Korelasi Kendall
+    │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
     └── modul-10/
-        ├── README.md                                       # Modul lengkap + diagram alur Mermaid + animasi SVG
+        ├── README.md                                        # Modul 10 + diagram alur Mermaid + animasi SVG
         ├── Exponential_Smoothing_SES_Holt_HoltWinters.ipynb # Notebook praktikum SES, Holt & Holt-Winters
-        ├── data_penjualan.csv                              # Dataset praktikum Modul 10 (72 bulan)
-        ├── simulasi_interaktif.html                        # Simulator interaktif slider α, β, γ, φ
-        └── assets/                                         # 4 visualisasi animasi vektor (SVG)
+        ├── data_penjualan.csv                               # Dataset praktikum Modul 10 (72 bulan)
+        ├── simulasi_interaktif.html                         # Simulator interaktif slider α, β, γ, φ
+        └── assets/                                          # 4 visualisasi animasi vektor (SVG)
 ```
 
 ---

@@ -1,0 +1,134 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" role="img" aria-label="Animasi Korelasi Kendall dan Matriks Korelasi Nyata">
+  <defs>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .card-t { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .card-s { font: 500 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #CBD5E1; }
+      .mini-note { font: 500 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .hm-hdr { font: 700 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .hm-val { font: 700 13px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #F8FAFC; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .dot-pop { animation: popDot 6s ease-in-out infinite; }
+      @keyframes popDot {
+        0% { opacity: 0.15; r: 2.2; }
+        25%, 82% { opacity: 1; r: 4.2; }
+        100% { opacity: 0.15; r: 2.2; }
+      }
+      .hm-hi { animation: hiPulse 4s ease-in-out infinite; }
+      @keyframes hiPulse {
+        0%, 100% { stroke: #FB7185; stroke-width: 1.5; }
+        50% { stroke: #FDE68A; stroke-width: 3; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="440" rx="16" fill="#0F172A"/>
+  <text x="26" y="36" class="title">Korelasi Data (Kendall's τ): Mengukur Arah &amp; Kekuatan Hubungan</text>
+  <text x="26" y="57" class="subtitle">df.corr(method='kendall', numeric_only=True) — tahan outlier karena bekerja berdasarkan peringkat (rank)</text>
+
+  <!-- 3 Mini Conceptual Scatters -->
+  <g>
+      <rect x="26" y="82" width="180" height="196" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="40" y="106" class="card-t" fill="#FB7185">Korelasi Negatif</text>
+      <text x="40" y="124" class="card-s">τ mendekati -1</text>
+      <rect x="44" y="144" width="144" height="94" rx="6" fill="#0F172A"/>
+      <line x1="58.5" y1="159.2" x2="186.1" y2="227.6" stroke="#FB7185" stroke-width="2" stroke-dasharray="4 3" opacity="0.8"/>
+      <circle cx="61.4" cy="161.1" r="4.2" fill="#FB7185" class="dot-pop" style="animation-delay:0.00s"/>
+    <circle cx="75.9" cy="168.7" r="4.2" fill="#FB7185" class="dot-pop" style="animation-delay:0.08s"/>
+    <circle cx="93.3" cy="178.2" r="4.2" fill="#FB7185" class="dot-pop" style="animation-delay:0.16s"/>
+    <circle cx="107.8" cy="185.8" r="4.2" fill="#FB7185" class="dot-pop" style="animation-delay:0.24s"/>
+    <circle cx="122.3" cy="195.3" r="4.2" fill="#FB7185" class="dot-pop" style="animation-delay:0.32s"/>
+    <circle cx="136.8" cy="202.9" r="4.2" fill="#FB7185" class="dot-pop" style="animation-delay:0.40s"/>
+    <circle cx="151.3" cy="210.5" r="4.2" fill="#FB7185" class="dot-pop" style="animation-delay:0.48s"/>
+    <circle cx="168.7" cy="220" r="4.2" fill="#FB7185" class="dot-pop" style="animation-delay:0.56s"/>
+    <circle cx="183.2" cy="225.7" r="4.2" fill="#FB7185" class="dot-pop" style="animation-delay:0.64s"/>
+      <text x="116" y="260" text-anchor="middle" class="mini-note">Beli grosir → harga turun</text>
+    </g>
+  <g>
+      <rect x="218" y="82" width="180" height="196" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="232" y="106" class="card-t" fill="#94A3B8">Tidak Berkorelasi</text>
+      <text x="232" y="124" class="card-s">τ mendekati 0</text>
+      <rect x="236" y="144" width="144" height="94" rx="6" fill="#0F172A"/>
+      
+      <circle cx="256.3" cy="168.7" r="4.2" fill="#94A3B8" class="dot-pop" style="animation-delay:0.60s"/>
+    <circle cx="270.8" cy="218.1" r="4.2" fill="#94A3B8" class="dot-pop" style="animation-delay:0.68s"/>
+    <circle cx="288.2" cy="185.8" r="4.2" fill="#94A3B8" class="dot-pop" style="animation-delay:0.76s"/>
+    <circle cx="302.7" cy="223.8" r="4.2" fill="#94A3B8" class="dot-pop" style="animation-delay:0.84s"/>
+    <circle cx="314.3" cy="163" r="4.2" fill="#94A3B8" class="dot-pop" style="animation-delay:0.92s"/>
+    <circle cx="331.7" cy="202.9" r="4.2" fill="#94A3B8" class="dot-pop" style="animation-delay:1.00s"/>
+    <circle cx="346.2" cy="176.3" r="4.2" fill="#94A3B8" class="dot-pop" style="animation-delay:1.08s"/>
+    <circle cx="360.7" cy="214.3" r="4.2" fill="#94A3B8" class="dot-pop" style="animation-delay:1.16s"/>
+    <circle cx="372.29999999999995" cy="189.6" r="4.2" fill="#94A3B8" class="dot-pop" style="animation-delay:1.24s"/>
+      <text x="308" y="260" text-anchor="middle" class="mini-note">Pola acak / tak terkait</text>
+    </g>
+  <g>
+      <rect x="410" y="82" width="180" height="196" rx="12" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+      <text x="424" y="106" class="card-t" fill="#34D399">Korelasi Positif</text>
+      <text x="424" y="124" class="card-s">τ mendekati +1</text>
+      <rect x="428" y="144" width="144" height="94" rx="6" fill="#0F172A"/>
+      <line x1="442.5" y1="227.6" x2="570.1" y2="155.4" stroke="#34D399" stroke-width="2" stroke-dasharray="4 3" opacity="0.8"/>
+      <circle cx="445.4" cy="225.7" r="4.2" fill="#34D399" class="dot-pop" style="animation-delay:1.20s"/>
+    <circle cx="459.9" cy="214.3" r="4.2" fill="#34D399" class="dot-pop" style="animation-delay:1.28s"/>
+    <circle cx="474.4" cy="208.6" r="4.2" fill="#34D399" class="dot-pop" style="animation-delay:1.36s"/>
+    <circle cx="488.9" cy="197.2" r="4.2" fill="#34D399" class="dot-pop" style="animation-delay:1.44s"/>
+    <circle cx="506.3" cy="189.6" r="4.2" fill="#34D399" class="dot-pop" style="animation-delay:1.52s"/>
+    <circle cx="520.8" cy="182" r="4.2" fill="#34D399" class="dot-pop" style="animation-delay:1.60s"/>
+    <circle cx="535.3" cy="172.5" r="4.2" fill="#34D399" class="dot-pop" style="animation-delay:1.68s"/>
+    <circle cx="552.7" cy="163" r="4.2" fill="#34D399" class="dot-pop" style="animation-delay:1.76s"/>
+    <circle cx="567.2" cy="157.3" r="4.2" fill="#34D399" class="dot-pop" style="animation-delay:1.84s"/>
+      <text x="500" y="260" text-anchor="middle" class="mini-note">Order naik → Total naik</text>
+    </g>
+
+  <!-- Right Panel: Actual Kendall 3x3 Heatmap from data_praktikum.csv -->
+  <rect x="606" y="82" width="268" height="316" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+  <text x="622" y="108" class="card-t" fill="#38BDF8">Hasil Nyata Matriks Kendall</text>
+  <text x="622" y="126" class="mini-note">data_praktikum.csv (1.076 baris)</text>
+
+  <!-- Column headers -->
+  <text x="712" y="152" text-anchor="middle" class="hm-hdr">Order</text>
+  <text x="774" y="152" text-anchor="middle" class="hm-hdr">Harga</text>
+  <text x="836" y="152" text-anchor="middle" class="hm-hdr">Total</text>
+
+  <!-- Row 1: Order -->
+  <text x="674" y="188" text-anchor="end" class="hm-hdr">Order</text>
+  <rect x="684" y="162" width="56" height="44" rx="6" fill="#0EA5E9" fill-opacity="0.85"/>
+  <text x="712" y="189" text-anchor="middle" class="hm-val">1.00</text>
+  <rect x="746" y="162" width="56" height="44" rx="6" fill="#BE123C" fill-opacity="0.85" class="hm-hi"/>
+  <text x="774" y="189" text-anchor="middle" class="hm-val">-0.29</text>
+  <rect x="808" y="162" width="56" height="44" rx="6" fill="#059669" fill-opacity="0.85"/>
+  <text x="836" y="189" text-anchor="middle" class="hm-val">+0.54</text>
+
+  <!-- Row 2: Harga -->
+  <text x="674" y="238" text-anchor="end" class="hm-hdr">Harga</text>
+  <rect x="684" y="212" width="56" height="44" rx="6" fill="#BE123C" fill-opacity="0.85" class="hm-hi"/>
+  <text x="712" y="239" text-anchor="middle" class="hm-val">-0.29</text>
+  <rect x="746" y="212" width="56" height="44" rx="6" fill="#0EA5E9" fill-opacity="0.85"/>
+  <text x="774" y="239" text-anchor="middle" class="hm-val">1.00</text>
+  <rect x="808" y="212" width="56" height="44" rx="6" fill="#10B981" fill-opacity="0.55"/>
+  <text x="836" y="239" text-anchor="middle" class="hm-val">+0.33</text>
+
+  <!-- Row 3: Total -->
+  <text x="674" y="288" text-anchor="end" class="hm-hdr">Total</text>
+  <rect x="684" y="262" width="56" height="44" rx="6" fill="#059669" fill-opacity="0.85"/>
+  <text x="712" y="289" text-anchor="middle" class="hm-val">+0.54</text>
+  <rect x="746" y="262" width="56" height="44" rx="6" fill="#10B981" fill-opacity="0.55"/>
+  <text x="774" y="289" text-anchor="middle" class="hm-val">+0.33</text>
+  <rect x="808" y="262" width="56" height="44" rx="6" fill="#0EA5E9" fill-opacity="0.85"/>
+  <text x="836" y="289" text-anchor="middle" class="hm-val">1.00</text>
+
+  <!-- Key takeaway inside right card -->
+  <rect x="622" y="320" width="236" height="64" rx="8" fill="#0F172A" stroke="#334155"/>
+  <text x="632" y="339" class="mini-note" fill="#FDA4AF">• Order vs Harga = -0,29 (Negatif)</text>
+  <text x="632" y="356" class="mini-note" fill="#A7F3D0">• Order vs Total = +0,54 (Positif)</text>
+  <text x="632" y="373" class="mini-note" fill="#CBD5E1">• Korelasi ≠ sebab-akibat langsung!</text>
+
+  <!-- Bottom analogy strip under 3 scatters -->
+  <rect x="26" y="294" width="564" height="104" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+  <text x="44" y="320" class="card-t" fill="#FDE68A">💡 Analogi Sederhana Kendall's τ vs Pearson</text>
+  <text x="44" y="343" class="mini-note" fill="#E2E8F0">Bayangkan lomba lari: <tspan fill="#38BDF8" font-weight="700">Pearson</tspan> melihat selisih detik (terganggu jika ada 1 pelari naik motor),</text>
+  <text x="44" y="362" class="mini-note" fill="#E2E8F0">sedangkan <tspan fill="#34D399" font-weight="700">Kendall</tspan> melihat urutan peringkat (Juara 1, 2, 3...) — sehingga sangat cocok untuk</text>
+  <text x="44" y="381" class="mini-note" fill="#E2E8F0">dataset kemasan kita yang memiliki outlier ekstrem seperti Kinstruk150gsm (Rp 99.970)!</text>
+
+  <text x="874" y="426" text-anchor="end" class="footer">Modul 1 — Praktikum Business Analytics (S1 Bisnis Digital TUS)</text>
+</svg>
