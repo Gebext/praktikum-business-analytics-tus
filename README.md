@@ -25,6 +25,7 @@ Melalui rangkaian praktikum ini, mahasiswa diharapkan mampu:
 | No | Modul | Topik Utama | Folder | Status |
 | :-: | :--- | :--- | :--- | :-: |
 | 01 | **Data Exploration** | Python & Google Colab, Import CSV (`sep=';'`), `.head/.tail/.shape/.info`, Mean/Median/Mode, Statistika Deskriptif, Korelasi Kendall & Scatterplot + Animasi & Analogi | [`modul-01`](./modul/modul-01/) | ✅ Tersedia |
+| 02 | **Data Preparation & Data Cleaning** | Definisi Clean vs Dirty (6 Dimensi), Dampak *Garbage In Garbage Out*, 7 Teknik Cleaning (`drop_duplicates`, `strip/title`, `replace`, `to_numeric`, `dropna/fillna`) + Lab Interaktif & Animasi | [`modul-02`](./modul/modul-02/) | ✅ Tersedia |
 | 10 | **Time Series Forecasting: Exponential Smoothing** | Konsep Forecasting, 4 Pola Time Series (Level, Trend, Seasonality, Noise), SES, Holt, Holt-Winters + Visualisasi Animasi | [`modul-10`](./modul/modul-10/) | ✅ Tersedia |
 
 ---
@@ -43,6 +44,7 @@ praktikum-business-analytics-tus/
 │   ├── README.md                              # Katalog & kamus data (data dictionary)
 │   ├── sample_ecommerce_sales.csv             # Dataset transaksi e-commerce
 │   ├── data_praktikum_modul1.csv              # Dataset transaksi kemasan/percetakan (Modul 1)
+│   ├── dataset_regresi_kotor.csv              # Dataset kotor karyawan untuk Data Cleaning (Modul 2)
 │   └── data_penjualan.csv                     # Dataset time series bulanan 2018–2023 (Modul 10)
 ├── templates/
 │   ├── template_modul.md                      # Template penyusunan modul baru
@@ -53,6 +55,12 @@ praktikum-business-analytics-tus/
     │   ├── Modul_01_Data_Exploration.ipynb                  # Notebook praktikum Data Exploration (Google Colab)
     │   ├── data_praktikum.csv                               # Dataset praktikum Modul 1 (1.076 baris, sep=';')
     │   ├── simulasi_interaktif.html                         # Simulator Mean vs Median (Outlier) & Korelasi Kendall
+    │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
+    ├── modul-02/
+    │   ├── README.md                                        # Modul 2 + definisi Clean vs Dirty + dampak + 4 animasi SVG
+    │   ├── Modul_2.ipynb                                    # Notebook Colab praktikum Data Cleaning lengkap
+    │   ├── dataset_regresi_kotor.csv                        # Dataset kotor 127 baris (7 penyakit data, sep=';')
+    │   ├── simulasi_interaktif.html                         # Interactive Data Cleaning Lab (Before/After real-time)
     │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
     └── modul-10/
         ├── README.md                                        # Modul 10 + diagram alur Mermaid + animasi SVG

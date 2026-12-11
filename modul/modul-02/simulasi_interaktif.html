@@ -1,0 +1,478 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Data Cleaning Lab — Modul 2 (Before vs After)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --rose: #fb7185;
+      --amber: #f59e0b;
+      --emerald: #34d399;
+      --sky: #38bdf8;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: 1.4rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .badge {
+      background: rgba(52, 211, 153, 0.14);
+      border: 1px solid var(--emerald);
+      color: #d1fae5;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .grid { display: grid; grid-template-columns: 340px 1fr; gap: 18px; }
+    @media (max-width: 920px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 { font-size: 1rem; margin: 0 0 12px; color: #e2e8f0; }
+    .step-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 9px;
+      cursor: pointer;
+      transition: border-color 0.15s;
+    }
+    .step-item:hover { border-color: var(--sky); }
+    .step-item.done { border-color: var(--emerald); background: rgba(6, 78, 59, 0.25); }
+    .step-item input { margin-top: 3px; accent-color: var(--emerald); transform: scale(1.15); cursor: pointer; }
+    .step-title { font-size: 0.86rem; font-weight: 700; color: #f8fafc; }
+    .step-code { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.74rem; color: var(--sky); margin-top: 2px; }
+    .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+    button {
+      background: #0f172a;
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      border-radius: 9px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button:hover { border-color: var(--sky); }
+    button.play { background: #064e3b; border-color: var(--emerald); color: #d1fae5; }
+    .score-bar-bg {
+      width: 100%;
+      height: 14px;
+      background: #0f172a;
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      margin: 8px 0 6px;
+    }
+    .score-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fb7185, #f59e0b, #34d399);
+      transition: width 0.35s ease;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 680px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .metric-box {
+      background: #0f172a;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric-box .m-name { font-size: 0.74rem; color: var(--muted); }
+    .metric-box .m-val { font-size: 1.15rem; font-weight: 700; margin-top: 3px; }
+    .metric-box .m-sub { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.8rem;
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+    th {
+      text-align: left;
+      padding: 8px 7px;
+      background: #0f172a;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    td {
+      padding: 7px;
+      border-bottom: 1px solid #283548;
+      transition: background 0.25s;
+    }
+    td.dirty { background: rgba(190, 18, 60, 0.28); color: #fecdd3; font-weight: 700; }
+    td.fixed { background: rgba(6, 78, 59, 0.35); color: #a7f3d0; font-weight: 700; }
+    tr.dropped td { opacity: 0.35; text-decoration: line-through; background: rgba(100, 116, 139, 0.14); }
+    .table-wrap { overflow-x: auto; margin-bottom: 16px; }
+    svg { width: 100%; height: auto; display: block; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🧼 Interactive Data Cleaning Lab — Modul 2</h1>
+        <p class="sub">Praktikum Business Analytics • Program Studi S1 Bisnis Digital, Telkom University Surabaya</p>
+      </div>
+      <span class="badge">Simulasi Real-Time: dataset_regresi_kotor.csv</span>
+    </header>
+
+    <div class="grid">
+      <!-- Left: Cleaning Pipeline Controls -->
+      <div class="card">
+        <h2>Pipeline Cleaning (Aktifkan Bertahap)</h2>
+
+        <div style="margin-bottom:14px;">
+          <div style="display:flex; justify-content:space-between; font-size:0.84rem;">
+            <span style="color:#cbd5e1;">Skor Kebersihan Data</span>
+            <strong id="scoreText" style="color:var(--rose);">0% (DIRTY)</strong>
+          </div>
+          <div class="score-bar-bg"><div id="scoreBar" class="score-bar-fill"></div></div>
+        </div>
+
+        <label class="step-item" id="lbl-dedup">
+          <input type="checkbox" id="chk-dedup" />
+          <div>
+            <div class="step-title">1. Hapus Duplikat &amp; Nama Kosong</div>
+            <div class="step-code">drop_duplicates() + dropna(subset=["Nama"])</div>
+          </div>
+        </label>
+
+        <label class="step-item" id="lbl-text">
+          <input type="checkbox" id="chk-text" />
+          <div>
+            <div class="step-title">2. Bersihkan Whitespace &amp; Kapitalisasi</div>
+            <div class="step-code">str.strip() + str.title() (Nama &amp; Asal)</div>
+          </div>
+        </label>
+
+        <label class="step-item" id="lbl-invalid">
+          <input type="checkbox" id="chk-invalid" />
+          <div>
+            <div class="step-title">3. Koreksi Nilai Usia Mustahil</div>
+            <div class="step-code">replace({200: 20, -5: 25})</div>
+          </div>
+        </label>
+
+        <label class="step-item" id="lbl-numeric">
+          <input type="checkbox" id="chk-numeric" />
+          <div>
+            <div class="step-title">4. Konversi Teks ke Angka</div>
+            <div class="step-code">"sepuluh"→10, "delapan juta"→8jt, to_numeric()</div>
+          </div>
+        </label>
+
+        <label class="step-item" id="lbl-gender">
+          <input type="checkbox" id="chk-gender" />
+          <div>
+            <div class="step-title">5. Standarisasi Kategori Gender</div>
+            <div class="step-code">f/FEMALE→Female, M/male→Male, unknown→Unknown</div>
+          </div>
+        </label>
+
+        <label class="step-item" id="lbl-fillna">
+          <input type="checkbox" id="chk-fillna" />
+          <div>
+            <div class="step-title">6. Imputasi Semua Missing Values</div>
+            <div class="step-code">fillna(mean / min / 0 / "Tidak Diketahui")</div>
+          </div>
+        </label>
+
+        <div class="btn-row">
+          <button id="btnAuto" class="play">▶ Auto-Clean Bertahap</button>
+          <button id="btnAll">✓ Bersihkan Semua</button>
+          <button id="btnReset">↺ Reset Kotor</button>
+        </div>
+      </div>
+
+      <!-- Right: Live Dashboard -->
+      <div class="card">
+        <h2>Audit Real-Time Kualitas Dataset</h2>
+        <div class="metrics">
+          <div class="metric-box">
+            <div class="m-name">Variasi Kategori Asal</div>
+            <div class="m-val" id="mAsal" style="color:var(--rose)">10</div>
+            <div class="m-sub" id="mAsalSub">Pecah karena spasi/huruf</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-name">Mean Usia (Tahun)</div>
+            <div class="m-val" id="mUsia" style="color:var(--amber)">-</div>
+            <div class="m-sub" id="mUsiaSub">Bias akibat 200 &amp; -5</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-name">Tipe Kolom Gaji</div>
+            <div class="m-val" id="mGajiType" style="color:var(--rose)">object</div>
+            <div class="m-sub" id="mGajiSub">Gagal .mean() (ada teks!)</div>
+          </div>
+          <div class="metric-box">
+            <div class="m-name">Total Sel Bermasalah</div>
+            <div class="m-val" id="mIssues" style="color:var(--rose)">-</div>
+            <div class="m-sub" id="mIssuesSub">Target: 0 masalah</div>
+          </div>
+        </div>
+
+        <h2>Preview X-Ray Tabel (Merah = Kotor, Hijau = Sudah Diperbaiki)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Nama</th>
+                <th>Asal</th>
+                <th>Divisi</th>
+                <th>Usia</th>
+                <th>LamaKerja</th>
+                <th>Gaji</th>
+                <th>gender</th>
+              </tr>
+            </thead>
+            <tbody id="tableBody"></tbody>
+          </table>
+        </div>
+
+        <h2>Dampak pada Grafik Distribusi Kota (Kolom Asal)</h2>
+        <svg id="asalChart" viewBox="0 0 740 185"></svg>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const rawRows = [
+      { id: 0, Nama: '  Jack Allen',    Asal: 'Mojokerto',    Divisi: 4,    Usia: 45,   LamaKerja: 12,        Gaji: 8800000,       gender: 'Female' },
+      { id: 1, Nama: 'Claire Morgan',   Asal: 'Sidoarjo',     Divisi: 4,    Usia: 42,   LamaKerja: 12,        Gaji: 8850000,       gender: null },
+      { id: 2, Nama: 'Evelyn Clark',    Asal: '  Sidoarjo',   Divisi: 4,    Usia: 39,   LamaKerja: null,      Gaji: 8600000,       gender: 'female' },
+      { id: 3, Nama: 'Aiden Stewart',   Asal: '  mojokerto',  Divisi: null, Usia: 200,  LamaKerja: 'sepuluh', Gaji: 7300000,       gender: 'M' },
+      { id: 4, Nama: 'Noah Smith',      Asal: 'kediri',       Divisi: 2,    Usia: -5,   LamaKerja: 6,         Gaji: 'delapan juta',gender: 'FEMALE' },
+      { id: 5, Nama: 'Emma Cooper',     Asal: '  Surabaya',   Divisi: 1,    Usia: null, LamaKerja: 8,         Gaji: null,          gender: 'unknown' },
+      { id: 6, Nama: 'Andi Santoso',    Asal: 'surabaya',     Divisi: 3,    Usia: 31,   LamaKerja: 5,         Gaji: 6500000,       gender: 'male' },
+      { id: 7, Nama: 'Dewi Wijaya',     Asal: null,           Divisi: 2,    Usia: 29,   LamaKerja: 4,         Gaji: 5800000,       gender: 'f' },
+      { id: 8, Nama: null,              Asal: 'Malang',       Divisi: 1,    Usia: 34,   LamaKerja: 7,         Gaji: 6200000,       gender: 'Male', missingName: true },
+      { id: 9, Nama: '  Jack Allen',    Asal: 'Mojokerto',    Divisi: 4,    Usia: 45,   LamaKerja: 12,        Gaji: 8800000,       gender: 'Female', isDup: true }
+    ];
+
+    const stepIds = ['dedup', 'text', 'invalid', 'numeric', 'gender', 'fillna'];
+    let autoTimer = null;
+
+    function render() {
+      const st = {};
+      stepIds.forEach(k => {
+        st[k] = document.getElementById('chk-' + k).checked;
+        document.getElementById('lbl-' + k).classList.toggle('done', st[k]);
+      });
+
+      const doneCount = stepIds.filter(k => st[k]).length;
+      const pct = Math.round((doneCount / stepIds.length) * 100);
+      document.getElementById('scoreBar').style.width = pct + '%';
+      const scoreEl = document.getElementById('scoreText');
+      scoreEl.textContent = pct === 100 ? '100% (CLEAN ✓)' : `${pct}% (${pct >= 50 ? 'PROSES' : 'DIRTY'})`;
+      scoreEl.style.color = pct === 100 ? 'var(--emerald)' : (pct >= 50 ? 'var(--amber)' : 'var(--rose)');
+
+      // Compute working rows
+      let active = rawRows.map(r => ({ ...r, dropped: false, flags: {} }));
+      if (st.dedup) {
+        active.forEach(r => { if (r.isDup || r.missingName) r.dropped = true; });
+      }
+      const kept = active.filter(r => !r.dropped);
+
+      // Compute usia mean before fillna (after invalid fix if enabled)
+      const usiaVals = kept.map(r => {
+        if (r.Usia === null) return null;
+        if (st.invalid && r.Usia === 200) return 20;
+        if (st.invalid && r.Usia === -5) return 25;
+        return r.Usia;
+      }).filter(v => v !== null);
+      const meanUsia = usiaVals.reduce((a, b) => a + b, 0) / usiaVals.length;
+      const meanUsiaInt = Math.floor(meanUsia);
+
+      let issues = 0;
+      const bodyHtml = active.map(r => {
+        let nama = r.Nama, asal = r.Asal, div = r.Divisi, usia = r.Usia, lama = r.LamaKerja, gaji = r.Gaji, gen = r.gender;
+        let cNama = '', cAsal = '', cDiv = '', cUsia = '', cLama = '', cGaji = '', cGen = '';
+
+        if (!r.dropped) {
+          // Nama
+          if (nama === null) { cNama = 'dirty'; issues++; }
+          else if (/^\s|\s$/.test(nama)) {
+            if (st.text) { nama = nama.trim(); cNama = 'fixed'; } else { cNama = 'dirty'; issues++; }
+          }
+          // Asal
+          if (asal === null) {
+            if (st.fillna) { asal = 'Tidak Diketahui'; cAsal = 'fixed'; } else { cAsal = 'dirty'; issues++; }
+          } else {
+            const cleanA = asal.trim().replace(/^./, ch => ch.toUpperCase());
+            if (asal !== cleanA) {
+              if (st.text) { asal = cleanA; cAsal = 'fixed'; } else { cAsal = 'dirty'; issues++; }
+            }
+          }
+          // Divisi
+          if (div === null) {
+            if (st.fillna) { div = 0; cDiv = 'fixed'; } else { cDiv = 'dirty'; issues++; }
+          }
+          // Usia
+          if (usia === 200 || usia === -5) {
+            if (st.invalid) { usia = usia === 200 ? 20 : 25; cUsia = 'fixed'; } else { cUsia = 'dirty'; issues++; }
+          } else if (usia === null) {
+            if (st.fillna) { usia = meanUsiaInt; cUsia = 'fixed'; } else { cUsia = 'dirty'; issues++; }
+          }
+          // LamaKerja
+          if (typeof lama === 'string') {
+            if (st.numeric) { lama = 10; cLama = 'fixed'; } else { cLama = 'dirty'; issues++; }
+          } else if (lama === null) {
+            if (st.fillna) { lama = 4; cLama = 'fixed'; } else { cLama = 'dirty'; issues++; }
+          }
+          // Gaji
+          if (typeof gaji === 'string') {
+            if (st.numeric) { gaji = 8000000; cGaji = 'fixed'; } else { cGaji = 'dirty'; issues++; }
+          } else if (gaji === null) {
+            if (st.fillna) { gaji = 5800000; cGaji = 'fixed'; } else { cGaji = 'dirty'; issues++; }
+          }
+          // Gender
+          if (gen === null) {
+            if (st.fillna) { gen = 'Unknown'; cGen = 'fixed'; } else { cGen = 'dirty'; issues++; }
+          } else if (!['Male', 'Female', 'Unknown'].includes(gen)) {
+            if (st.gender) {
+              const gLow = gen.trim().toLowerCase();
+              gen = (gLow === 'f' || gLow === 'female') ? 'Female' : ((gLow === 'm' || gLow === 'male') ? 'Male' : 'Unknown');
+              cGen = 'fixed';
+            } else { cGen = 'dirty'; issues++; }
+          }
+          if (r.isDup) issues++;
+        }
+
+        const fmt = v => v === null ? 'NaN' : (typeof v === 'number' && v >= 100000 ? v.toLocaleString('id-ID') : JSON.stringify(v).replace(/^"|"$/g, ''));
+        const showStr = v => (typeof v === 'string' && (/^\s|\s$/.test(v) || v === 'sepuluh' || v === 'delapan juta')) ? `"${v}"` : fmt(v);
+
+        return `<tr class="${r.dropped ? 'dropped' : ''}">
+          <td class="${cNama}">${showStr(nama)}</td>
+          <td class="${cAsal}">${showStr(asal)}</td>
+          <td class="${cDiv}">${fmt(div)}</td>
+          <td class="${cUsia}">${fmt(usia)}</td>
+          <td class="${cLama}">${showStr(lama)}</td>
+          <td class="${cGaji}">${showStr(gaji)}</td>
+          <td class="${cGen}">${fmt(gen)}</td>
+        </tr>`;
+      }).join('');
+      document.getElementById('tableBody').innerHTML = bodyHtml;
+
+      // Asal distribution counts
+      const asalCounts = {};
+      kept.forEach(r => {
+        let a = r.Asal;
+        if (a === null) {
+          if (!st.fillna) return;
+          a = 'Tidak Diketahui';
+        } else if (st.text) {
+          a = a.trim().replace(/^./, ch => ch.toUpperCase());
+        }
+        asalCounts[a] = (asalCounts[a] || 0) + 1;
+      });
+      const asalEntries = Object.entries(asalCounts).sort((a, b) => b[1] - a[1]);
+
+      // Update metric cards
+      const mAsal = document.getElementById('mAsal');
+      mAsal.textContent = asalEntries.length + ' kategori';
+      mAsal.style.color = st.text ? 'var(--emerald)' : 'var(--rose)';
+      document.getElementById('mAsalSub').textContent = st.text ? 'Seragam & siap agregasi ✓' : 'Terpecah spasi & huruf kecil!';
+
+      const mUsia = document.getElementById('mUsia');
+      mUsia.textContent = meanUsia.toFixed(1) + ' thn';
+      mUsia.style.color = st.invalid ? 'var(--emerald)' : 'var(--amber)';
+      document.getElementById('mUsiaSub').textContent = st.invalid ? 'Akurat (200 & -5 dikoreksi) ✓' : 'Bias tinggi akibat 200 & -5!';
+
+      const mGaji = document.getElementById('mGajiType');
+      mGaji.textContent = st.numeric ? 'float64 ✓' : 'object (teks!)';
+      mGaji.style.color = st.numeric ? 'var(--emerald)' : 'var(--rose)';
+      document.getElementById('mGajiSub').textContent = st.numeric ? 'Siap hitung .mean() & Regresi' : '"delapan juta" bikin crash!';
+
+      const mIss = document.getElementById('mIssues');
+      mIss.textContent = issues;
+      mIss.style.color = issues === 0 ? 'var(--emerald)' : 'var(--rose)';
+      document.getElementById('mIssuesSub').textContent = issues === 0 ? 'Data 100% Clean! Siap Export ✓' : 'Sel/baris masih perlu dibersihkan';
+
+      // Render Asal bar chart SVG
+      const W = 740, H = 185, padL = 20, padR = 20, padT = 16, padB = 42;
+      const cw = W - padL - padR, ch = H - padT - padB;
+      const maxV = Math.max(3, ...asalEntries.map(e => e[1]));
+      const slot = cw / Math.max(1, asalEntries.length);
+      const bw = Math.min(72, slot - 12);
+
+      let svg = `<line x1="${padL}" y1="${padT + ch}" x2="${W - padR}" y2="${padT + ch}" stroke="#475569"/>`;
+      asalEntries.forEach(([lbl, v], i) => {
+        const bx = padL + i * slot + (slot - bw) / 2;
+        const bh = (v / maxV) * (ch - 16);
+        const by = padT + ch - bh;
+        const isDirtyLbl = /^\s/.test(lbl) || lbl === lbl.toLowerCase();
+        const col = isDirtyLbl ? '#fb7185' : (lbl === 'Tidak Diketahui' ? '#94a3b8' : '#34d399');
+        const disp = /^\s/.test(lbl) ? `"${lbl}"` : lbl;
+        svg += `<rect x="${bx.toFixed(1)}" y="${by.toFixed(1)}" width="${bw.toFixed(1)}" height="${bh.toFixed(1)}" rx="5" fill="${col}"/>`;
+        svg += `<text x="${(bx + bw / 2).toFixed(1)}" y="${(by - 5).toFixed(1)}" text-anchor="middle" fill="#f8fafc" font-size="11" font-weight="700">${v}</text>`;
+        svg += `<text x="${(bx + bw / 2).toFixed(1)}" y="${H - 16}" text-anchor="middle" fill="${isDirtyLbl ? '#fda4af' : '#cbd5e1'}" font-size="10.5">${disp}</text>`;
+      });
+      document.getElementById('asalChart').innerHTML = svg;
+    }
+
+    stepIds.forEach(k => document.getElementById('chk-' + k).addEventListener('change', render));
+    document.getElementById('btnAll').addEventListener('click', () => {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById('btnAuto').textContent = '▶ Auto-Clean Bertahap'; }
+      stepIds.forEach(k => document.getElementById('chk-' + k).checked = true);
+      render();
+    });
+    document.getElementById('btnReset').addEventListener('click', () => {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; document.getElementById('btnAuto').textContent = '▶ Auto-Clean Bertahap'; }
+      stepIds.forEach(k => document.getElementById('chk-' + k).checked = false);
+      render();
+    });
+    document.getElementById('btnAuto').addEventListener('click', (e) => {
+      if (autoTimer) { clearInterval(autoTimer); autoTimer = null; e.target.textContent = '▶ Auto-Clean Bertahap'; return; }
+      stepIds.forEach(k => document.getElementById('chk-' + k).checked = false);
+      render();
+      e.target.textContent = '⏸ Stop Auto-Clean';
+      let idx = 0;
+      autoTimer = setInterval(() => {
+        if (idx >= stepIds.length) {
+          clearInterval(autoTimer); autoTimer = null;
+          e.target.textContent = '▶ Auto-Clean Bertahap';
+          return;
+        }
+        document.getElementById('chk-' + stepIds[idx]).checked = true;
+        idx++;
+        render();
+      }, 950);
+    });
+
+    render();
+  </script>
+</body>
+</html>

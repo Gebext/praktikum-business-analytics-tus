@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" role="img" aria-label="Animasi Analogi Garbage In Garbage Out Data Cleaning">
+  <defs>
+    <linearGradient id="bg21" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .row-lbl { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .box-t { font: 700 13.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .box-s { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .dot-bad { animation: moveBad 5s linear infinite; }
+      .dot-good { animation: moveGood 5s linear infinite; }
+      .pulse-bad { animation: glowBad 3s ease-in-out infinite; }
+      .pulse-good { animation: glowGood 3s ease-in-out infinite; }
+      @keyframes moveBad {
+        0% { cx: 268; opacity: 0; }
+        10% { opacity: 1; }
+        45% { cx: 334; }
+        55% { cx: 562; }
+        90% { cx: 632; opacity: 1; }
+        100% { cx: 632; opacity: 0; }
+      }
+      @keyframes moveGood {
+        0% { cx: 268; opacity: 0; }
+        10% { opacity: 1; }
+        45% { cx: 334; }
+        55% { cx: 562; }
+        90% { cx: 632; opacity: 1; }
+        100% { cx: 632; opacity: 0; }
+      }
+      @keyframes glowBad { 0%, 100% { stroke: #FB7185; stroke-width: 1.5; } 50% { stroke: #F43F5E; stroke-width: 3; } }
+      @keyframes glowGood { 0%, 100% { stroke: #34D399; stroke-width: 1.5; } 50% { stroke: #10B981; stroke-width: 3; } }
+    </style>
+  </defs>
+
+  <rect width="900" height="440" rx="16" fill="url(#bg21)"/>
+  <text x="28" y="36" class="title">Analogi Dapur Restoran: Prinsip "Garbage In, Garbage Out" (GIGO)</text>
+  <text x="28" y="57" class="subtitle">Sebagus apa pun algoritma AI/analitik, hasilnya tetap salah jika bahan bakunya (data) masih kotor!</text>
+
+  <!-- JALUR ATAS: DIRTY DATA -->
+  <text x="28" y="96" class="row-lbl" fill="#FDA4AF">❌ JALUR 1: TANPA DATA CLEANING (GARBAGE IN → GARBAGE OUT)</text>
+
+  <rect x="28" y="108" width="236" height="114" rx="12" fill="#4C0519" fill-opacity="0.65" stroke="#FB7185" stroke-width="1.4"/>
+  <text x="44" y="132" class="box-t">🥬 Bahan Mentah Kotor</text>
+  <text x="44" y="152" class="box-s">• Sayur layu/busuk → Usia 200 &amp; -5</text>
+  <text x="44" y="169" class="box-s">• Bahan dobel → Baris Duplikat</text>
+  <text x="44" y="186" class="box-s">• Bumbu hilang → Missing (NaN)</text>
+  <text x="44" y="203" class="box-s">• Label acak → "surabaya" vs "Surabaya"</text>
+
+  <line x1="264" y1="165" x2="334" y2="165" stroke="#FB7185" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <polygon points="334,165 325,159 325,171" fill="#FB7185"/>
+
+  <rect x="336" y="122" width="224" height="86" rx="12" fill="#1E293B" stroke="#64748B" stroke-width="1.4"/>
+  <text x="448" y="152" text-anchor="middle" class="box-t">🍳 Langsung Dimasak</text>
+  <text x="448" y="172" text-anchor="middle" class="box-s">Langsung masuk rumus Excel,</text>
+  <text x="448" y="189" text-anchor="middle" class="box-s">Dashboard BI, atau Regresi ML</text>
+
+  <line x1="560" y1="165" x2="632" y2="165" stroke="#FB7185" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <polygon points="632,165 623,159 623,171" fill="#FB7185"/>
+
+  <rect x="634" y="108" width="238" height="114" rx="12" fill="#4C0519" fill-opacity="0.85" stroke="#FB7185" class="pulse-bad"/>
+  <text x="650" y="132" class="box-t" fill="#FFE4E6">💥 Masakan Gagal / Bias!</text>
+  <text x="650" y="152" class="box-s">• KPI kota terpecah 17 kategori</text>
+  <text x="650" y="169" class="box-s">• Mean Usia melenceng (+1,3 thn)</text>
+  <text x="650" y="186" class="box-s">• Kolom Gaji error (tipe teks)</text>
+  <text x="650" y="203" class="box-s">• Keputusan bisnis salah arah!</text>
+
+  <circle cy="165" r="5.5" fill="#FDE047" class="dot-bad"/>
+
+  <!-- JALUR BAWAH: CLEAN DATA -->
+  <text x="28" y="264" class="row-lbl" fill="#6EE7B7">✅ JALUR 2: DENGAN DATA PREPARATION &amp; CLEANING (MODUL 2)</text>
+
+  <rect x="28" y="276" width="236" height="114" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="44" y="300" class="box-t">📥 Data Mentah Masuk</text>
+  <text x="44" y="320" class="box-s">dataset_regresi_kotor.csv</text>
+  <text x="44" y="337" class="box-s">127 baris mentah, 7 kolom</text>
+  <text x="44" y="354" class="box-s">Audit awal: .info(), .isnull(),</text>
+  <text x="44" y="371" class="box-s">.duplicated(), .value_counts()</text>
+
+  <line x1="264" y1="333" x2="334" y2="333" stroke="#34D399" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <polygon points="334,333 325,327 325,339" fill="#34D399"/>
+
+  <rect x="336" y="276" width="224" height="114" rx="12" fill="#0C4A6E" fill-opacity="0.75" stroke="#38BDF8" stroke-width="1.6"/>
+  <text x="448" y="300" text-anchor="middle" class="box-t">🧼 Cuci, Sortir &amp; Standarisasi</text>
+  <text x="448" y="320" text-anchor="middle" class="box-s">1. drop_duplicates() &amp; dropna()</text>
+  <text x="448" y="337" text-anchor="middle" class="box-s">2. str.strip() &amp; str.title()</text>
+  <text x="448" y="354" text-anchor="middle" class="box-s">3. replace() &amp; pd.to_numeric()</text>
+  <text x="448" y="371" text-anchor="middle" class="box-s">4. fillna() sesuai konteks bisnis</text>
+
+  <line x1="560" y1="333" x2="632" y2="333" stroke="#34D399" stroke-width="2.2" stroke-dasharray="5 4"/>
+  <polygon points="632,333 623,327 623,339" fill="#34D399"/>
+
+  <rect x="634" y="276" width="238" height="114" rx="12" fill="#064E3B" fill-opacity="0.85" stroke="#34D399" class="pulse-good"/>
+  <text x="650" y="300" class="box-t" fill="#D1FAE5">⭐ Data Clean Siap Analisis!</text>
+  <text x="650" y="320" class="box-s">• 121 baris unik, 0 missing value</text>
+  <text x="650" y="337" class="box-s">• 6 kota &amp; 3 gender seragam</text>
+  <text x="650" y="354" class="box-s">• Tipe angka &amp; rentang valid</text>
+  <text x="650" y="371" class="box-s">• Siap ke Regresi, EDA &amp; BI ✓</text>
+
+  <circle cy="333" r="5.5" fill="#6EE7B7" class="dot-good"/>
+
+  <text x="28" y="424" class="footer">Fakta Industri: 60%–80% waktu seorang Data Analyst dihabiskan di tahap Data Preparation &amp; Cleaning!</text>
+  <text x="872" y="424" text-anchor="end" class="footer">Modul 2 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

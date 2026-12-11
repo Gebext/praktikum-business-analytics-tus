@@ -1,0 +1,120 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" role="img" aria-label="Animasi Dampak Data Kotor pada Kategori Kota dan Rata-Rata Usia">
+  <defs>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .pt { font: 700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .ps { font: 400 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .lbl { font: 600 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #CBD5E1; }
+      .val { font: 700 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #F8FAFC; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .show-d { animation: dCycle 8s ease-in-out infinite; }
+      .show-c { animation: cCycle 8s ease-in-out infinite; }
+      @keyframes dCycle { 0%, 42% { opacity: 1; } 50%, 92% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes cCycle { 0%, 42% { opacity: 0; } 50%, 92% { opacity: 1; } 100% { opacity: 0; } }
+    </style>
+  </defs>
+
+  <rect width="900" height="440" rx="16" fill="#0F172A"/>
+  <text x="28" y="36" class="title">Dampak Nyata Data Belum Clean terhadap KPI &amp; Statistik Bisnis</text>
+  <text x="28" y="57" class="subtitle">Studi kasus nyata kolom Asal &amp; Usia pada dataset_regresi_kotor.csv (sebelum vs sesudah cleaning)</text>
+
+  <!-- LEFT PANEL: Animated 17 dirty bars -> 6 clean cities -->
+  <rect x="28" y="78" width="470" height="324" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+
+  <g class="show-d">
+    <text x="46" y="104" class="pt" fill="#FDA4AF">❌ Kolom Asal Kotor: Pecah Jadi 17 Kategori Palsu!</text>
+    <text x="46" y="122" class="ps">Spasi &amp; huruf kecil bikin Surabaya terpecah di 3 baris berbeda</text>
+    <text x="148" y="148" text-anchor="end" class="lbl" fill="#CBD5E1">Malang</text>
+      <rect x="156" y="137" width="246.5" height="14" rx="4" fill="#64748B"/>
+      <text x="408.5" y="148" class="val">17</text>
+    <text x="148" y="167.5" text-anchor="end" class="lbl" fill="#CBD5E1">Gresik</text>
+      <rect x="156" y="156.5" width="246.5" height="14" rx="4" fill="#64748B"/>
+      <text x="408.5" y="167.5" class="val">17</text>
+    <text x="148" y="187" text-anchor="end" class="lbl" fill="#CBD5E1">Kediri</text>
+      <rect x="156" y="176" width="217.5" height="14" rx="4" fill="#64748B"/>
+      <text x="379.5" y="187" class="val">15</text>
+    <text x="148" y="206.5" text-anchor="end" class="lbl" fill="#CBD5E1">Surabaya</text>
+      <rect x="156" y="195.5" width="217.5" height="14" rx="4" fill="#64748B"/>
+      <text x="379.5" y="206.5" class="val">15</text>
+    <text x="148" y="226" text-anchor="end" class="lbl" fill="#CBD5E1">Sidoarjo</text>
+      <rect x="156" y="215" width="188.5" height="14" rx="4" fill="#64748B"/>
+      <text x="350.5" y="226" class="val">13</text>
+    <text x="148" y="245.5" text-anchor="end" class="lbl" fill="#CBD5E1">Mojokerto</text>
+      <rect x="156" y="234.5" width="174.0" height="14" rx="4" fill="#64748B"/>
+      <text x="336.0" y="245.5" class="val">12</text>
+    <text x="148" y="265" text-anchor="end" class="lbl" fill="#FDA4AF">"  Mojokerto"</text>
+      <rect x="156" y="254" width="58.0" height="14" rx="4" fill="#FB7185"/>
+      <text x="220.0" y="265" class="val">4</text>
+    <text x="148" y="284.5" text-anchor="end" class="lbl" fill="#FDA4AF">"  Surabaya"</text>
+      <rect x="156" y="273.5" width="43.5" height="14" rx="4" fill="#FB7185"/>
+      <text x="205.5" y="284.5" class="val">3</text>
+    <text x="148" y="304" text-anchor="end" class="lbl" fill="#FDA4AF">"  Sidoarjo"</text>
+      <rect x="156" y="293" width="43.5" height="14" rx="4" fill="#FB7185"/>
+      <text x="205.5" y="304" class="val">3</text>
+    <text x="148" y="323.5" text-anchor="end" class="lbl" fill="#FDA4AF">kediri</text>
+      <rect x="156" y="312.5" width="43.5" height="14" rx="4" fill="#FB7185"/>
+      <text x="205.5" y="323.5" class="val">3</text>
+    <text x="148" y="343" text-anchor="end" class="lbl" fill="#FDA4AF">"  Kediri"</text>
+      <rect x="156" y="332" width="29.0" height="14" rx="4" fill="#FB7185"/>
+      <text x="191.0" y="343" class="val">2</text>
+    <text x="148" y="362.5" text-anchor="end" class="lbl" fill="#FDA4AF">surabaya</text>
+      <rect x="156" y="351.5" width="29.0" height="14" rx="4" fill="#FB7185"/>
+      <text x="191.0" y="362.5" class="val">2</text>
+    <text x="148" y="382" text-anchor="end" class="lbl" fill="#FDA4AF">malang</text>
+      <rect x="156" y="371" width="29.0" height="14" rx="4" fill="#FB7185"/>
+      <text x="191.0" y="382" class="val">2</text>
+  </g>
+
+  <g class="show-c">
+    <text x="46" y="104" class="pt" fill="#6EE7B7">✅ Setelah str.strip() + str.title() + fillna(): 6 Kota Bersih!</text>
+    <text x="46" y="122" class="ps">Agregasi per kota kini 100% akurat untuk laporan manajemen</text>
+    <text x="148" y="164" text-anchor="end" class="lbl">Surabaya</text>
+      <rect x="156" y="150" width="284.0" height="21" rx="5" fill="#38BDF8"/>
+      <text x="448.0" y="165" class="val">20 orang</text>
+    <text x="148" y="197" text-anchor="end" class="lbl">Kediri</text>
+      <rect x="156" y="183" width="284.0" height="21" rx="5" fill="#34D399"/>
+      <text x="448.0" y="198" class="val">20 orang</text>
+    <text x="148" y="230" text-anchor="end" class="lbl">Malang</text>
+      <rect x="156" y="216" width="269.8" height="21" rx="5" fill="#A78BFA"/>
+      <text x="433.8" y="231" class="val">19 orang</text>
+    <text x="148" y="263" text-anchor="end" class="lbl">Gresik</text>
+      <rect x="156" y="249" width="255.6" height="21" rx="5" fill="#F59E0B"/>
+      <text x="419.6" y="264" class="val">18 orang</text>
+    <text x="148" y="296" text-anchor="end" class="lbl">Mojokerto</text>
+      <rect x="156" y="282" width="255.6" height="21" rx="5" fill="#FB7185"/>
+      <text x="419.6" y="297" class="val">18 orang</text>
+    <text x="148" y="329" text-anchor="end" class="lbl">Sidoarjo</text>
+      <rect x="156" y="315" width="241.4" height="21" rx="5" fill="#2DD4BF"/>
+      <text x="405.4" y="330" class="val">17 orang</text>
+    <text x="148" y="362" text-anchor="end" class="lbl">Tdk Diketahui</text>
+      <rect x="156" y="348" width="85.2" height="21" rx="5" fill="#94A3B8"/>
+      <text x="249.2" y="363" class="val">6 orang</text>
+  </g>
+
+  <!-- RIGHT PANEL: 4 Concrete Business Impacts -->
+  <rect x="514" y="78" width="358" height="324" rx="14" fill="#1E293B" stroke="#334155" stroke-width="1.2"/>
+  <text x="532" y="104" class="pt">4 Dampak Fatal Jika Data Tidak Dibersihkan</text>
+
+  <rect x="532" y="120" width="322" height="62" rx="10" fill="#0F172A" stroke="#FB7185"/>
+  <text x="546" y="140" class="pt" fill="#FDA4AF">1. Salah Hitung KPI &amp; Segmentasi</text>
+  <text x="546" y="158" class="ps">Surabaya terbaca 15 orang, padahal aslinya 20</text>
+  <text x="546" y="173" class="ps">orang (+33% selisih!) karena "  Surabaya" &amp; "surabaya".</text>
+
+  <rect x="532" y="190" width="322" height="62" rx="10" fill="#0F172A" stroke="#F59E0B"/>
+  <text x="546" y="210" class="pt" fill="#FDE68A">2. Bias Rata-Rata &amp; Model Regresi</text>
+  <text x="546" y="228" class="ps">Usia = 200 &amp; -5 menarik Mean dari 35,09 → 36,39 thn</text>
+  <text x="546" y="243" class="ps">dan merusak garis prediksi regresi linear!</text>
+
+  <rect x="532" y="260" width="322" height="62" rx="10" fill="#0F172A" stroke="#A78BFA"/>
+  <text x="546" y="280" class="pt" fill="#DDD6FE">3. Kode Error / Gagal Dihitung</text>
+  <text x="546" y="298" class="ps">"delapan juta" &amp; "sepuluh" membuat seluruh kolom</text>
+  <text x="546" y="313" class="ps">Gaji &amp; LamaKerja bertipe teks (object) → tak bisa .mean()!</text>
+
+  <rect x="532" y="330" width="322" height="60" rx="10" fill="#0F172A" stroke="#38BDF8"/>
+  <text x="546" y="350" class="pt" fill="#7DD3FC">4. Double Counting &amp; Pemborosan Biaya</text>
+  <text x="546" y="368" class="ps">Baris duplikat bikin total gaji/pelanggan membengkak</text>
+  <text x="546" y="382" class="ps">dan promo terkirim 2× ke orang yang sama.</text>
+
+  <text x="872" y="426" text-anchor="end" class="footer">Modul 2 — Praktikum Business Analytics (S1 Bisnis Digital TUS)</text>
+</svg>

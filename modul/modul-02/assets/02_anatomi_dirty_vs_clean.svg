@@ -1,0 +1,234 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="100%" role="img" aria-label="Animasi X-Ray Before dan After Data Cleaning">
+  <defs>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .hdr { font: 700 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .cell { font: 600 11px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .cell-muted { font: 600 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .pill-drop { font: 700 10.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #FDE68A; }
+      .phase-badge { font: 700 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .layer-dirty { animation: showDirty 8s ease-in-out infinite; }
+      .layer-clean { animation: showClean 8s ease-in-out infinite; }
+      @keyframes showDirty {
+        0%, 42% { opacity: 1; }
+        50%, 92% { opacity: 0; }
+        100% { opacity: 1; }
+      }
+      @keyframes showClean {
+        0%, 42% { opacity: 0; }
+        50%, 92% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="460" rx="16" fill="#0F172A"/>
+  <text x="30" y="36" class="title">Anatomi Data Kotor vs Data Bersih (dataset_regresi_kotor.csv)</text>
+  <text x="30" y="57" class="subtitle">Amati perubahan otomatis setiap sel bermasalah (merah) menjadi data siap analisis (hijau)</text>
+
+  <!-- Phase indicator pills -->
+  <g class="layer-dirty">
+    <rect x="30" y="70" width="320" height="28" rx="14" fill="#881337" stroke="#FB7185"/>
+    <text x="190" y="88" text-anchor="middle" class="phase-badge" fill="#FFE4E6">🔴 SEBELUM CLEANING (DIRTY DATA)</text>
+  </g>
+  <g class="layer-clean">
+    <rect x="30" y="70" width="320" height="28" rx="14" fill="#064E3B" stroke="#34D399"/>
+    <text x="190" y="88" text-anchor="middle" class="phase-badge" fill="#D1FAE5">🟢 SESUDAH CLEANING (CLEAN DATA)</text>
+  </g>
+
+  <!-- Table Header -->
+  <rect x="32" y="106" width="141" height="24" rx="5" fill="#1E293B"/>
+  <text x="102.5" y="122" text-anchor="middle" class="hdr">Nama</text>
+  <rect x="177" y="106" width="116" height="24" rx="5" fill="#1E293B"/>
+  <text x="235" y="122" text-anchor="middle" class="hdr">Asal</text>
+  <rect x="297" y="106" width="68" height="24" rx="5" fill="#1E293B"/>
+  <text x="331" y="122" text-anchor="middle" class="hdr">Divisi</text>
+  <rect x="369" y="106" width="74" height="24" rx="5" fill="#1E293B"/>
+  <text x="406" y="122" text-anchor="middle" class="hdr">Usia</text>
+  <rect x="447" y="106" width="108" height="24" rx="5" fill="#1E293B"/>
+  <text x="501" y="122" text-anchor="middle" class="hdr">LamaKerja</text>
+  <rect x="559" y="106" width="126" height="24" rx="5" fill="#1E293B"/>
+  <text x="622" y="122" text-anchor="middle" class="hdr">Gaji</text>
+  <rect x="689" y="106" width="92" height="24" rx="5" fill="#1E293B"/>
+  <text x="735" y="122" text-anchor="middle" class="hdr">gender</text>
+  <rect x="785" y="106" width="83" height="24" rx="5" fill="#1E293B"/>
+  <text x="826.5" y="122" text-anchor="middle" class="hdr">Status</text>
+
+  <!-- Dirty layer -->
+  <g class="layer-dirty">
+    <rect x="32" y="136" width="141" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="102.5" y="159" text-anchor="middle" class="cell" fill="#FECDD3">"  Jack Allen"</text>
+<rect x="177" y="136" width="116" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="235" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">"Mojokerto"</text>
+<rect x="297" y="136" width="68" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="331" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">4.0</text>
+<rect x="369" y="136" width="74" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="406" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">45.0</text>
+<rect x="447" y="136" width="108" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="501" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">12.0</text>
+<rect x="559" y="136" width="126" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="622" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">8800000</text>
+<rect x="689" y="136" width="92" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="735" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">Female</text>
+<rect x="785" y="136" width="83" height="38" rx="6" fill="#881337" stroke="#FB7185" stroke-width="1"/>
+        <text x="826.5" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">Whitespace</text>
+<rect x="32" y="182" width="141" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="102.5" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">"Evelyn Clark"</text>
+<rect x="177" y="182" width="116" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="235" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">"Sidoarjo"</text>
+<rect x="297" y="182" width="68" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="331" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">4.0</text>
+<rect x="369" y="182" width="74" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="406" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">39.0</text>
+<rect x="447" y="182" width="108" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="501" y="205" text-anchor="middle" class="cell" fill="#FECDD3">NaN</text>
+<rect x="559" y="182" width="126" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="622" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">8600000</text>
+<rect x="689" y="182" width="92" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="735" y="205" text-anchor="middle" class="cell" fill="#FECDD3">"female"</text>
+<rect x="785" y="182" width="83" height="38" rx="6" fill="#881337" stroke="#FB7185" stroke-width="1"/>
+        <text x="826.5" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">Null &amp; Case</text>
+<rect x="32" y="228" width="141" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="102.5" y="251" text-anchor="middle" class="cell" fill="#E2E8F0">"Aiden Stewart"</text>
+<rect x="177" y="228" width="116" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="235" y="251" text-anchor="middle" class="cell" fill="#FECDD3">"  mojokerto"</text>
+<rect x="297" y="228" width="68" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="331" y="251" text-anchor="middle" class="cell" fill="#FECDD3">NaN</text>
+<rect x="369" y="228" width="74" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="406" y="251" text-anchor="middle" class="cell" fill="#FECDD3">200.0</text>
+<rect x="447" y="228" width="108" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="501" y="251" text-anchor="middle" class="cell" fill="#FECDD3">"sepuluh"</text>
+<rect x="559" y="228" width="126" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="622" y="251" text-anchor="middle" class="cell" fill="#E2E8F0">7300000</text>
+<rect x="689" y="228" width="92" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="735" y="251" text-anchor="middle" class="cell" fill="#FECDD3">"M"</text>
+<rect x="785" y="228" width="83" height="38" rx="6" fill="#881337" stroke="#FB7185" stroke-width="1"/>
+        <text x="826.5" y="251" text-anchor="middle" class="cell" fill="#E2E8F0">4 Penyakit!</text>
+<rect x="32" y="274" width="141" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="102.5" y="297" text-anchor="middle" class="cell" fill="#E2E8F0">"Noah Smith"</text>
+<rect x="177" y="274" width="116" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="235" y="297" text-anchor="middle" class="cell" fill="#FECDD3">"kediri"</text>
+<rect x="297" y="274" width="68" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="331" y="297" text-anchor="middle" class="cell" fill="#E2E8F0">2.0</text>
+<rect x="369" y="274" width="74" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="406" y="297" text-anchor="middle" class="cell" fill="#FECDD3">-5.0</text>
+<rect x="447" y="274" width="108" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="501" y="297" text-anchor="middle" class="cell" fill="#E2E8F0">6.0</text>
+<rect x="559" y="274" width="126" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="622" y="297" text-anchor="middle" class="cell" fill="#FECDD3">"delapan juta"</text>
+<rect x="689" y="274" width="92" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="735" y="297" text-anchor="middle" class="cell" fill="#FECDD3">"FEMALE"</text>
+<rect x="785" y="274" width="83" height="38" rx="6" fill="#881337" stroke="#FB7185" stroke-width="1"/>
+        <text x="826.5" y="297" text-anchor="middle" class="cell" fill="#E2E8F0">Invalid/Teks</text>
+<rect x="32" y="320" width="141" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="102.5" y="343" text-anchor="middle" class="cell" fill="#FECDD3">NaN (Kosong)</text>
+<rect x="177" y="320" width="116" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="235" y="343" text-anchor="middle" class="cell" fill="#FECDD3">"  Surabaya"</text>
+<rect x="297" y="320" width="68" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="331" y="343" text-anchor="middle" class="cell" fill="#E2E8F0">1.0</text>
+<rect x="369" y="320" width="74" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="406" y="343" text-anchor="middle" class="cell" fill="#FECDD3">NaN</text>
+<rect x="447" y="320" width="108" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="501" y="343" text-anchor="middle" class="cell" fill="#E2E8F0">4.0</text>
+<rect x="559" y="320" width="126" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="622" y="343" text-anchor="middle" class="cell" fill="#FECDD3">NaN</text>
+<rect x="689" y="320" width="92" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="735" y="343" text-anchor="middle" class="cell" fill="#FECDD3">"unknown"</text>
+<rect x="785" y="320" width="83" height="38" rx="6" fill="#881337" stroke="#FB7185" stroke-width="1"/>
+        <text x="826.5" y="343" text-anchor="middle" class="cell" fill="#E2E8F0">Drop Baris</text>
+<rect x="32" y="366" width="141" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="102.5" y="389" text-anchor="middle" class="cell" fill="#FECDD3">"Jack Allen"</text>
+<rect x="177" y="366" width="116" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="235" y="389" text-anchor="middle" class="cell" fill="#FECDD3">"Mojokerto"</text>
+<rect x="297" y="366" width="68" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="331" y="389" text-anchor="middle" class="cell" fill="#FECDD3">4.0</text>
+<rect x="369" y="366" width="74" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="406" y="389" text-anchor="middle" class="cell" fill="#FECDD3">45.0</text>
+<rect x="447" y="366" width="108" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="501" y="389" text-anchor="middle" class="cell" fill="#FECDD3">12.0</text>
+<rect x="559" y="366" width="126" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="622" y="389" text-anchor="middle" class="cell" fill="#FECDD3">8800000</text>
+<rect x="689" y="366" width="92" height="38" rx="6" fill="#7F1D1D" stroke="#FB7185" stroke-width="1"/>
+        <text x="735" y="389" text-anchor="middle" class="cell" fill="#FECDD3">Female</text>
+<rect x="785" y="366" width="83" height="38" rx="6" fill="#881337" stroke="#FB7185" stroke-width="1"/>
+        <text x="826.5" y="389" text-anchor="middle" class="cell" fill="#E2E8F0">Duplikat!</text>
+  </g>
+
+  <!-- Clean layer -->
+  <g class="layer-clean">
+    <rect x="32" y="136" width="141" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="102.5" y="159" text-anchor="middle" class="cell" fill="#A7F3D0">Jack Allen</text>
+<rect x="177" y="136" width="116" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="235" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">Mojokerto</text>
+<rect x="297" y="136" width="68" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="331" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">4</text>
+<rect x="369" y="136" width="74" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="406" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">45</text>
+<rect x="447" y="136" width="108" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="501" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">12</text>
+<rect x="559" y="136" width="126" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="622" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">8.800.000</text>
+<rect x="689" y="136" width="92" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="735" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">Female</text>
+<rect x="785" y="136" width="83" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="826.5" y="159" text-anchor="middle" class="cell" fill="#E2E8F0">CLEAN ✓</text>
+<rect x="32" y="182" width="141" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="102.5" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">Evelyn Clark</text>
+<rect x="177" y="182" width="116" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="235" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">Sidoarjo</text>
+<rect x="297" y="182" width="68" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="331" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">4</text>
+<rect x="369" y="182" width="74" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="406" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">39</text>
+<rect x="447" y="182" width="108" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="501" y="205" text-anchor="middle" class="cell" fill="#A7F3D0">1 (min)</text>
+<rect x="559" y="182" width="126" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="622" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">8.600.000</text>
+<rect x="689" y="182" width="92" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="735" y="205" text-anchor="middle" class="cell" fill="#A7F3D0">Female</text>
+<rect x="785" y="182" width="83" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="826.5" y="205" text-anchor="middle" class="cell" fill="#E2E8F0">CLEAN ✓</text>
+<rect x="32" y="228" width="141" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="102.5" y="251" text-anchor="middle" class="cell" fill="#E2E8F0">Aiden Stewart</text>
+<rect x="177" y="228" width="116" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="235" y="251" text-anchor="middle" class="cell" fill="#A7F3D0">Mojokerto</text>
+<rect x="297" y="228" width="68" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="331" y="251" text-anchor="middle" class="cell" fill="#A7F3D0">0</text>
+<rect x="369" y="228" width="74" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="406" y="251" text-anchor="middle" class="cell" fill="#A7F3D0">20</text>
+<rect x="447" y="228" width="108" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="501" y="251" text-anchor="middle" class="cell" fill="#A7F3D0">10</text>
+<rect x="559" y="228" width="126" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="622" y="251" text-anchor="middle" class="cell" fill="#E2E8F0">7.300.000</text>
+<rect x="689" y="228" width="92" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="735" y="251" text-anchor="middle" class="cell" fill="#A7F3D0">Male</text>
+<rect x="785" y="228" width="83" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="826.5" y="251" text-anchor="middle" class="cell" fill="#E2E8F0">CLEAN ✓</text>
+<rect x="32" y="274" width="141" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="102.5" y="297" text-anchor="middle" class="cell" fill="#E2E8F0">Noah Smith</text>
+<rect x="177" y="274" width="116" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="235" y="297" text-anchor="middle" class="cell" fill="#A7F3D0">Kediri</text>
+<rect x="297" y="274" width="68" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="331" y="297" text-anchor="middle" class="cell" fill="#E2E8F0">2</text>
+<rect x="369" y="274" width="74" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="406" y="297" text-anchor="middle" class="cell" fill="#A7F3D0">25</text>
+<rect x="447" y="274" width="108" height="38" rx="6" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+        <text x="501" y="297" text-anchor="middle" class="cell" fill="#E2E8F0">6</text>
+<rect x="559" y="274" width="126" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="622" y="297" text-anchor="middle" class="cell" fill="#A7F3D0">8.000.000</text>
+<rect x="689" y="274" width="92" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="735" y="297" text-anchor="middle" class="cell" fill="#A7F3D0">Female</text>
+<rect x="785" y="274" width="83" height="38" rx="6" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+        <text x="826.5" y="297" text-anchor="middle" class="cell" fill="#E2E8F0">CLEAN ✓</text>
+<rect x="30" y="320" width="840" height="38" rx="7" fill="#1E293B" stroke="#475569" stroke-dasharray="4 3"/>
+        <text x="410" y="343" text-anchor="middle" class="cell-muted">— (Dihapus: dropna Nama) —</text>
+        <text x="826" y="343" text-anchor="middle" class="pill-drop">DROPPED</text>
+<rect x="30" y="366" width="840" height="38" rx="7" fill="#1E293B" stroke="#475569" stroke-dasharray="4 3"/>
+        <text x="410" y="389" text-anchor="middle" class="cell-muted">— (Dihapus: drop_duplicates) —</text>
+        <text x="826" y="389" text-anchor="middle" class="pill-drop">DROPPED</text>
+  </g>
+
+  <text x="30" y="442" class="footer">7 Penyakit Data: Duplikat • Missing (NaN) • Whitespace • Huruf Tak Konsisten • Teks di Kolom Angka • Nilai Mustahil (200/-5) • Kode Gender Kacau</text>
+</svg>

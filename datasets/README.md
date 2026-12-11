@@ -49,3 +49,19 @@ Dataset transaksi penjualan bahan kemasan & percetakan (1.076 baris, periode `05
 | `Jumlah Order` | `integer` | Jumlah unit/lembar yang dipesan (`5` s.d. `40.000`) |
 | `Harga` | `integer` | Harga satuan per unit dalam Rupiah (`Rp 100` s.d. `Rp 99.970`) |
 | `Total` | `integer` | Total nilai transaksi dalam Rupiah (`Jumlah Order × Harga`) |
+
+---
+
+## 4. `dataset_regresi_kotor.csv`
+
+Dataset kotor karyawan/regresi (127 baris mentah, 7 kolom, pemisah titik koma `sep=';'`) yang digunakan pada **Modul 2 — Data Preparation & Data Cleaning** (tersedia juga langsung di [`modul/modul-02/dataset_regresi_kotor.csv`](../modul/modul-02/dataset_regresi_kotor.csv)). Sengaja dirancang mengandung 7 jenis *dirty data* (duplikat, `NaN`, *whitespace*, inkonsistensi kapitalisasi & kode gender, teks nyasar `"sepuluh"`/`"delapan juta"`, serta nilai mustahil `Usia = 200` dan `-5`).
+
+| Kolom | Kondisi Kotor Awal | Target Setelah Cleaning |
+| :--- | :--- | :--- |
+| `Nama` | 3 kosong + spasi ekstra | `dropna(subset=['Nama'])` + `.str.strip()` |
+| `Asal` | 17 variasi spasi/kapital + 6 kosong | 6 kota Jawa Timur baku + `"Tidak Diketahui"` |
+| `Divisi` | 7 kosong (`NaN`) | Diisi `0` (`fillna(0)`) |
+| `Usia` | Nilai mustahil (`200`, `-5`) + 9 kosong | Dikoreksi (`20`, `25`) + imputasi *mean* dibulatkan |
+| `LamaKerja` | Teks `"sepuluh"`, `"lima tahun"` + 9 kosong | Konversi `to_numeric(errors='coerce')` + imputasi `min` |
+| `Gaji` | Teks `"delapan juta"`, `"tidak tahu"` + 7 kosong | Konversi `to_numeric(errors='coerce')` + imputasi `min` |
+| `gender` | 15 variasi (`f`/`F`/`FEMALE`/`m`/`unknown`, dll.) + 33 kosong | 3 kategori baku: `Female`, `Male`, `Unknown` |

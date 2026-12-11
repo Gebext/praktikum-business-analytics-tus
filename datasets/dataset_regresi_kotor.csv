@@ -1,0 +1,128 @@
+Nama;Asal;Divisi;Usia;LamaKerja;Gaji;gender
+Jack Allen;Mojokerto;4.0;45.0;12.0;8800000.0;Female
+Claire Morgan;Sidoarjo;4.0;42.0;12.0;8850000.0;
+Evelyn Clark;Sidoarjo;4.0;39.0;;8600000.0;female
+Emma Cooper;Malang;1.0;41.0;12.0;7400000.0;Male
+Aiden Stewart;mojokerto;3.0;33.0;10.0;7300000.0;Male
+  Liam Brown  ;Mojokerto;1.0;44.0;12.0;8300000.0;MALE
+Noah Taylor;  Mojokerto;2.0;41.0;12.0;8700000.0;  female
+Oliver Lewis;Surabaya;3.0;27.0;4.0;6400000.0;F
+Elijah Kurniawan;Sidoarjo;4.0;46.0;11.0;8900000.0;F
+Lucas Johnson;Surabaya;1.0;34.0;1.0;5000000.0;female
+Mason Wilson;Surabaya;2.0;;3.0;5600000.0;nan
+Ethan Martin;Surabaya;3.0;42.0;10.0;8300000.0;nan
+Logan Pratama;Sidoarjo;4.0;31.0;;6500000.0;
+Jacob Permata;  Sidoarjo;1.0;34.0;2.0;5200000.0;male
+Michael Miller;Surabaya;2.0;25.0;2.0;;
+Daniel White;kediri;;26.0;2.0;6000000.0;male
+Henry Santoso;;;35.0;10.0;8700000.0;  Male
+Jackson Nugroho;Mojokerto;;200.0;6.0;6300000.0;unknown
+  Sebastian Jones  ;Mojokerto;;39.0;5.0;6200000.0;f
+Owen Anderson;Malang;;36.0;14.0;9300000.0;female
+Caleb Walker;Surabaya;;27.0;4.0;6600000.0;female
+Nathan Hidayat;  Mojokerto;;35.0;1.0;4500000.0;f
+Ryan Williams;Gresik;2.0;24.0;2.0;5500000.0;
+Dylan Moore;Gresik;3.0;30.0;sepuluh;6100000.0;Male
+Luke Clark;Gresik;4.0;;14.0;10000000.0;  female
+Olivia Saputra;Malang;1.0;35.0;7.0;6600000.0;f
+Emma Smith;Kediri;2.0;35.0;;5300000.0;unknown
+Ava Davis;;3.0;29.0;7.0;7200000.0;Female
+Sophia Harris;Mojokerto;4.0;31.0;1.0;;M
+Isabella Wijaya;Gresik;1.0;40.0;11.0;delapan juta;MALE
+Mia Rahmawati;Mojokerto;2.0;32.0;1.0;5400000.0;  Male
+  Charlotte Garcia  ;  Surabaya;3.0;42.0;13.0;9200000.0;Female
+Amelia Thomas;Surabaya;4.0;41.0;10.0;8400000.0;FEMALE
+Harper Hall;Malang;1.0;-5.0;12.0;8000000.0;FEMALE
+Ella Setiawan;Sidoarjo;2.0;36.0;5.0;6100000.0;
+;Sidoarjo;3.0;33.0;1.0;5300000.0;male
+Scarlett Taylor;malang;4.0;32.0;7.0;7500000.0;unknown
+Grace Lewis;Kediri;1.0;33.0;3.0;5300000.0;M
+Chloe Kurniawan;Kediri;2.0;40.0;13.0;8600000.0;unknown
+Victoria Johnson;Surabaya;3.0;;11.0;8700000.0;
+Riley Wilson;Surabaya;4.0;39.0;4.0;6800000.0;Male
+Zoey Martin;Malang;1.0;38.0;3.0;5400000.0;nan
+Nora Pratama;surabaya;2.0;26.0;;5400000.0;
+Lily Permata;Kediri;3.0;35.0;13.0;9300000.0;
+  Hannah Miller  ;Malang;4.0;36.0;3.0;;f
+Budi White;  Surabaya;1.0;35.0;2.0;5100000.0;f
+Siti Santoso;Kediri;2.0;28.0;3.0;5800000.0;FEMALE
+Andi Nugroho;Mojokerto;3.0;27.0;lima tahun;6900000.0;
+Dewi Jones;;4.0;40.0;13.0;9500000.0;Female
+Rizky Anderson;Malang;1.0;31.0;1.0;4500000.0;
+Putri Walker;;2.0;34.0;10.0;7800000.0;female
+Fajar Hidayat;Mojokerto;3.0;30.0;7.0;7500000.0;male
+Nadia Williams;Mojokerto;4.0;32.0;7.0;7600000.0;Female
+Dimas Moore;Gresik;1.0;30.0;5.0;6000000.0;  female
+Ayu Clark;  Kediri;2.0;;4.0;6300000.0;
+Bagas Saputra;Mojokerto;3.0;32.0;10.0;8100000.0;F
+Intan Smith;  Sidoarjo;4.0;33.0;7.0;7800000.0;
+  Yoga Davis  ;Kediri;1.0;47.0;;8400000.0;FEMALE
+Rina Harris;Surabaya;2.0;29.0;4.0;6200000.0;female
+Arif Wijaya;Gresik;3.0;47.0;12.0;8700000.0;Female
+Lestari Rahmawati;Gresik;4.0;25.0;3.0;;
+Hendra Garcia;Malang;1.0;36.0;6.0;6300000.0;
+Wulan Thomas;Gresik;2.0;46.0;12.0;8700000.0;  female
+Bayu Hall;  Sidoarjo;3.0;26.0;2.0;5800000.0;Male
+Mega Setiawan;Kediri;4.0;36.0;6.0;7200000.0;
+Liam Brown;kediri;1.0;31.0;2.0;5000000.0;
+Noah Taylor;Sidoarjo;2.0;37.0;4.0;6200000.0;f
+Oliver Lewis;Kediri;3.0;38.0;4.0;6600000.0;Male
+Elijah Kurniawan;Gresik;4.0;43.0;12.0;tidak tahu;Female
+Lucas Johnson;Kediri;1.0;;13.0;8300000.0;unknown
+  Mason Wilson  ;Gresik;2.0;45.0;10.0;7600000.0;  Male
+Ethan Martin;Surabaya;3.0;34.0;7.0;7400000.0;f
+Logan Pratama;Sidoarjo;4.0;38.0;12.0;9500000.0;nan
+Jacob Permata;Sidoarjo;1.0;44.0;;7500000.0;nan
+Michael Miller;malang;2.0;28.0;4.0;5900000.0;FEMALE
+Daniel White;Kediri;3.0;33.0;8.0;7600000.0;FEMALE
+Henry Santoso;Kediri;4.0;37.0;10.0;;Male
+Jackson Nugroho;Kediri;1.0;24.0;2.0;5100000.0;  Male
+Sebastian Jones;Gresik;2.0;42.0;9.0;7700000.0;
+Owen Anderson;Malang;3.0;45.0;13.0;9100000.0;Male
+;  Gresik;4.0;41.0;7.0;7900000.0;female
+Nathan Hidayat;Gresik;1.0;48.0;13.0;8300000.0;
+Ryan Williams;kediri;2.0;26.0;1.0;5100000.0;Female
+  Dylan Moore  ;Surabaya;3.0;38.0;12.0;9000000.0;
+Luke Clark;Surabaya;4.0;;7.0;8000000.0; 
+Olivia Saputra;Gresik;1.0;34.0;7.0;6800000.0;F
+Emma Smith;;2.0;42.0;10.0;8100000.0;
+Ava Davis;  Kediri;3.0;31.0;2.0;5800000.0;  Male
+Sophia Harris;Sidoarjo;4.0;33.0;11.0;8800000.0;Female
+Isabella Wijaya;Gresik;1.0;33.0;;7100000.0; 
+Mia Rahmawati;Surabaya;2.0;29.0;7.0;7100000.0;MALE
+Charlotte Garcia;  Surabaya;3.0;39.0;9.0;8100000.0;female
+Amelia Thomas;  mojokerto;4.0;36.0;10.0;;m
+Harper Hall;Malang;1.0;27.0;1.0;5000000.0;MALE
+Ella Setiawan;Sidoarjo;2.0;34.0;2.0;5200000.0;m
+Aria Brown;Mojokerto;3.0;46.0;13.0;9100000.0;f
+  Scarlett Taylor  ;Sidoarjo;4.0;;10.0;8500000.0;
+Grace Lewis;Malang;1.0;43.0;12.0;8000000.0;
+Chloe Kurniawan;Gresik;2.0;33.0;7.0;7100000.0;
+Victoria Johnson;Malang;3.0;41.0;11.0;8400000.0;
+Riley Wilson;  Mojokerto;4.0;32.0;7.0;7500000.0;
+Zoey Martin;surabaya;1.0;43.0;;8700000.0;m
+Nora Pratama;sidoarjo;2.0;35.0;4.0;6300000.0;M
+Lily Permata;Kediri;3.0;32.0;10.0;8400000.0;
+Hannah Miller;Malang;4.0;46.0;13.0;9500000.0;Male
+Budi White;Sidoarjo;1.0;25.0;3.0;5100000.0;female
+Siti Santoso;Malang;2.0;33.0;4.0;;f
+Andi Nugroho;Surabaya;3.0;;9.0;7800000.0;unknown
+Dewi Jones;Mojokerto;4.0;35.0;7.0;8000000.0;F
+  Rizky Anderson  ;Gresik;1.0;29.0;4.0;5500000.0;
+Putri Walker;Malang;2.0;33.0;7.0;7100000.0;
+Fajar Hidayat;Kediri;3.0;34.0;4.0;6400000.0;
+Nadia Williams;Kediri;4.0;42.0;12.0;9500000.0;Female
+Dimas Moore;;1.0;36.0;;6300000.0;unknown
+Ayu Clark;Gresik;2.0;25.0;2.0;5500000.0;
+Bagas Saputra;Malang;3.0;39.0;12.0;8900000.0;  Male
+Intan Smith;Malang;4.0;;3.0;6800000.0;Male
+Yoga Davis;  Mojokerto;1.0;32.0;9.0;6900000.0;unknown
+Rina Harris;Mojokerto;2.0;32.0;7.0;7000000.0;
+Arif Wijaya;  Mojokerto;3.0;44.0;10.0;8300000.0;
+;Surabaya;4.0;29.0;4.0;7000000.0;nan
+Hendra Garcia;Sidoarjo;1.0;37.0;2.0;4800000.0;  Male
+  Wulan Thomas  ;Surabaya;2.0;31.0;6.0;6500000.0;M
+Bayu Hall;Surabaya;3.0;40.0;9.0;7800000.0;
+Jack Allen;Mojokerto;4.0;45.0;12.0;8800000.0;Female
+Emma Cooper;Malang;1.0;41.0;12.0;7400000.0;Male
+Mason Wilson;Surabaya;2.0;;3.0;5600000.0;nan
