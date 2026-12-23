@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Interactive Classification Lab — Modul 4 (Decision Tree vs Naive Bayes)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --sky: #38bdf8;
+      --emerald: #34d399;
+      --amber: #f59e0b;
+      --rose: #fb7185;
+      --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px;
+    }
+    .container { max-width: 1200px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    h1 { font-size: 1.42rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .badge {
+      background: rgba(192, 132, 252, 0.14);
+      border: 1px solid var(--purple);
+      color: #f3e8ff;
+      padding: 6px 13px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 600;
+    }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.18s;
+    }
+    .tab-btn:hover { border-color: var(--sky); color: var(--text); }
+    .tab-btn.active { background: rgba(56, 189, 248, 0.16); border-color: var(--sky); color: #f8fafc; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+
+    .grid { display: grid; grid-template-columns: 355px 1fr; gap: 18px; }
+    @media (max-width: 940px) { .grid { grid-template-columns: 1fr; } }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 { font-size: 1.02rem; margin: 0 0 12px; color: #e2e8f0; }
+
+    .ctrl-group {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 11px 12px;
+      margin-bottom: 10px;
+    }
+    .ctrl-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      font-size: 0.84rem;
+      font-weight: 600;
+    }
+    .ctrl-val { font-family: ui-monospace, Menlo, Consolas, monospace; color: var(--sky); font-weight: 700; }
+    select, input[type="range"] { width: 100%; }
+    select {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 8px;
+      padding: 7px 10px;
+      font-size: 0.84rem;
+    }
+    input[type="range"] { accent-color: var(--sky); cursor: pointer; }
+    .hint { font-size: 0.76rem; color: var(--muted); margin-top: 4px; line-height: 1.4; }
+
+    .btn-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 8px; }
+    button.action {
+      background: var(--panel);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 7px 11px;
+      border-radius: 9px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    button.action:hover { border-color: var(--sky); }
+
+    .duel-cards { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
+    @media (max-width: 640px) { .duel-cards { grid-template-columns: 1fr; } }
+    .model-box {
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .model-box.churn { border-color: var(--rose); background: rgba(76, 5, 25, 0.45); }
+    .model-box.stay { border-color: var(--emerald); background: rgba(6, 78, 59, 0.35); }
+    .verdict { font-size: 1.25rem; font-weight: 800; margin: 6px 0 4px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+    .prob-track { width: 100%; height: 12px; background: #0f172a; border-radius: 999px; overflow: hidden; border: 1px solid var(--border); margin: 8px 0; }
+    .prob-fill { height: 100%; transition: width 0.3s ease; }
+
+    /* Interactive Tree SVG */
+    .tree-wrap {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px;
+      margin-bottom: 12px;
+    }
+    .t-node { transition: all 0.25s ease; opacity: 0.42; }
+    .t-node.active { opacity: 1; }
+    .t-edge { transition: all 0.25s ease; opacity: 0.25; }
+    .t-edge.active { opacity: 1; stroke-width: 3.2; }
+
+    /* Confusion Matrix Grid */
+    .cm-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 14px; }
+    .cm-cell {
+      border-radius: 11px;
+      padding: 14px;
+      text-align: center;
+      border: 1.5px solid var(--border);
+    }
+    .cm-num { font-size: 1.65rem; font-weight: 800; font-family: ui-monospace, Menlo, Consolas, monospace; margin: 4px 0; }
+    .cm-tn { background: rgba(6, 78, 59, 0.5); border-color: var(--emerald); }
+    .cm-fp { background: rgba(69, 26, 3, 0.55); border-color: var(--amber); }
+    .cm-fn { background: rgba(76, 5, 25, 0.65); border-color: var(--rose); }
+    .cm-tp { background: rgba(12, 74, 110, 0.65); border-color: var(--sky); }
+
+    .metrics { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px; }
+    @media (max-width: 680px) { .metrics { grid-template-columns: repeat(2, 1fr); } }
+    .metric-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .metric-box .m-name { font-size: 0.73rem; color: var(--muted); }
+    .metric-box .m-val { font-size: 1.15rem; font-weight: 800; margin-top: 3px; font-family: ui-monospace, Menlo, Consolas, monospace; }
+
+    canvas {
+      width: 100%;
+      height: 300px;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: block;
+    }
+    .advice-box {
+      background: rgba(12, 74, 110, 0.35);
+      border: 1px solid var(--sky);
+      border-radius: 10px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.5;
+    }
+    table.cmp { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-top: 8px; }
+    table.cmp th, table.cmp td { padding: 9px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    table.cmp th { color: var(--muted); }
+    .win { color: var(--emerald); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🌳 Interactive Classification Lab — Modul 4</h1>
+        <p class="sub">Simulasi langsung Decision Tree vs Naive Bayes pada dataset nyata Customer Churn (7.043 pelanggan), plus Lab Threshold Confusion Matrix &amp; ROC-AUC!</p>
+      </div>
+      <span class="badge">Prodi S1 Bisnis Digital — Telkom University Surabaya</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-tree">1. 🌳 Duel Prediksi: Decision Tree vs Naive Bayes</button>
+      <button class="tab-btn" data-tab="tab-cm">2. 🎯 Lab Confusion Matrix &amp; Threshold ROC-AUC</button>
+      <button class="tab-btn" data-tab="tab-cost">3. 💰 Kalkulator Dampak Biaya Bisnis (FP vs FN)</button>
+    </div>
+
+    <!-- ==================== TAB 1: TREE VS NAIVE BAYES ==================== -->
+    <section id="tab-tree" class="tab-panel active">
+      <div class="grid">
+        <div class="card">
+          <h2>👤 Atur Profil Pelanggan Baru</h2>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><span>Jenis Kontrak (Contract)</span></div>
+            <select id="selContract">
+              <option value="Month-to-month" selected>Month-to-month (Bulanan — Risiko Tinggi)</option>
+              <option value="One year">One year (Kontrak 1 Tahun)</option>
+              <option value="Two year">Two year (Kontrak 2 Tahun — Paling Loyal)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><span>Layanan Internet (InternetService)</span></div>
+            <select id="selInternet">
+              <option value="Fiber optic" selected>Fiber optic (Churn Rate 41,9%)</option>
+              <option value="DSL">DSL (Churn Rate 19,0%)</option>
+              <option value="No">No Internet (Churn Rate 7,4%)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <span>Lama Berlangganan (tenure)</span>
+              <span class="ctrl-val" id="valTenure">6 bulan</span>
+            </div>
+            <input type="range" id="sliderTenure" min="1" max="72" value="6" />
+            <div class="hint">Batas kritis di Decision Tree PDF: <strong>≤ 14,5 bulan</strong>.</div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><span>Metode Pembayaran (PaymentMethod)</span></div>
+            <select id="selPayment">
+              <option value="Electronic check" selected>Electronic check (Churn Rate 45,3%)</option>
+              <option value="Mailed check">Mailed check (19,1%)</option>
+              <option value="Bank transfer (automatic)">Bank transfer (automatic — 16,7%)</option>
+              <option value="Credit card (automatic)">Credit card (automatic — 15,2%)</option>
+            </select>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head"><span>Layanan Tambahan (Keamanan &amp; Support)</span></div>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;margin-bottom:5px;cursor:pointer;">
+              <input type="checkbox" id="chkSecurity" style="width:auto;accent-color:#34d399;" /> Punya OnlineSecurity (Proteksi)
+            </label>
+            <label style="display:flex;align-items:center;gap:8px;font-size:0.83rem;cursor:pointer;">
+              <input type="checkbox" id="chkSupport" style="width:auto;accent-color:#34d399;" /> Punya TechSupport (Bantuan Teknis)
+            </label>
+          </div>
+
+          <div class="btn-row">
+            <button class="action" onclick="presetCust('high')">🔥 Risiko Tinggi</button>
+            <button class="action" onclick="presetCust('mid')">⚠️ Abu-abu (Beda Model!)</button>
+            <button class="action" onclick="presetCust('low')">🛡️ Loyal</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="duel-cards">
+            <div class="model-box" id="boxDT">
+              <div style="font-size:0.78rem;color:#7dd3fc;font-weight:700;">🌳 MODEL 1 — DECISION TREE (PDF)</div>
+              <div class="verdict" id="dtVerdict">CHURN (1)</div>
+              <div class="prob-track"><div class="prob-fill" id="dtBar" style="width:70%;background:#fb7185;"></div></div>
+              <div class="hint" id="dtReason">Jalur: Bulanan → Fiber Optic → tenure ≤ 14,5 bln (70,1% Churn)</div>
+            </div>
+
+            <div class="model-box" id="boxNB">
+              <div style="font-size:0.78rem;color:#fde68a;font-weight:700;">🎲 MODEL 2 — NAIVE BAYES (TEOREMA BAYES)</div>
+              <div class="verdict" id="nbVerdict">CHURN (1)</div>
+              <div class="prob-track"><div class="prob-fill" id="nbBar" style="width:88%;background:#f59e0b;"></div></div>
+              <div class="hint" id="nbReason">Mengalikan Prior 26,5% × Likelihood seluruh 6 fitur!</div>
+            </div>
+          </div>
+
+          <h2>🔎 Jalur Keputusan Menyala di Decision Tree (Real-Time)</h2>
+          <div class="tree-wrap">
+            <svg viewBox="0 0 700 265" width="100%" style="display:block;">
+              <!-- Edges -->
+              <line id="e-root-l" class="t-edge" x1="270" y1="54" x2="120" y2="108" stroke="#34d399" stroke-width="2"/>
+              <line id="e-root-r" class="t-edge" x1="360" y1="54" x2="465" y2="108" stroke="#fb7185" stroke-width="2"/>
+              <line id="e-fib-l"  class="t-edge" x1="425" y1="158" x2="290" y2="196" stroke="#34d399" stroke-width="2"/>
+              <line id="e-fib-r"  class="t-edge" x1="505" y1="158" x2="545" y2="196" stroke="#fb7185" stroke-width="2"/>
+              <line id="e-ten-l"  class="t-edge" x1="510" y1="226" x2="425" y2="238" stroke="#fb7185" stroke-width="2"/>
+              <line id="e-ten-r"  class="t-edge" x1="580" y1="226" x2="625" y2="238" stroke="#34d399" stroke-width="2"/>
+
+              <!-- Root -->
+              <g id="n-root" class="t-node active">
+                <rect x="200" y="10" width="230" height="44" rx="8" fill="#1e3a8a" stroke="#38bdf8" stroke-width="1.6"/>
+                <text x="315" y="29" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Contract == Month-to-month?</text>
+                <text x="315" y="45" text-anchor="middle" fill="#bae6fd" font-size="10">Root Node (samples = 4.930)</text>
+              </g>
+
+              <!-- Leaf Stay Contract -->
+              <g id="n-leaf-contract" class="t-node">
+                <rect x="22" y="108" width="196" height="50" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.6"/>
+                <text x="120" y="128" text-anchor="middle" fill="#d1fae5" font-size="11" font-weight="700">LEAF: BERTAHAN (7,4% Churn)</text>
+                <text x="120" y="146" text-anchor="middle" fill="#a7f3d0" font-size="10">Kontrak 1–2 Tahun Sangat Aman</text>
+              </g>
+
+              <!-- Node Fiber -->
+              <g id="n-fiber" class="t-node">
+                <rect x="352" y="108" width="228" height="50" rx="8" fill="#3b0764" stroke="#c084fc" stroke-width="1.6"/>
+                <text x="466" y="128" text-anchor="middle" fill="#f8fafc" font-size="11.5" font-weight="700">Internet == Fiber Optic?</text>
+                <text x="466" y="146" text-anchor="middle" fill="#e9d5ff" font-size="10">Kontrak Bulanan (samples = 2.728)</text>
+              </g>
+
+              <!-- Leaf DSL -->
+              <g id="n-leaf-dsl" class="t-node">
+                <rect x="155" y="196" width="205" height="52" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+                <text x="257" y="217" text-anchor="middle" fill="#d1fae5" font-size="11" font-weight="700">LEAF: BERTAHAN (28,8% Churn)</text>
+                <text x="257" y="235" text-anchor="middle" fill="#a7f3d0" font-size="10">DSL / Tanpa Internet</text>
+              </g>
+
+              <!-- Node Tenure + Split Leaves -->
+              <g id="n-tenure" class="t-node">
+                <rect x="442" y="182" width="210" height="34" rx="8" fill="#451a03" stroke="#f59e0b" stroke-width="1.5"/>
+                <text x="547" y="203" text-anchor="middle" fill="#fef3c7" font-size="11" font-weight="700">tenure ≤ 14,5 bulan?</text>
+              </g>
+
+              <g id="n-leaf-churn" class="t-node">
+                <rect x="378" y="224" width="160" height="34" rx="8" fill="#4c0519" stroke="#fb7185" stroke-width="1.8"/>
+                <text x="458" y="245" text-anchor="middle" fill="#ffe4e6" font-size="11" font-weight="700">CHURN! (70,1%)</text>
+              </g>
+
+              <g id="n-leaf-stay" class="t-node">
+                <rect x="548" y="224" width="142" height="34" rx="8" fill="#064e3b" stroke="#34d399" stroke-width="1.5"/>
+                <text x="619" y="245" text-anchor="middle" fill="#d1fae5" font-size="11" font-weight="700">BERTAHAN (41,5%)</text>
+              </g>
+            </svg>
+          </div>
+
+          <div class="advice-box" id="bizAdvice">
+            <strong>💡 Rekomendasi Aksi Bisnis:</strong> —
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2: CONFUSION MATRIX & ROC THRESHOLD ==================== -->
+    <section id="tab-cm" class="tab-panel">
+      <div class="grid">
+        <div class="card">
+          <h2>🎚️ Geser Ambang Batas (Threshold)</h2>
+          <p class="hint" style="margin-bottom:12px;">
+            Model klasifikasi sebenarnya mengeluarkan <strong>probabilitas (0%–100%)</strong>. Jika peluang ≥ <em>Threshold</em>, pelanggan dicap <strong>CHURN (1)</strong>!
+          </p>
+
+          <div class="ctrl-group" style="border-color:var(--amber);">
+            <div class="ctrl-head">
+              <span>Decision Threshold (Batas Alarm)</span>
+              <span class="ctrl-val" id="valThresh" style="color:#f59e0b;">0.50 (50%)</span>
+            </div>
+            <input type="range" id="sliderThresh" min="0.10" max="0.90" step="0.02" value="0.50" />
+            <div class="hint">
+              • <strong>Geser ke kiri (0.20):</strong> Alarm super sensitif → <strong>Recall melonjak tinggi</strong>, tapi False Alarm (FP) ikut naik!<br/>
+              • <strong>Geser ke kanan (0.80):</strong> Alarm super ketat → <strong>Precision tinggi</strong>, tapi banyak Churn lolos (FN naik)!
+            </div>
+          </div>
+
+          <div class="btn-row">
+            <button class="action" onclick="setThresh(0.25)">🚨 Mode Jaring Lebar (0.25)</button>
+            <button class="action" onclick="setThresh(0.50)">⚖️ Standar (0.50)</button>
+            <button class="action" onclick="setThresh(0.75)">🎯 Mode Super Ketat (0.75)</button>
+          </div>
+
+          <div class="advice-box" style="margin-top:14px;" id="threshInsight">
+            Geser slider threshold untuk melihat trade-off Precision vs Recall!
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>📊 Confusion Matrix &amp; Metrik (Simulasi 2.113 Pelanggan Test)</h2>
+          <div class="cm-grid">
+            <div class="cm-cell cm-tn">
+              <div style="font-size:0.76rem;color:#a7f3d0;font-weight:700;">TN (True Negative)</div>
+              <div class="cm-num" id="cmTN" style="color:#6ee7b7;">—</div>
+              <div class="hint">Asli Stay, ditebak Stay ✓</div>
+            </div>
+            <div class="cm-cell cm-fp">
+              <div style="font-size:0.76rem;color:#fde68a;font-weight:700;">FP (False Positive / False Alarm)</div>
+              <div class="cm-num" id="cmFP" style="color:#fbbf24;">—</div>
+              <div class="hint">Asli Stay, salah ditebak Churn</div>
+            </div>
+            <div class="cm-cell cm-fn">
+              <div style="font-size:0.76rem;color:#fecdd3;font-weight:700;">FN (False Negative / Lolos Kabur!)</div>
+              <div class="cm-num" id="cmFN" style="color:#fb7185;">—</div>
+              <div class="hint">Asli Churn, salah ditebak Stay!</div>
+            </div>
+            <div class="cm-cell cm-tp">
+              <div style="font-size:0.76rem;color:#bae6fd;font-weight:700;">TP (True Positive / Tertangkap!)</div>
+              <div class="cm-num" id="cmTP" style="color:#38bdf8;">—</div>
+              <div class="hint">Asli Churn, berhasil terdeteksi ✓</div>
+            </div>
+          </div>
+
+          <div class="metrics">
+            <div class="metric-box"><div class="m-name">Accuracy</div><div class="m-val" id="kAcc" style="color:#6ee7b7;">—</div></div>
+            <div class="metric-box"><div class="m-name">Precision</div><div class="m-val" id="kPrec" style="color:#38bdf8;">—</div></div>
+            <div class="metric-box"><div class="m-name">Recall (TPR)</div><div class="m-val" id="kRec" style="color:#f59e0b;">—</div></div>
+            <div class="metric-box"><div class="m-name">F1-Score</div><div class="m-val" id="kF1" style="color:#c084fc;">—</div></div>
+          </div>
+
+          <canvas id="rocCanvas" width="740" height="300"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 3: BUSINESS COST CALCULATOR ==================== -->
+    <section id="tab-cost" class="tab-panel">
+      <div class="grid">
+        <div class="card">
+          <h2>💵 Parameter Biaya Bisnis Perusahaan</h2>
+          <p class="hint" style="margin-bottom:12px;">
+            Menggunakan Confusion Matrix nyata dari Modul 4 PDF (Test Set 2.113 pelanggan, 528 Churn asli). Ubah asumsi biaya untuk melihat siapa pemenang bisnis sebenarnya!
+          </p>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <span>Kerugian 1 Pelanggan Kabur (Biaya FN)</span>
+              <span class="ctrl-val" id="valCostFN" style="color:#fb7185;">Rp 1.500.000</span>
+            </div>
+            <input type="range" id="sliderCostFN" min="200000" max="5000000" step="100000" value="1500000" />
+            <div class="hint">Nilai kehilangan omzet / CLV jika 1 pelanggan berhenti tanpa sempat ditahan.</div>
+          </div>
+
+          <div class="ctrl-group">
+            <div class="ctrl-head">
+              <span>Biaya 1 Promo Retensi (Biaya FP / TP)</span>
+              <span class="ctrl-val" id="valCostPromo" style="color:#f59e0b;">Rp 150.000</span>
+            </div>
+            <input type="range" id="sliderCostPromo" min="25000" max="1000000" step="25000" value="150000" />
+            <div class="hint">Biaya diskon/voucher untuk membujuk pelanggan yang ditandai Churn.</div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>🏆 Duel Dampak Finansial: Decision Tree vs Naive Bayes</h2>
+          <table class="cmp">
+            <thead>
+              <tr>
+                <th>Metrik (Hasil Nyata PDF)</th>
+                <th>Decision Tree</th>
+                <th>Naive Bayes</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>Accuracy</td><td class="win">80,22%</td><td>75,44%</td></tr>
+              <tr><td>Precision</td><td class="win">68,84%</td><td>50,53%</td></tr>
+              <tr><td>Recall (Calon Churn Tertangkap)</td><td>38,07% (201 / 528)</td><td class="win">81,63% (431 / 528)</td></tr>
+              <tr><td>F1-Score</td><td>49,02%</td><td class="win">62,42%</td></tr>
+              <tr><td>ROC-AUC</td><td>0,8108</td><td class="win">0,8460</td></tr>
+              <tr><td>False Positive (Salah Kirim Promo)</td><td class="win">91 orang</td><td>422 orang</td></tr>
+              <tr><td>False Negative (Pelanggan Lolos Kabur!)</td><td>327 orang</td><td class="win">97 orang</td></tr>
+              <tr style="background:#0b1220;font-weight:700;">
+                <td>Total Biaya Error + Promo Retensi</td>
+                <td id="costDT" style="font-family:monospace;">—</td>
+                <td id="costNB" style="font-family:monospace;">—</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <div class="advice-box" style="margin-top:14px;" id="costWinner">
+            —
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    // ---------- TABS ----------
+    document.querySelectorAll('.tab-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        document.getElementById(btn.dataset.tab).classList.add('active');
+        if (btn.dataset.tab === 'tab-cm') updateCM();
+      });
+    });
+
+    // ---------- TAB 1: REAL DECISION TREE + REAL NAIVE BAYES ----------
+    // Exact conditional probabilities computed from customer_churn.csv (7,043 rows)
+    const NB_PRIOR = { stay: 0.7346, churn: 0.2654 };
+    const NB_LIK = {
+      Contract: {
+        'Month-to-month': [0.4290, 0.8846],
+        'One year':       [0.2527, 0.0892],
+        'Two year':       [0.3183, 0.0262]
+      },
+      InternetService: {
+        'DSL':         [0.3792, 0.2457],
+        'Fiber optic': [0.3477, 0.6934],
+        'No':          [0.2731, 0.0609]
+      },
+      PaymentMethod: {
+        'Bank transfer (automatic)': [0.2486, 0.1383],
+        'Credit card (automatic)':   [0.2493, 0.1244],
+        'Electronic check':          [0.2501, 0.5723],
+        'Mailed check':              [0.2520, 0.1650]
+      },
+      OnlineSecurity: { '0': [0.6667, 0.8418], '1': [0.3333, 0.1582] },
+      TechSupport:    { '0': [0.6648, 0.8338], '1': [0.3352, 0.1662] },
+      tenure: {
+        '0-14':  [0.2459, 0.5876],
+        '15-36': [0.2434, 0.2206],
+        '37+':   [0.5107, 0.1918]
+      }
+    };
+
+    function updateTreeAndNB() {
+      const contract = document.getElementById('selContract').value;
+      const internet = document.getElementById('selInternet').value;
+      const tenure   = parseInt(document.getElementById('sliderTenure').value, 10);
+      const payment  = document.getElementById('selPayment').value;
+      const sec      = document.getElementById('chkSecurity').checked ? '1' : '0';
+      const sup      = document.getElementById('chkSupport').checked ? '1' : '0';
+
+      document.getElementById('valTenure').textContent = `${tenure} bulan`;
+
+      // Reset tree highlights
+      document.querySelectorAll('.t-node, .t-edge').forEach(el => el.classList.remove('active'));
+      document.getElementById('n-root').classList.add('active');
+
+      // 1. Exact Decision Tree from PDF
+      let dtProb = 0.074, dtChurn = false, dtPath = '';
+      if (contract !== 'Month-to-month') {
+        document.getElementById('e-root-l').classList.add('active');
+        document.getElementById('n-leaf-contract').classList.add('active');
+        dtProb = 0.074; dtChurn = false;
+        dtPath = `Jalur: Kontrak ${contract} → Leaf BERTAHAN (Churn hanya 7,4%)`;
+      } else {
+        document.getElementById('e-root-r').classList.add('active');
+        document.getElementById('n-fiber').classList.add('active');
+        if (internet !== 'Fiber optic') {
+          document.getElementById('e-fib-l').classList.add('active');
+          document.getElementById('n-leaf-dsl').classList.add('active');
+          dtProb = 0.288; dtChurn = false;
+          dtPath = `Jalur: Bulanan → ${internet} → Leaf BERTAHAN (Churn 28,8%)`;
+        } else {
+          document.getElementById('e-fib-r').classList.add('active');
+          document.getElementById('n-tenure').classList.add('active');
+          if (tenure <= 14) {
+            document.getElementById('e-ten-l').classList.add('active');
+            document.getElementById('n-leaf-churn').classList.add('active');
+            dtProb = 0.701; dtChurn = true;
+            dtPath = `Jalur: Bulanan → Fiber Optic → tenure ${tenure} ≤ 14,5 bln → CHURN (70,1%)!`;
+          } else {
+            document.getElementById('e-ten-r').classList.add('active');
+            document.getElementById('n-leaf-stay').classList.add('active');
+            dtProb = 0.415; dtChurn = false;
+            dtPath = `Jalur: Bulanan → Fiber Optic → tenure ${tenure} > 14,5 bln → BERTAHAN (41,5%)`;
+          }
+        }
+      }
+
+      // 2. Naive Bayes calculation (Bayes Theorem)
+      const tBucket = tenure <= 14 ? '0-14' : (tenure <= 36 ? '15-36' : '37+');
+      const pStayRaw = NB_PRIOR.stay
+        * NB_LIK.Contract[contract][0]
+        * NB_LIK.InternetService[internet][0]
+        * NB_LIK.PaymentMethod[payment][0]
+        * NB_LIK.OnlineSecurity[sec][0]
+        * NB_LIK.TechSupport[sup][0]
+        * NB_LIK.tenure[tBucket][0];
+      const pChurnRaw = NB_PRIOR.churn
+        * NB_LIK.Contract[contract][1]
+        * NB_LIK.InternetService[internet][1]
+        * NB_LIK.PaymentMethod[payment][1]
+        * NB_LIK.OnlineSecurity[sec][1]
+        * NB_LIK.TechSupport[sup][1]
+        * NB_LIK.tenure[tBucket][1];
+      const nbProb = pChurnRaw / (pStayRaw + pChurnRaw);
+      const nbChurn = nbProb >= 0.5;
+
+      // Render Decision Tree Box
+      const boxDT = document.getElementById('boxDT');
+      boxDT.className = 'model-box ' + (dtChurn ? 'churn' : 'stay');
+      document.getElementById('dtVerdict').textContent = dtChurn ? `CHURN (1) — ${(dtProb*100).toFixed(1)}%` : `BERTAHAN (0) — ${(dtProb*100).toFixed(1)}%`;
+      document.getElementById('dtVerdict').style.color = dtChurn ? '#fb7185' : '#34d399';
+      document.getElementById('dtBar').style.width = `${(dtProb*100).toFixed(1)}%`;
+      document.getElementById('dtBar').style.background = dtChurn ? '#fb7185' : '#34d399';
+      document.getElementById('dtReason').textContent = dtPath;
+
+      // Render Naive Bayes Box
+      const boxNB = document.getElementById('boxNB');
+      boxNB.className = 'model-box ' + (nbChurn ? 'churn' : 'stay');
+      document.getElementById('nbVerdict').textContent = nbChurn ? `CHURN (1) — ${(nbProb*100).toFixed(1)}%` : `BERTAHAN (0) — ${(nbProb*100).toFixed(1)}%`;
+      document.getElementById('nbVerdict').style.color = nbChurn ? '#fb7185' : '#34d399';
+      document.getElementById('nbBar').style.width = `${(nbProb*100).toFixed(1)}%`;
+      document.getElementById('nbBar').style.background = nbChurn ? '#f59e0b' : '#34d399';
+      document.getElementById('nbReason').textContent =
+        `Posterior = ${(nbProb*100).toFixed(1)}% (Prior 26,5% dikalikan bukti 6 fitur secara independen)`;
+
+      // Business advice
+      const adv = document.getElementById('bizAdvice');
+      if (dtChurn && nbChurn) {
+        adv.innerHTML = '<strong>🚨 Aksi Prioritas Tinggi (Kedua Model Sepakat CHURN!):</strong> Segera tawarkan promo migrasi ke <em>Kontrak 1 Tahun</em> + bonus <em>OnlineSecurity / TechSupport</em> gratis 3 bulan untuk mencegah pelanggan berhenti!';
+      } else if (dtChurn !== nbChurn) {
+        adv.innerHTML = '<strong>⚖️ Kasus Menarik — Kedua Model Berbeda Pendapat!</strong> Naive Bayes lebih sensitif menangkap risiko dari <em>PaymentMethod</em> &amp; kurangnya proteksi (Recall tinggi), sedangkan Decision Tree hanya memakai 3 fitur utama (Kontrak, Fiber, tenure). Cocok dimasukkan ke daftar <em>watch-list</em> retensi ringan!';
+      } else {
+        adv.innerHTML = '<strong>✅ Pelanggan Stabil (Kedua Model Sepakat BERTAHAN):</strong> Tidak perlu diskon retensi agresif — cukup jaga kualitas layanan &amp; tawarkan program loyalti berkala.';
+      }
+    }
+
+    function presetCust(mode) {
+      if (mode === 'high') {
+        document.getElementById('selContract').value = 'Month-to-month';
+        document.getElementById('selInternet').value = 'Fiber optic';
+        document.getElementById('sliderTenure').value = 5;
+        document.getElementById('selPayment').value = 'Electronic check';
+        document.getElementById('chkSecurity').checked = false;
+        document.getElementById('chkSupport').checked = false;
+      } else if (mode === 'mid') {
+        document.getElementById('selContract').value = 'Month-to-month';
+        document.getElementById('selInternet').value = 'Fiber optic';
+        document.getElementById('sliderTenure').value = 22;
+        document.getElementById('selPayment').value = 'Electronic check';
+        document.getElementById('chkSecurity').checked = false;
+        document.getElementById('chkSupport').checked = false;
+      } else {
+        document.getElementById('selContract').value = 'Two year';
+        document.getElementById('selInternet').value = 'DSL';
+        document.getElementById('sliderTenure').value = 48;
+        document.getElementById('selPayment').value = 'Credit card (automatic)';
+        document.getElementById('chkSecurity').checked = true;
+        document.getElementById('chkSupport').checked = true;
+      }
+      updateTreeAndNB();
+    }
+
+    ['selContract','selInternet','sliderTenure','selPayment','chkSecurity','chkSupport'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateTreeAndNB);
+      document.getElementById(id).addEventListener('change', updateTreeAndNB);
+    });
+
+    // ---------- TAB 2: THRESHOLD & ROC SIMULATOR ----------
+    // Synthetic realistic probability distributions calibrated to test set (1585 stay, 528 churn, AUC ~0.85)
+    function normCDF(x) {
+      const t = 1 / (1 + 0.2316419 * Math.abs(x));
+      const d = 0.3989423 * Math.exp(-x * x / 2);
+      const p = d * t * (0.3193815 + t * (-0.3565638 + t * (1.781478 + t * (-1.821256 + t * 1.330274))));
+      return x > 0 ? 1 - p : p;
+    }
+    const N_NEG = 1585, N_POS = 528;
+    // Logit-space separation d' = 1.46 -> AUC = normCDF(1.46 / sqrt(2)) = 0.849
+    function metricsAtThresh(th) {
+      const z = Math.log(th / (1 - th));
+      const fpr = 1 - normCDF((z - (-0.85)) / 1.15);
+      const tpr = 1 - normCDF((z - (0.85)) / 1.15);
+      const tp = Math.round(tpr * N_POS);
+      const fn = N_POS - tp;
+      const fp = Math.round(fpr * N_NEG);
+      const tn = N_NEG - fp;
+      const acc = (tp + tn) / (N_POS + N_NEG);
+      const prec = (tp + fp) === 0 ? 0 : tp / (tp + fp);
+      const rec = tp / N_POS;
+      const f1 = (prec + rec) === 0 ? 0 : 2 * prec * rec / (prec + rec);
+      return { tp, fn, fp, tn, acc, prec, rec, f1, fpr, tpr };
+    }
+
+    function updateCM() {
+      const th = parseFloat(document.getElementById('sliderThresh').value);
+      document.getElementById('valThresh').textContent = `${th.toFixed(2)} (${Math.round(th*100)}%)`;
+      const m = metricsAtThresh(th);
+
+      document.getElementById('cmTN').textContent = m.tn.toLocaleString('id-ID');
+      document.getElementById('cmFP').textContent = m.fp.toLocaleString('id-ID');
+      document.getElementById('cmFN').textContent = m.fn.toLocaleString('id-ID');
+      document.getElementById('cmTP').textContent = m.tp.toLocaleString('id-ID');
+      document.getElementById('kAcc').textContent = (m.acc * 100).toFixed(1) + '%';
+      document.getElementById('kPrec').textContent = (m.prec * 100).toFixed(1) + '%';
+      document.getElementById('kRec').textContent = (m.rec * 100).toFixed(1) + '%';
+      document.getElementById('kF1').textContent = (m.f1 * 100).toFixed(1) + '%';
+
+      const ins = document.getElementById('threshInsight');
+      if (th <= 0.35) {
+        ins.innerHTML = `<strong>🚨 Threshold Rendah (${th.toFixed(2)}):</strong> Recall melonjak ke <strong>${(m.rec*100).toFixed(1)}%</strong> (${m.tp} dari ${N_POS} calon Churn tertangkap!), tetapi False Alarm (FP) ikut naik menjadi ${m.fp} orang.`;
+      } else if (th >= 0.65) {
+        ins.innerHTML = `<strong>🎯 Threshold Tinggi (${th.toFixed(2)}):</strong> Precision tinggi (<strong>${(m.prec*100).toFixed(1)}%</strong> — sangat sedikit salah kirim promo), tetapi <strong>${m.fn} pelanggan asli lolos kabur (FN)!</strong>`;
+      } else {
+        ins.innerHTML = `<strong>⚖️ Threshold Seimbang (${th.toFixed(2)}):</strong> Menyeimbangkan Precision (${(m.prec*100).toFixed(1)}%) &amp; Recall (${(m.rec*100).toFixed(1)}%) dengan F1-Score <strong>${(m.f1*100).toFixed(1)}%</strong>.`;
+      }
+
+      // Draw ROC Canvas
+      const c = document.getElementById('rocCanvas');
+      const ctx = c.getContext('2d');
+      ctx.clearRect(0, 0, c.width, c.height);
+      const pad = { l: 55, r: 24, t: 22, b: 40 };
+      const W = c.width - pad.l - pad.r, H = c.height - pad.t - pad.b;
+      const px = x => pad.l + x * W;
+      const py = y => c.height - pad.b - y * H;
+
+      ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const v = i * 0.25;
+        ctx.beginPath(); ctx.moveTo(px(v), pad.t); ctx.lineTo(px(v), c.height - pad.b); ctx.stroke();
+        ctx.beginPath(); ctx.moveTo(pad.l, py(v)); ctx.lineTo(c.width - pad.r, py(v)); ctx.stroke();
+        ctx.fillStyle = '#94a3b8'; ctx.font = '11px sans-serif';
+        ctx.textAlign = 'center'; ctx.fillText(v.toFixed(2), px(v), c.height - pad.b + 16);
+        ctx.textAlign = 'right'; ctx.fillText(v.toFixed(2), pad.l - 8, py(v) + 4);
+      }
+      ctx.strokeStyle = '#64748b'; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.moveTo(pad.l, pad.t); ctx.lineTo(pad.l, c.height - pad.b); ctx.lineTo(c.width - pad.r, c.height - pad.b); ctx.stroke();
+
+      // Diagonal
+      ctx.strokeStyle = '#64748b'; ctx.setLineDash([5, 5]);
+      ctx.beginPath(); ctx.moveTo(px(0), py(0)); ctx.lineTo(px(1), py(1)); ctx.stroke();
+      ctx.setLineDash([]);
+
+      // ROC curve
+      ctx.strokeStyle = '#f59e0b'; ctx.lineWidth = 3;
+      ctx.beginPath();
+      for (let i = 0; i <= 100; i++) {
+        const t = 0.005 + (i / 100) * 0.99;
+        const pt = metricsAtThresh(1 - t);
+        if (i === 0) ctx.moveTo(px(pt.fpr), py(pt.tpr));
+        else ctx.lineTo(px(pt.fpr), py(pt.tpr));
+      }
+      ctx.stroke();
+
+      // Active point on ROC
+      ctx.fillStyle = '#fb7185'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
+      ctx.beginPath(); ctx.arc(px(m.fpr), py(m.tpr), 7.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+      ctx.fillStyle = '#ffe4e6'; ctx.font = '700 11.5px monospace'; ctx.textAlign = 'left';
+      ctx.fillText(`Threshold ${th.toFixed(2)} (FPR=${m.fpr.toFixed(2)}, TPR=${m.tpr.toFixed(2)})`, Math.min(px(m.fpr) + 12, c.width - 280), Math.max(py(m.tpr) - 10, pad.t + 16));
+
+      ctx.fillStyle = '#cbd5e1'; ctx.font = '600 12px sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText('False Positive Rate (FPR)', pad.l + W / 2, c.height - 6);
+    }
+
+    function setThresh(v) {
+      document.getElementById('sliderThresh').value = v;
+      updateCM();
+    }
+    document.getElementById('sliderThresh').addEventListener('input', updateCM);
+
+    // ---------- TAB 3: BUSINESS COST CALCULATOR ----------
+    function fmtRp(v) { return 'Rp ' + Math.round(v).toLocaleString('id-ID'); }
+    function updateCost() {
+      const cFN = parseInt(document.getElementById('sliderCostFN').value, 10);
+      const cPromo = parseInt(document.getElementById('sliderCostPromo').value, 10);
+      document.getElementById('valCostFN').textContent = fmtRp(cFN);
+      document.getElementById('valCostPromo').textContent = fmtRp(cPromo);
+
+      // PDF real confusion matrix counts:
+      // DT: TP=201, FP=91, FN=327, TN=1494
+      // NB: TP=431, FP=422, FN=97, TN=1163
+      const totalDT = 327 * cFN + (201 + 91) * cPromo;
+      const totalNB = 97 * cFN + (431 + 422) * cPromo;
+
+      document.getElementById('costDT').textContent = fmtRp(totalDT);
+      document.getElementById('costNB').textContent = fmtRp(totalNB);
+      document.getElementById('costDT').style.color = totalDT < totalNB ? '#34d399' : '#fb7185';
+      document.getElementById('costNB').style.color = totalNB <= totalDT ? '#34d399' : '#fb7185';
+
+      const diff = Math.abs(totalDT - totalNB);
+      const box = document.getElementById('costWinner');
+      if (totalNB < totalDT) {
+        box.innerHTML = `<strong>🏆 Pemenang Finansial: NAIVE BAYES!</strong> Menghemat <strong>${fmtRp(diff)}</strong> dibanding Decision Tree karena berhasil menyelamatkan 230 lebih banyak calon pelanggan Churn (meski Accuracy-nya lebih rendah)!`;
+      } else {
+        box.innerHTML = `<strong>🏆 Pemenang Finansial: DECISION TREE!</strong> Karena biaya promo retensi sangat mahal dibanding nilai kehilangan pelanggan, Precision tinggi Decision Tree menghemat <strong>${fmtRp(diff)}</strong>!`;
+      }
+    }
+    document.getElementById('sliderCostFN').addEventListener('input', updateCost);
+    document.getElementById('sliderCostPromo').addEventListener('input', updateCost);
+
+    // Initial render
+    updateTreeAndNB();
+    updateCM();
+    updateCost();
+  </script>
+</body>
+</html>

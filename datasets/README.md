@@ -93,3 +93,21 @@ Dataset studi kasus hitung manual dari **Modul 3 PDF** (`10 baris × 3 kolom`, t
 | `No` | `integer` | Nomor urut observasi (`1` s.d. `10`) |
 | `Lama_Iklan` | `integer` | Variabel independen $X$ — lama penayangan iklan (`10` s.d. `40`) |
 | `Penjualan_Produk` | `integer` | Variabel dependen $Y$ — jumlah penjualan produk IoT (`30` s.d. `70`) |
+
+---
+
+## 7. `customer_churn.csv`
+
+Dataset pelanggan perusahaan telekomunikasi (`7.043 baris × 20 kolom`, pemisah titik koma `sep=';'`) yang digunakan pada **Modul 4 — Data Modelling: Classification (*Decision Tree* & *Naive Bayes*)** (tersedia juga di [`modul/modul-04/customer_churn.csv`](../modul/modul-04/customer_churn.csv)).
+
+| Kolom Utama | Tipe Data | Deskripsi |
+| :--- | :--- | :--- |
+| `customerID` | `string` | ID unik pelanggan (dibuang sebelum pemodelan) |
+| `gender`, `SeniorCitizen`, `Partner`, `Dependents` | `string`/`int` | Demografi pelanggan |
+| `tenure` | `integer` | Lama berlangganan dalam bulan (`0` s.d. `72`) |
+| `InternetService` | `string` | Jenis layanan internet (`DSL`, `Fiber optic`, `No`) |
+| `OnlineSecurity`, `OnlineBackup`, `DeviceProtection`, `TechSupport`, `StreamingTV`, `StreamingMovies` | `integer` (`0`/`1`) | Layanan tambahan yang digunakan pelanggan |
+| `Contract` | `string` | Jenis kontrak (`Month-to-month`, `One year`, `Two year`) — prediktor terkuat (`IG = 0,1420 bit`) |
+| `PaymentMethod` | `string` | Metode pembayaran (`Electronic check`, `Mailed check`, `Bank transfer`, `Credit card`) |
+| `MonthlyCharges`, `TotalCharges` | `numeric` | Tagihan bulanan & total (`TotalCharges` memiliki 11 *missing values* yang diimputasi dengan median) |
+| `Churn` | `integer` (`0`/`1`) | Target klasifikasi: `0` = Bertahan (`73,46%`), `1` = Berhenti Berlangganan (`26,54%`) |

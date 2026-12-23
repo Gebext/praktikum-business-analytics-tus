@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" role="img" aria-label="Animasi Cara Kerja Teorema Naive Bayes pada Prediksi Customer Churn">
+  <defs>
+    <linearGradient id="bg43" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .bt { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .bs { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .eq { font: 700 16px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #F8FAFC; }
+      .mono { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .pulse-res { animation: pulseR 2.8s ease-in-out infinite; }
+      @keyframes pulseR {
+        0%, 100% { stroke: #FB7185; stroke-width: 1.6; }
+        50% { stroke: #F43F5E; stroke-width: 3.2; }
+      }
+      .bar-anim { animation: barGrow 4.5s ease-in-out infinite; }
+      @keyframes barGrow {
+        0%, 15% { width: 174px; }
+        25% { width: 42px; }
+        58%, 100% { width: 174px; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="450" rx="16" fill="url(#bg43)"/>
+  <text x="28" y="34" class="title">Cara Kerja Naive Bayes: "Detektif Probabilitas" Berbasis Teorema Bayes</text>
+  <text x="28" y="55" class="subtitle">Menggabungkan peluang awal (Prior) + bukti ciri pelanggan (Likelihood) → peluang akhir (Posterior)!</text>
+
+  <!-- BANNER RUMUS TEOREMA BAYES -->
+  <rect x="24" y="72" width="852" height="72" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.5"/>
+  <text x="48" y="102" class="eq" fill="#FB7185">P(A | B)</text>
+  <text x="148" y="102" class="eq">=</text>
+  <text x="190" y="96" class="eq" fill="#C084FC">P(B | A)</text>
+  <text x="286" y="96" class="eq">×</text>
+  <text x="314" y="96" class="eq" fill="#38BDF8">P(A)</text>
+  <line x1="184" y1="106" x2="366" y2="106" stroke="#94A3B8" stroke-width="2"/>
+  <text x="275" y="128" text-anchor="middle" class="eq" fill="#F59E0B">P(B)</text>
+
+  <!-- 4 Label Penjelas Singkat di kanan rumus -->
+  <text x="404" y="95" class="mono" fill="#FB7185">P(A|B) Posterior</text>
+  <text x="546" y="95" class="bs">: Peluang Churn SETELAH lihat bukti</text>
+  <text x="404" y="114" class="mono" fill="#C084FC">P(B|A) Likelihood</text>
+  <text x="546" y="114" class="bs">: Seberapa sering bukti muncul di Churn</text>
+  <text x="404" y="133" class="mono" fill="#38BDF8">P(A) Prior</text>
+  <text x="546" y="133" class="bs">: Peluang dasar Churn di populasi (26,5%)</text>
+
+  <!-- CONTOH ALUR PERHITUNGAN NYATA -->
+  <text x="28" y="170" class="tag" fill="#FDE68A">SIMULASI DETEKTIF NAIVE BAYES PADA 1 PELANGGAN BERISIKO</text>
+
+  <!-- Step 1: Prior -->
+  <rect x="24" y="182" width="204" height="156" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="38" y="194" width="112" height="18" rx="9" fill="#0C4A6E"/>
+  <text x="94" y="206" text-anchor="middle" class="tag" fill="#7DD3FC">1. PRIOR P(Churn)</text>
+  <text x="38" y="228" class="bt">Tebakan Awal</text>
+  <text x="38" y="247" class="bs">Tanpa tahu apa-apa soal</text>
+  <text x="38" y="263" class="bs">pelanggan ini, peluang</text>
+  <text x="38" y="279" class="bs">dasar dia Churn adalah:</text>
+  <text x="38" y="308" class="eq" fill="#38BDF8">26,5%</text>
+  <text x="38" y="326" class="bs" fill="#94A3B8">(1.869 / 7.043 data)</text>
+
+  <!-- Multiply symbol -->
+  <text x="244" y="264" text-anchor="middle" class="eq" fill="#94A3B8">×</text>
+
+  <!-- Step 2: Bukti Independen (Naive) -->
+  <rect x="260" y="182" width="336" height="156" rx="12" fill="#0B1220" stroke="#C084FC" stroke-width="1.4"/>
+  <rect x="274" y="194" width="218" height="18" rx="9" fill="#3B0764"/>
+  <text x="383" y="206" text-anchor="middle" class="tag" fill="#E9D5FF">2. KUMPULKAN BUKTI (ASUMSI "NAIVE")</text>
+  <text x="274" y="228" class="bt">Setiap fitur dihitung terpisah (independen):</text>
+
+  <rect x="274" y="238" width="308" height="24" rx="6" fill="#1E293B"/>
+  <text x="284" y="254" class="mono" fill="#E9D5FF">Bukti 1: Kontrak Bulanan</text>
+  <text x="572" y="254" text-anchor="end" class="mono" fill="#FDA4AF">88,6% di Churn</text>
+
+  <rect x="274" y="268" width="308" height="24" rx="6" fill="#1E293B"/>
+  <text x="284" y="284" class="mono" fill="#E9D5FF">Bukti 2: Fiber Optic</text>
+  <text x="572" y="284" text-anchor="end" class="mono" fill="#FDA4AF">69,4% di Churn</text>
+
+  <rect x="274" y="298" width="308" height="24" rx="6" fill="#1E293B"/>
+  <text x="284" y="314" class="mono" fill="#E9D5FF">Bukti 3: Electronic Check</text>
+  <text x="572" y="314" text-anchor="end" class="mono" fill="#FDA4AF">57,3% di Churn</text>
+
+  <!-- Arrow to result -->
+  <line x1="596" y1="260" x2="634" y2="260" stroke="#FB7185" stroke-width="2.6"/>
+  <polygon points="636,260 626,254 626,266" fill="#FB7185"/>
+
+  <!-- Step 3: Posterior -->
+  <rect x="638" y="182" width="238" height="156" rx="12" fill="#4C0519" fill-opacity="0.65" stroke="#FB7185" class="pulse-res"/>
+  <rect x="652" y="194" width="150" height="18" rx="9" fill="#881337"/>
+  <text x="727" y="206" text-anchor="middle" class="tag" fill="#FFE4E6">3. POSTERIOR P(Churn|B)</text>
+  <text x="652" y="228" class="bt" fill="#FFE4E6">Skor Risiko Melonjak!</text>
+  <text x="652" y="258" class="eq" style="font-size:22px;" fill="#FDE047">~82% CHURN!</text>
+  <!-- Animated probability bar -->
+  <rect x="652" y="272" width="210" height="14" rx="7" fill="#0F172A" stroke="#FB7185" stroke-width="1"/>
+  <rect x="652" y="272" width="174" height="14" rx="7" fill="#FB7185" class="bar-anim"/>
+  <text x="652" y="305" class="bs">Peluang &gt; 50% → Model</text>
+  <text x="652" y="321" class="bs" fill="#FFE4E6">menandai pelanggan CHURN!</text>
+
+  <!-- KOTAK KENAPA DISEBUT NAIVE -->
+  <rect x="24" y="352" width="852" height="62" rx="10" fill="#1E293B" stroke="#F59E0B" stroke-width="1.2"/>
+  <text x="40" y="374" class="bt" fill="#FDE68A">Kenapa disebut "Naive" (Polos)?</text>
+  <text x="40" y="394" class="bs">Karena algoritma menganggap tiap fitur saling bebas (mis. kontrak bulanan dianggap tak berhubungan dengan tagihan bulanan). Di dunia nyata asumsi ini</text>
+  <text x="40" y="408" class="bs">tidak selalu benar — tapi justru bikin perhitungannya SUPER CEPAT dan di dataset churn ini menghasilkan Recall (81,6%) &amp; AUC (0,846) yang tinggi!</text>
+
+  <text x="28" y="436" class="footer">Di Python scikit-learn: pakai GaussianNB() untuk data numerik/encoded (MultinomialNB untuk teks).</text>
+  <text x="876" y="436" text-anchor="end" class="footer">Modul 4 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

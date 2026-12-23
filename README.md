@@ -27,6 +27,7 @@ Melalui rangkaian praktikum ini, mahasiswa diharapkan mampu:
 | 01 | **Data Exploration** | Python & Google Colab, Import CSV (`sep=';'`), `.head/.tail/.shape/.info`, Mean/Median/Mode, Statistika Deskriptif, Korelasi Kendall & Scatterplot + Animasi & Analogi | [`modul-01`](./modul/modul-01/) | ✅ Tersedia |
 | 02 | **Data Preparation & Data Cleaning** | Definisi Clean vs Dirty (6 Dimensi), Dampak *Garbage In Garbage Out*, 7 Teknik Cleaning (`drop_duplicates`, `strip/title`, `replace`, `to_numeric`, `dropna/fillna`) + Lab Interaktif & Animasi | [`modul-02`](./modul/modul-02/) | ✅ Tersedia |
 | 03 | **Data Modelling: Regresi Linier** | Konsep Regresi & OLS, 5 Jenis Regresi, Hitung Manual Iklan IoT ($Y=a+bX$, $r$, $R^2$), OLS Summary (`statsmodels`), Multiple Linear Regression (`scikit-learn`), Evaluasi `MAE/MSE/RMSE/R²` + Lab Interaktif & 4 Animasi SVG | [`modul-03`](./modul/modul-03/) | ✅ Tersedia |
+| 04 | **Data Modelling: Classification** | Konsep Klasifikasi, *Decision Tree* (Entropy, Gini, Information Gain) vs *Naive Bayes* (Teorema Bayes), One-Hot Encoding, Confusion Matrix, Precision/Recall/F1/Kappa & ROC-AUC pada *Customer Churn* + Lab Interaktif & 4 Animasi SVG | [`modul-04`](./modul/modul-04/) | ✅ Tersedia |
 | 10 | **Time Series Forecasting: Exponential Smoothing** | Konsep Forecasting, 4 Pola Time Series (Level, Trend, Seasonality, Noise), SES, Holt, Holt-Winters + Visualisasi Animasi | [`modul-10`](./modul/modul-10/) | ✅ Tersedia |
 
 ---
@@ -48,6 +49,7 @@ praktikum-business-analytics-tus/
 │   ├── dataset_regresi_kotor.csv              # Dataset kotor karyawan untuk Data Cleaning (Modul 2)
 │   ├── dataset_regresi_bersih.csv             # Dataset bersih karyawan hasil Modul 2 untuk Regresi (Modul 3)
 │   ├── data_iklan_iot.csv                     # Dataset studi kasus hitung manual Iklan IoT (Modul 3)
+│   ├── customer_churn.csv                     # Dataset pelanggan telekomunikasi 7.043 baris (Modul 4)
 │   └── data_penjualan.csv                     # Dataset time series bulanan 2018–2023 (Modul 10)
 ├── templates/
 │   ├── template_modul.md                      # Template penyusunan modul baru
@@ -71,6 +73,12 @@ praktikum-business-analytics-tus/
     │   ├── dataset_regresi_bersih.csv                       # Dataset bersih 121 karyawan hasil Modul 2
     │   ├── data_iklan_iot.csv                               # Dataset studi kasus hitung manual Iklan IoT (10 baris)
     │   ├── simulasi_interaktif.html                         # Interactive Regression & OLS Lab + Simulator Gaji
+    │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
+    ├── modul-04/
+    │   ├── README.md                                        # Modul 4 + Decision Tree vs Naive Bayes + 4 animasi SVG
+    │   ├── Modul_04_Data_Modelling_Classification.ipynb     # Notebook Colab Klasifikasi Customer Churn (DT & GNB)
+    │   ├── customer_churn.csv                               # Dataset Customer Churn 7.043 pelanggan (sep=';')
+    │   ├── simulasi_interaktif.html                         # Interactive Classification Lab (Tree, Threshold ROC, Biaya)
     │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
     └── modul-10/
         ├── README.md                                        # Modul 10 + diagram alur Mermaid + animasi SVG
