@@ -1,0 +1,148 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" width="100%" role="img" aria-label="Animasi Peta 5 Jenis Teknik Regresi">
+  <defs>
+    <linearGradient id="bg33" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .ct { font: 700 13.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .cs { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .draw-curve {
+        stroke-dasharray: 260;
+        stroke-dashoffset: 0;
+        animation: drawC 5.5s ease-in-out infinite;
+      }
+      @keyframes drawC {
+        0%, 12% { stroke-dashoffset: 0; }
+        22% { stroke-dashoffset: 260; }
+        54%, 100% { stroke-dashoffset: 0; }
+      }
+
+      .shrink-bar { animation: shrinkB 4.5s ease-in-out infinite; }
+      @keyframes shrinkB {
+        0%, 15% { width: 52px; fill-opacity: 0.9; }
+        55%, 85% { width: 4px; fill-opacity: 0.4; }
+        100% { width: 52px; fill-opacity: 0.9; }
+      }
+
+      .shrink-half { animation: shrinkH 4.5s ease-in-out infinite; }
+      @keyframes shrinkH {
+        0%, 15% { width: 64px; }
+        55%, 85% { width: 32px; }
+        100% { width: 64px; }
+      }
+
+      .blend-dot { animation: moveBlend 3.6s ease-in-out infinite; }
+      @keyframes moveBlend {
+        0%, 100% { cx: 668; }
+        50% { cx: 794; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="470" rx="16" fill="url(#bg33)"/>
+  <text x="28" y="34" class="title">5 Jenis Teknik Regresi dalam Business Analytics (Kapan Pakai yang Mana?)</text>
+  <text x="28" y="55" class="subtitle">Tidak semua data berbentuk garis lurus — pilih teknik regresi yang sesuai dengan pola data &amp; tujuan bisnis!</text>
+
+  <!-- BARIS ATAS: 3 KARTU (272px lebar masing-masing) -->
+  <!-- KARTU 1: REGRESI LINIER -->
+  <rect x="24" y="74" width="274" height="176" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.5"/>
+  <rect x="38" y="86" width="84" height="18" rx="9" fill="#0C4A6E"/>
+  <text x="80" y="99" text-anchor="middle" class="tag" fill="#7DD3FC">1. FONDASI</text>
+  <text x="38" y="122" class="ct">Regresi Linier</text>
+  <!-- Mini plot -->
+  <line x1="42" y1="192" x2="278" y2="192" stroke="#334155" stroke-width="1.2"/>
+  <line x1="42" y1="192" x2="42" y2="132" stroke="#334155" stroke-width="1.2"/>
+  <g fill="#38BDF8">
+    <circle cx="68" cy="180" r="3.5"/><circle cx="102" cy="168" r="3.5"/><circle cx="138" cy="164" r="3.5"/>
+    <circle cx="176" cy="152" r="3.5"/><circle cx="212" cy="146" r="3.5"/><circle cx="250" cy="136" r="3.5"/>
+  </g>
+  <line x1="52" y1="184" x2="266" y2="134" stroke="#34D399" stroke-width="2.5" class="draw-curve"/>
+  <text x="38" y="214" class="cs">Hubungan lurus (Y = a + bX).</text>
+  <text x="38" y="232" class="cs" fill="#7DD3FC">Contoh: Lama Kerja → Gaji Karyawan.</text>
+
+  <!-- KARTU 2: RIDGE & LASSO -->
+  <rect x="313" y="74" width="274" height="176" rx="12" fill="#0B1220" stroke="#C084FC" stroke-width="1.5"/>
+  <rect x="327" y="86" width="118" height="18" rx="9" fill="#3B0764"/>
+  <text x="386" y="99" text-anchor="middle" class="tag" fill="#E9D5FF">2. REGULARISASI</text>
+  <text x="327" y="122" class="ct">Ridge (L2) &amp; Lasso (L1)</text>
+  <!-- Mini bar shrinking -->
+  <text x="331" y="146" class="tag" fill="#CBD5E1">Fitur Kuat</text>
+  <rect x="415" y="137" width="142" height="11" rx="4" fill="#34D399"/>
+  <text x="331" y="167" class="tag" fill="#CBD5E1">Ridge (L2)</text>
+  <rect x="415" y="158" width="64" height="11" rx="4" fill="#C084FC" class="shrink-half"/>
+  <text x="488" y="167" class="tag" fill="#D8B4FE">diperkecil</text>
+  <text x="331" y="188" class="tag" fill="#CBD5E1">Lasso (L1)</text>
+  <rect x="415" y="179" width="52" height="11" rx="4" fill="#FB7185" class="shrink-bar"/>
+  <text x="476" y="188" class="tag" fill="#FDA4AF">dibuang → 0</text>
+  <text x="327" y="214" class="cs">Cegah overfitting saat fitur terlalu banyak.</text>
+  <text x="327" y="232" class="cs" fill="#E9D5FF">Lasso seleksi fitur; Ridge redam bobot.</text>
+
+  <!-- KARTU 3: ELASTIC NET -->
+  <rect x="602" y="74" width="274" height="176" rx="12" fill="#0B1220" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="616" y="86" width="108" height="18" rx="9" fill="#451A03"/>
+  <text x="670" y="99" text-anchor="middle" class="tag" fill="#FDE68A">3. KOMBINASI</text>
+  <text x="616" y="122" class="ct">Regresi Elastic Net</text>
+  <!-- Animated blend slider L1 <-> L2 -->
+  <rect x="626" y="144" width="62" height="28" rx="7" fill="#4C0519" stroke="#FB7185" stroke-width="1"/>
+  <text x="657" y="162" text-anchor="middle" class="tag" fill="#FFE4E6">Lasso L1</text>
+  <rect x="786" y="144" width="66" height="28" rx="7" fill="#3B0764" stroke="#C084FC" stroke-width="1"/>
+  <text x="819" y="162" text-anchor="middle" class="tag" fill="#F3E8FF">Ridge L2</text>
+  <line x1="690" y1="158" x2="784" y2="158" stroke="#F59E0B" stroke-width="2.5" stroke-dasharray="4 3"/>
+  <line x1="658" y1="186" x2="808" y2="186" stroke="#334155" stroke-width="5" stroke-linecap="round"/>
+  <circle cx="733" cy="186" r="7" fill="#F59E0B" stroke="#FEF3C7" stroke-width="2" class="blend-dot"/>
+  <text x="616" y="214" class="cs">Menggabungkan seleksi fitur Lasso +</text>
+  <text x="616" y="232" class="cs" fill="#FDE68A">stabilitas Ridge untuk fitur berkorelasi.</text>
+
+  <!-- BARIS BAWAH: 2 KARTU LEBAR (418px masing-masing) -->
+  <!-- KARTU 4: REGRESI LOGISTIK -->
+  <rect x="24" y="264" width="418" height="164" rx="12" fill="#0B1220" stroke="#FB7185" stroke-width="1.5"/>
+  <rect x="38" y="276" width="136" height="18" rx="9" fill="#4C0519"/>
+  <text x="106" y="289" text-anchor="middle" class="tag" fill="#FDA4AF">4. TARGET KATEGORI</text>
+  <text x="38" y="311" class="ct">Regresi Logistik (Kurva S / Sigmoid)</text>
+  <!-- Mini Sigmoid plot -->
+  <line x1="46" y1="382" x2="216" y2="382" stroke="#334155" stroke-width="1.2"/>
+  <line x1="46" y1="382" x2="46" y2="324" stroke="#334155" stroke-width="1.2"/>
+  <line x1="46" y1="353" x2="216" y2="353" stroke="#475569" stroke-width="1" stroke-dasharray="3 3"/>
+  <text x="41" y="330" text-anchor="end" class="tag" fill="#94A3B8">1</text>
+  <text x="41" y="384" text-anchor="end" class="tag" fill="#94A3B8">0</text>
+  <g fill="#FB7185">
+    <circle cx="62" cy="378" r="3.2"/><circle cx="82" cy="378" r="3.2"/><circle cx="102" cy="378" r="3.2"/>
+  </g>
+  <g fill="#34D399">
+    <circle cx="158" cy="328" r="3.2"/><circle cx="180" cy="328" r="3.2"/><circle cx="202" cy="328" r="3.2"/>
+  </g>
+  <path d="M 52 379 C 110 379, 120 328, 208 327" fill="none" stroke="#FB7185" stroke-width="2.6" class="draw-curve"/>
+  <text x="234" y="340" class="cs">Output berupa probabilitas</text>
+  <text x="234" y="357" class="cs">(0%–100%) untuk kelas biner.</text>
+  <text x="234" y="376" class="cs" fill="#FDA4AF">Contoh: Pelanggan Churn</text>
+  <text x="234" y="393" class="cs" fill="#FDA4AF">(Ya / Tidak), Kredit Macet.</text>
+  <text x="38" y="414" class="cs" fill="#94A3B8">Meski namanya "Regresi", dipakai untuk klasifikasi probabilitas!</text>
+
+  <!-- KARTU 5: REGRESI POLINOMIAL -->
+  <rect x="458" y="264" width="418" height="164" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.5"/>
+  <rect x="472" y="276" width="136" height="18" rx="9" fill="#064E3B"/>
+  <text x="540" y="289" text-anchor="middle" class="tag" fill="#6EE7B7">5. POLA MELENGKUNG</text>
+  <text x="472" y="311" class="ct">Regresi Polinomial (Non-Linear)</text>
+  <!-- Mini curved plot -->
+  <line x1="480" y1="382" x2="650" y2="382" stroke="#334155" stroke-width="1.2"/>
+  <line x1="480" y1="382" x2="480" y2="324" stroke="#334155" stroke-width="1.2"/>
+  <g fill="#38BDF8">
+    <circle cx="495" cy="376" r="3.2"/><circle cx="520" cy="356" r="3.2"/><circle cx="550" cy="336" r="3.2"/>
+    <circle cx="580" cy="332" r="3.2"/><circle cx="610" cy="344" r="3.2"/><circle cx="638" cy="368" r="3.2"/>
+  </g>
+  <path d="M 490 378 Q 565 305, 642 372" fill="none" stroke="#34D399" stroke-width="2.6" class="draw-curve"/>
+  <text x="668" y="340" class="cs">Menambahkan pangkat X², X³</text>
+  <text x="668" y="357" class="cs">agar garis bisa melengkung.</text>
+  <text x="668" y="376" class="cs" fill="#6EE7B7">Contoh: Titik jenuh budget</text>
+  <text x="668" y="393" class="cs" fill="#6EE7B7">iklan / pertumbuhan produk.</text>
+  <text x="472" y="414" class="cs" fill="#94A3B8">Hati-hati: derajat terlalu tinggi (mis. X¹⁰) memicu overfitting!</text>
+
+  <text x="28" y="454" class="footer">Fokus Modul 3: Regresi Linier Sederhana &amp; Berganda (fondasi sebelum ke Ridge, Lasso, &amp; Logistic).</text>
+  <text x="876" y="454" text-anchor="end" class="footer">Modul 3 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

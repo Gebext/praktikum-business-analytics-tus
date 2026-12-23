@@ -1,0 +1,130 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" role="img" aria-label="Animasi Membaca Rapor Model Regresi: Korelasi r, R-Squared, P-Value, dan MAE/RMSE">
+  <defs>
+    <linearGradient id="bg34" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="corrBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#FB7185"/>
+      <stop offset="50%" stop-color="#64748B"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .ct { font: 700 13.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .cs { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .big { font: 800 22px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .mono { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .r-pin { animation: slideR 4.5s ease-in-out infinite; }
+      @keyframes slideR {
+        0%, 10% { transform: translateX(-85px); }
+        42%, 88% { transform: translateX(0px); }
+        100% { transform: translateX(-85px); }
+      }
+
+      .r2-fill {
+        stroke-dasharray: 289;
+        stroke-dashoffset: 122;
+        animation: fillDonut 5s ease-in-out infinite;
+      }
+      @keyframes fillDonut {
+        0%, 12% { stroke-dashoffset: 122; }
+        22% { stroke-dashoffset: 289; }
+        55%, 100% { stroke-dashoffset: 122; }
+      }
+
+      .badge-glow { animation: glowOk 2.8s ease-in-out infinite; }
+      @keyframes glowOk {
+        0%, 100% { stroke-opacity: 0.7; }
+        50% { stroke-opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="450" rx="16" fill="url(#bg34)"/>
+  <text x="28" y="34" class="title">Cara Membaca "Rapor" Model Regresi: r, R², P-Value OLS, &amp; MAE / RMSE</text>
+  <text x="28" y="55" class="subtitle">Jangan cuma bikin model — pastikan Anda bisa menilai apakah prediksi model layak dipakai untuk keputusan bisnis!</text>
+
+  <!-- KOLOM 1: KORELASI r -->
+  <rect x="24" y="74" width="274" height="334" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="40" y="99" class="ct" fill="#7DD3FC">1. Koefisien Korelasi (r)</text>
+  <text x="40" y="116" class="cs">Mengukur arah &amp; kekuatan hubungan X–Y</text>
+
+  <!-- Spectrum bar: x=44..278 (width 234, center 161, r=+0.76 -> 161 + 0.76*117 = 250) -->
+  <rect x="44" y="154" width="234" height="14" rx="7" fill="url(#corrBar)"/>
+  <text x="44" y="184" class="tag" fill="#FDA4AF">-1,0 (Terbalik)</text>
+  <text x="161" y="184" text-anchor="middle" class="tag" fill="#94A3B8">0</text>
+  <text x="278" y="184" text-anchor="end" class="tag" fill="#6EE7B7">+1,0 (Searah)</text>
+
+  <!-- Animated pin landing at x=250 (r=+0.76) -->
+  <g class="r-pin">
+    <polygon points="250,152 243,139 257,139" fill="#FDE047"/>
+    <rect x="218" y="121" width="64" height="18" rx="5" fill="#451A03" stroke="#FDE047" stroke-width="1"/>
+    <text x="250" y="133" text-anchor="middle" class="tag" fill="#FEF08A">r = +0,76</text>
+  </g>
+
+  <!-- Criteria Table -->
+  <rect x="40" y="200" width="242" height="192" rx="9" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="52" y="220" class="tag" fill="#94A3B8">SKALA KRITERIA KORELASI (PDF)</text>
+  <text x="52" y="242" class="cs">0,00 – 0,29  →  Sangat Lemah</text>
+  <text x="52" y="264" class="cs">0,30 – 0,49  →  Lemah</text>
+  <text x="52" y="286" class="cs">0,50 – 0,69  →  Cukup</text>
+  <rect x="46" y="294" width="230" height="24" rx="5" fill="#064E3B" stroke="#34D399" stroke-width="1.2" class="badge-glow"/>
+  <text x="54" y="310" class="mono" fill="#D1FAE5">0,70 – 0,79 → KUAT (IoT r=0,76)</text>
+  <text x="52" y="338" class="cs">0,80 – 1,00  →  Sangat Kuat</text>
+  <text x="52" y="365" class="cs" fill="#7DD3FC">Tanda (+) = makin lama iklan,</text>
+  <text x="52" y="381" class="cs" fill="#7DD3FC">penjualan ikut naik searah.</text>
+
+  <!-- KOLOM 2: KOEFISIEN DETERMINASI R² -->
+  <rect x="313" y="74" width="274" height="334" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.4"/>
+  <text x="329" y="99" class="ct" fill="#6EE7B7">2. Koefisien Determinasi (R²)</text>
+  <text x="329" y="116" class="cs">Berapa % variasi Y dijelaskan oleh model?</text>
+
+  <!-- Animated Donut Chart (circumference = 2*pi*46 = 289) -->
+  <circle cx="450" cy="204" r="46" fill="none" stroke="#334155" stroke-width="16"/>
+  <circle cx="450" cy="204" r="46" fill="none" stroke="#34D399" stroke-width="16" stroke-linecap="round"
+          transform="rotate(-90 450 204)" class="r2-fill"/>
+  <text x="450" y="201" text-anchor="middle" class="big" fill="#6EE7B7">57,8%</text>
+  <text x="450" y="219" text-anchor="middle" class="tag" fill="#CBD5E1">R² = 0,5776</text>
+
+  <!-- Legend Breakdown -->
+  <rect x="329" y="270" width="242" height="54" rx="8" fill="#064E3B" fill-opacity="0.65" stroke="#34D399" stroke-width="1"/>
+  <text x="341" y="290" class="mono" fill="#D1FAE5">■ 57,76% Dijelaskan Model</text>
+  <text x="341" y="309" class="cs">Kontribusi langsung dari variabel X (iklan)</text>
+
+  <rect x="329" y="334" width="242" height="58" rx="8" fill="#1E293B" stroke="#64748B" stroke-width="1"/>
+  <text x="341" y="354" class="mono" fill="#CBD5E1">■ 42,24% Faktor Lain</text>
+  <text x="341" y="372" class="cs">Harga, kualitas produk, kompetitor,</text>
+  <text x="341" y="386" class="cs">musim, &amp; promosi di luar model.</text>
+
+  <!-- KOLOM 3: P-VALUE OLS & ERROR METRICS -->
+  <rect x="602" y="74" width="274" height="334" rx="12" fill="#0B1220" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="618" y="99" class="ct" fill="#FDE68A">3. P-Value OLS &amp; Metrik Error</text>
+  <text x="618" y="116" class="cs">Cek fitur signifikan &amp; besarnya meleset</text>
+
+  <!-- OLS P-Value Box (real numbers from dataset_regresi_bersih.csv!) -->
+  <rect x="618" y="130" width="242" height="122" rx="9" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="630" y="150" class="tag" fill="#FDE68A">UJI SIGNIFIKANSI FITUR (p &lt; 0,05)</text>
+  <text x="630" y="174" class="mono" fill="#6EE7B7">[OK] LamaKerja  p &lt; 0,0001</text>
+  <text x="630" y="196" class="mono" fill="#6EE7B7">[OK] Usia       p = 0,0009</text>
+  <text x="630" y="218" class="mono" fill="#FDA4AF">[NO] Divisi     p = 0,2055</text>
+  <text x="630" y="241" class="cs" fill="#94A3B8">Fitur p ≥ 0,05 tak signifikan → buang!</text>
+
+  <!-- MAE vs MSE vs RMSE -->
+  <rect x="618" y="264" width="242" height="128" rx="9" fill="#1E293B" stroke="#C084FC" stroke-width="1"/>
+  <text x="630" y="284" class="tag" fill="#E9D5FF">METRIK ERROR (MAKIN KECIL MAKIN BAIK)</text>
+  <text x="630" y="306" class="mono" fill="#7DD3FC">MAE</text>
+  <text x="676" y="306" class="cs">Rata-rata selisih absolut (Rp)</text>
+  <text x="630" y="330" class="mono" fill="#FDE68A">MSE</text>
+  <text x="676" y="330" class="cs">Rata-rata error² (satuan Rp²)</text>
+  <text x="630" y="354" class="mono" fill="#FDA4AF">RMSE</text>
+  <text x="676" y="354" class="cs">√MSE — sensitif ke error besar!</text>
+  <text x="630" y="379" class="cs" fill="#A7F3D0">Cek juga: R² Train ≈ R² Test (tak overfit)</text>
+
+  <text x="28" y="432" class="footer">Tips Bisnis: Laporkan R², RMSE (dalam satuan asli seperti Rupiah/Unit), dan signifikansi fitur secara bersamaan!</text>
+  <text x="876" y="432" text-anchor="end" class="footer">Modul 3 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

@@ -65,3 +65,31 @@ Dataset kotor karyawan/regresi (127 baris mentah, 7 kolom, pemisah titik koma `s
 | `LamaKerja` | Teks `"sepuluh"`, `"lima tahun"` + 9 kosong | Konversi `to_numeric(errors='coerce')` + imputasi `min` |
 | `Gaji` | Teks `"delapan juta"`, `"tidak tahu"` + 7 kosong | Konversi `to_numeric(errors='coerce')` + imputasi `min` |
 | `gender` | 15 variasi (`f`/`F`/`FEMALE`/`m`/`unknown`, dll.) + 33 kosong | 3 kategori baku: `Female`, `Male`, `Unknown` |
+
+---
+
+## 5. `dataset_regresi_bersih.csv`
+
+Dataset karyawan bersih (`121 baris × 7 kolom`, pemisah koma `,`, 0 *missing values*, 0 duplikat) yang merupakan hasil langsung *cleaning* dari `dataset_regresi_kotor.csv` (Modul 2) dan digunakan sebagai dataset utama pada **Modul 3 — Data Modelling: Regresi Linier** (tersedia juga di [`modul/modul-03/dataset_regresi_bersih.csv`](../modul/modul-03/dataset_regresi_bersih.csv)).
+
+| Kolom | Tipe Data | Deskripsi |
+| :--- | :--- | :--- |
+| `Nama` | `string` | Nama karyawan (sudah di-`strip()` dan tanpa `NaN`) |
+| `Asal` | `string` | 6 kota Jawa Timur baku (`Malang`, `Gresik`, `Kediri`, `Surabaya`, `Sidoarjo`, `Mojokerto`) + `Tidak Diketahui` |
+| `Divisi` | `integer` | Kode divisi (`0` s.d. `4`; pada uji OLS `P>\|t\| = 0.2055`, tidak signifikan terhadap `Gaji`) |
+| `Usia` | `integer` | Usia karyawan dalam tahun (`20` s.d. `48`, signifikan terhadap `Gaji`) |
+| `LamaKerja` | `integer` | Lama kerja dalam tahun (`1` s.d. `14`, prediktor paling signifikan terhadap `Gaji`) |
+| `Gaji` | `integer` | Target prediksi — gaji bulanan dalam Rupiah (`Rp 4.500.000` s.d. `Rp 10.000.000`) |
+| `gender` | `string` | Kategori gender baku (`Female`, `Male`, `Unknown`) |
+
+---
+
+## 6. `data_iklan_iot.csv`
+
+Dataset studi kasus hitung manual dari **Modul 3 PDF** (`10 baris × 3 kolom`, tersedia juga di [`modul/modul-03/data_iklan_iot.csv`](../modul/modul-03/data_iklan_iot.csv)) untuk melatih perhitungan persamaan regresi linier sederhana ($Y = 18{,}95 + 1{,}1842X$), prediksi ($X = 25 \rightarrow \hat{Y} \approx 49$ unit), korelasi ($r = 0{,}76$), dan koefisien determinasi ($R^2 = 57{,}76\%$).
+
+| Kolom | Tipe Data | Deskripsi |
+| :--- | :--- | :--- |
+| `No` | `integer` | Nomor urut observasi (`1` s.d. `10`) |
+| `Lama_Iklan` | `integer` | Variabel independen $X$ — lama penayangan iklan (`10` s.d. `40`) |
+| `Penjualan_Produk` | `integer` | Variabel dependen $Y$ — jumlah penjualan produk IoT (`30` s.d. `70`) |

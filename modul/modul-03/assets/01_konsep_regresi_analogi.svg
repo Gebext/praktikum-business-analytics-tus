@@ -1,0 +1,184 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 460" width="100%" role="img" aria-label="Animasi Konsep Regresi Linier dan Anatomi Y = a + bX">
+  <defs>
+    <linearGradient id="bg31" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="lineGrad31" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38BDF8"/>
+      <stop offset="100%" stop-color="#34D399"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .axis-lbl { font: 600 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tick { font: 400 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .card-t { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .card-s { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .eq { font: 700 15px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; fill: #F8FAFC; }
+      .tag { font: 700 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .reg-line {
+        stroke-dasharray: 520;
+        stroke-dashoffset: 0;
+        animation: drawLine 6.5s ease-in-out infinite;
+      }
+      @keyframes drawLine {
+        0%, 10% { stroke-dashoffset: 0; }
+        18% { stroke-dashoffset: 520; }
+        44%, 100% { stroke-dashoffset: 0; }
+      }
+
+      .pred-guide {
+        animation: showPred 6.5s ease-in-out infinite;
+      }
+      .pred-dot {
+        animation: pulsePred 6.5s ease-in-out infinite;
+      }
+      @keyframes showPred {
+        0%, 10% { opacity: 1; }
+        18%, 46% { opacity: 0; }
+        56%, 100% { opacity: 1; }
+      }
+      @keyframes pulsePred {
+        0%, 10% { opacity: 1; r: 6.5; }
+        18%, 46% { opacity: 0; r: 4; }
+        56% { opacity: 1; r: 8.5; }
+        70%, 100% { opacity: 1; r: 6.5; }
+      }
+
+      .slope-tri {
+        animation: showSlope 6s ease-in-out infinite;
+      }
+      @keyframes showSlope {
+        0%, 28% { opacity: 0; }
+        38%, 88% { opacity: 1; }
+        100% { opacity: 0; }
+      }
+
+      .intercept-ring {
+        animation: ringPulse 2.4s ease-in-out infinite;
+      }
+      @keyframes ringPulse {
+        0%, 100% { r: 7; stroke-opacity: 0.9; }
+        50% { r: 12; stroke-opacity: 0.25; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="460" rx="16" fill="url(#bg31)"/>
+  <text x="28" y="34" class="title">Analogi "Penggaris Ajaib": Anatomi Persamaan Regresi Linier (Y = a + bX)</text>
+  <text x="28" y="55" class="subtitle">Studi Kasus Modul 3 (Iklan Produk IoT): Menarik satu garis lurus terbaik untuk meramal penjualan baru!</text>
+
+  <!-- PANEL KIRI: PLOT REGRESI -->
+  <rect x="24" y="74" width="510" height="346" rx="12" fill="#0B1220" stroke="#334155" stroke-width="1.2"/>
+
+  <!-- Gridlines (X: 0..45 -> x: 80..500, Y: 0..80 -> y: 375..105) -->
+  <!-- Scale: x(X) = 80 + X * (420/45) = 80 + 9.333*X ; y(Y) = 375 - Y * (270/80) = 375 - 3.375*Y -->
+  <g stroke="#1E293B" stroke-width="1">
+    <line x1="80" y1="307.5" x2="500" y2="307.5"/>
+    <line x1="80" y1="240" x2="500" y2="240"/>
+    <line x1="80" y1="172.5" x2="500" y2="172.5"/>
+    <line x1="80" y1="105" x2="500" y2="105"/>
+    <line x1="173.3" y1="105" x2="173.3" y2="375"/>
+    <line x1="266.7" y1="105" x2="266.7" y2="375"/>
+    <line x1="360" y1="105" x2="360" y2="375"/>
+    <line x1="453.3" y1="105" x2="453.3" y2="375"/>
+  </g>
+
+  <!-- Axes -->
+  <line x1="80" y1="375" x2="506" y2="375" stroke="#64748B" stroke-width="1.6"/>
+  <line x1="80" y1="375" x2="80" y2="98" stroke="#64748B" stroke-width="1.6"/>
+
+  <!-- Y ticks -->
+  <text x="72" y="379" text-anchor="end" class="tick">0</text>
+  <text x="72" y="311" text-anchor="end" class="tick">20</text>
+  <text x="72" y="244" text-anchor="end" class="tick">40</text>
+  <text x="72" y="176" text-anchor="end" class="tick">60</text>
+  <text x="72" y="109" text-anchor="end" class="tick">80</text>
+
+  <!-- X ticks -->
+  <text x="80" y="392" text-anchor="middle" class="tick">0</text>
+  <text x="173.3" y="392" text-anchor="middle" class="tick">10</text>
+  <text x="266.7" y="392" text-anchor="middle" class="tick">20</text>
+  <text x="360" y="392" text-anchor="middle" class="tick">30</text>
+  <text x="453.3" y="392" text-anchor="middle" class="tick">40</text>
+
+  <!-- Axis Labels -->
+  <text x="290" y="411" text-anchor="middle" class="axis-lbl">Lama Penayangan Iklan (X)</text>
+  <text x="42" y="240" text-anchor="middle" transform="rotate(-90 42 240)" class="axis-lbl">Penjualan Produk IoT (Y)</text>
+
+  <!-- 10 Data Points from PDF Modul 3 -->
+  <!-- (10,30)->173.3,273.8  (10,40)->173.3,240  (20,30)->266.7,273.8 (20,30 offset) (20,40)->266.7,240 (20,50)->266.7,206.3 (30,60)->360,172.5 (30,70)->360,138.8 (40,60)->453.3,172.5 -->
+  <g fill="#38BDF8" stroke="#0F172A" stroke-width="1.5">
+    <circle cx="173.3" cy="273.8" r="5"/>
+    <circle cx="173.3" cy="240" r="5"/>
+    <circle cx="263.7" cy="273.8" r="5"/>
+    <circle cx="269.7" cy="273.8" r="5"/>
+    <circle cx="263.7" cy="240" r="5"/>
+    <circle cx="269.7" cy="240" r="5"/>
+    <circle cx="266.7" cy="206.3" r="5"/>
+    <circle cx="360" cy="172.5" r="5"/>
+    <circle cx="360" cy="138.8" r="5"/>
+    <circle cx="453.3" cy="172.5" r="5"/>
+  </g>
+
+  <!-- Regression Line: Y = 18.95 + 1.1842*X -->
+  <!-- At X=0 -> Y=18.95 -> (80, 311.0); At X=43 -> Y=69.87 -> (481.3, 139.2) -->
+  <line x1="80" y1="311.0" x2="481.3" y2="139.2" stroke="url(#lineGrad31)" stroke-width="3.2" stroke-linecap="round" class="reg-line"/>
+
+  <!-- Intercept Highlight at (80, 311.0) -->
+  <circle cx="80" cy="311.0" r="7" fill="none" stroke="#F59E0B" stroke-width="2" class="intercept-ring"/>
+  <circle cx="80" cy="311.0" r="4.5" fill="#F59E0B"/>
+  <rect x="89" y="317" width="116" height="22" rx="6" fill="#451A03" stroke="#F59E0B" stroke-width="1"/>
+  <text x="147" y="332" text-anchor="middle" class="tag" fill="#FEF3C7">Intersep a = 18,95</text>
+
+  <!-- Slope Triangle from X=30 (Y=54.48 -> 360, 191.1) to X=40 (Y=66.32 -> 453.3, 151.2) -->
+  <g class="slope-tri">
+    <line x1="360" y1="191.1" x2="453.3" y2="191.1" stroke="#C084FC" stroke-width="2" stroke-dasharray="4 3"/>
+    <line x1="453.3" y1="191.1" x2="453.3" y2="151.2" stroke="#C084FC" stroke-width="2" stroke-dasharray="4 3"/>
+    <text x="407" y="206" text-anchor="middle" class="tag" fill="#E9D5FF">ΔX = +10</text>
+    <text x="460" y="175" class="tag" fill="#E9D5FF">ΔY</text>
+    <text x="460" y="187" class="tag" fill="#E9D5FF">+11,8</text>
+  </g>
+
+  <!-- Prediction Guide at X=25 -> Y=48.55 -> (313.3, 211.1) -->
+  <g class="pred-guide">
+    <line x1="313.3" y1="375" x2="313.3" y2="211.1" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <line x1="80" y1="211.1" x2="313.3" y2="211.1" stroke="#FB7185" stroke-width="1.8" stroke-dasharray="6 4"/>
+    <rect x="86" y="185" width="136" height="22" rx="6" fill="#4C0519" stroke="#FB7185" stroke-width="1"/>
+    <text x="154" y="200" text-anchor="middle" class="tag" fill="#FFE4E6">Prediksi Ŷ ≈ 49 unit</text>
+    <rect x="288" y="352" width="52" height="19" rx="5" fill="#4C0519" stroke="#FB7185" stroke-width="1"/>
+    <text x="314" y="365" text-anchor="middle" class="tag" fill="#FFE4E6">X = 25</text>
+  </g>
+  <circle cx="313.3" cy="211.1" r="6.5" fill="#FB7185" stroke="#FFF" stroke-width="2" class="pred-dot"/>
+
+  <!-- PANEL KANAN: BEDAH ANATOMI RUMUS -->
+  <rect x="550" y="74" width="326" height="58" rx="12" fill="#1E293B" stroke="#38BDF8" stroke-width="1.6"/>
+  <text x="713" y="96" text-anchor="middle" class="tag" fill="#38BDF8">PERSAMAAN MODEL REGRESI</text>
+  <text x="713" y="120" text-anchor="middle" class="eq">Ŷ  =  18,95  +  1,1842 · X</text>
+
+  <!-- Kartu a -->
+  <rect x="550" y="144" width="326" height="76" rx="11" fill="#451A03" fill-opacity="0.55" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="566" y="166" class="card-t" fill="#FEF3C7">1. Intersep (a atau c) = 18,95</text>
+  <text x="566" y="186" class="card-s">Nilai dasar Y saat X = 0. Artinya, bahkan tanpa</text>
+  <text x="566" y="203" class="card-s">iklan sekalipun, ada ~19 unit penjualan organik.</text>
+
+  <!-- Kartu b -->
+  <rect x="550" y="232" width="326" height="84" rx="11" fill="#3B0764" fill-opacity="0.55" stroke="#C084FC" stroke-width="1.3"/>
+  <text x="566" y="254" class="card-t" fill="#F3E8FF">2. Slope / Gradien (b atau m) = +1,1842</text>
+  <text x="566" y="274" class="card-s">Kemiringan garis! Setiap tambah 1 satuan lama</text>
+  <text x="566" y="291" class="card-s">iklan (X), penjualan diprediksi naik +1,18 unit.</text>
+  <text x="566" y="307" class="card-s" fill="#E9D5FF">b &gt; 0: naik searah · b &lt; 0: turun berlawanan</text>
+
+  <!-- Kartu Prediksi -->
+  <rect x="550" y="328" width="326" height="92" rx="11" fill="#064E3B" fill-opacity="0.65" stroke="#34D399" stroke-width="1.4"/>
+  <text x="566" y="350" class="card-t" fill="#D1FAE5">3. Cara Memprediksi Data Baru (X = 25)</text>
+  <text x="566" y="370" class="card-s">Tinggal masukkan X = 25 ke persamaan:</text>
+  <text x="566" y="390" class="eq" style="font-size:13px;" fill="#6EE7B7">Ŷ = 18,95 + (1,18 × 25) = 48,55 ≈ 49</text>
+  <text x="566" y="409" class="card-s">Titik merah muda di grafik menunjukkan hasil ramalan!</text>
+
+  <text x="28" y="445" class="footer">Tips Pemula: Regresi memprediksi ANGKA KONTINU (Rp gaji, unit terjual), bukan kategori Ya/Tidak.</text>
+  <text x="876" y="445" text-anchor="end" class="footer">Modul 3 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

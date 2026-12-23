@@ -1,0 +1,147 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" role="img" aria-label="Animasi Cara Kerja OLS Ordinary Least Squares dan Kuadrat Residual">
+  <defs>
+    <linearGradient id="bg32" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .panel-t { font: 700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .panel-s { font: 400 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .mono { font: 700 12.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .lbl { font: 600 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .sq-bad { animation: pulseBadSq 3.2s ease-in-out infinite; }
+      .sq-good { animation: pulseGoodSq 3.2s ease-in-out infinite; }
+      @keyframes pulseBadSq {
+        0%, 100% { fill-opacity: 0.22; stroke-opacity: 0.85; }
+        50% { fill-opacity: 0.42; stroke-opacity: 1; }
+      }
+      @keyframes pulseGoodSq {
+        0%, 100% { fill-opacity: 0.20; stroke-opacity: 0.85; }
+        50% { fill-opacity: 0.38; stroke-opacity: 1; }
+      }
+
+      .arrow-flow { animation: slideArrow 2.2s ease-in-out infinite; }
+      @keyframes slideArrow {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(6px); }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="450" rx="16" fill="url(#bg32)"/>
+  <text x="28" y="34" class="title">Cara Kerja OLS (Ordinary Least Squares): Memperkecil Total Luas Kotak Error!</text>
+  <text x="28" y="55" class="subtitle">Komputer menguji jutaan kemiringan garis lalu memilih SATU garis dengan jumlah kuadrat jarak error terkecil.</text>
+
+  <!-- PANEL KIRI: GARIS ASAL-ASALAN -->
+  <rect x="24" y="76" width="398" height="328" rx="12" fill="#0B1220" stroke="#FB7185" stroke-width="1.5"/>
+  <text x="42" y="102" class="panel-t" fill="#FDA4AF">✕ Garis Asal-Asalan (Tebakan Datar)</text>
+  <text x="42" y="120" class="panel-s">Garis terlalu datar → jarak titik ke garis (error eᵢ) jauh sekali!</text>
+
+  <!-- Axes left: x 60..395, y 325..140 -->
+  <line x1="60" y1="325" x2="395" y2="325" stroke="#475569" stroke-width="1.4"/>
+  <line x1="60" y1="325" x2="60" y2="140" stroke="#475569" stroke-width="1.4"/>
+
+  <!-- Bad flat line at y=235 -->
+  <line x1="65" y1="235" x2="390" y2="235" stroke="#FB7185" stroke-width="2.8" stroke-dasharray="6 4"/>
+  <text x="68" y="225" text-anchor="start" class="lbl" fill="#FDA4AF">Ŷ = 45 (rata-rata saja)</text>
+
+  <!-- Bad error squares (points: (105,295) e=60, (175,260) e=25, (245,215) e=20, (315,175) e=60, (365,155) e=80) -->
+  <g class="sq-bad" fill="#FB7185" fill-opacity="0.28" stroke="#FB7185" stroke-width="1.3">
+    <rect x="105" y="235" width="54" height="54"/>
+    <rect x="175" y="235" width="24" height="24"/>
+    <rect x="245" y="213" width="22" height="22"/>
+    <rect x="258" y="178" width="57" height="57"/>
+    <rect x="305" y="155" width="60" height="80"/>
+  </g>
+  <!-- Residual vertical lines -->
+  <g stroke="#FDE047" stroke-width="2">
+    <line x1="105" y1="289" x2="105" y2="235"/>
+    <line x1="175" y1="259" x2="175" y2="235"/>
+    <line x1="245" y1="213" x2="245" y2="235"/>
+    <line x1="315" y1="178" x2="315" y2="235"/>
+    <line x1="365" y1="155" x2="365" y2="235"/>
+  </g>
+  <!-- Data dots -->
+  <g fill="#38BDF8" stroke="#0F172A" stroke-width="1.5">
+    <circle cx="105" cy="289" r="5.5"/>
+    <circle cx="175" cy="259" r="5.5"/>
+    <circle cx="245" cy="213" r="5.5"/>
+    <circle cx="315" cy="178" r="5.5"/>
+    <circle cx="365" cy="155" r="5.5"/>
+  </g>
+  <text x="132" y="266" text-anchor="middle" class="lbl" fill="#FFE4E6">e₁²</text>
+  <text x="335" y="200" text-anchor="middle" class="lbl" fill="#FFE4E6">e₅² BESAR!</text>
+
+  <!-- Summary badge left -->
+  <rect x="42" y="342" width="362" height="48" rx="9" fill="#4C0519" stroke="#FB7185" stroke-width="1.2"/>
+  <text x="223" y="362" text-anchor="middle" class="mono" fill="#FFE4E6">Total Luas Error (SSE = Σ eᵢ²) = SANGAT BESAR</text>
+  <text x="223" y="380" text-anchor="middle" class="panel-s" fill="#FECDD3">R² = 0,00 (Model gagal menangkap pola naik!)</text>
+
+  <!-- TENGAH: PANAH OPTIMASI -->
+  <g class="arrow-flow">
+    <line x1="430" y1="236" x2="466" y2="236" stroke="#38BDF8" stroke-width="3.5" stroke-linecap="round"/>
+    <polygon points="472,236 458,227 458,245" fill="#38BDF8"/>
+  </g>
+  <text x="450" y="214" text-anchor="middle" class="lbl" fill="#38BDF8">OLS</text>
+  <text x="450" y="264" text-anchor="middle" class="lbl" fill="#94A3B8">Min Σeᵢ²</text>
+
+  <!-- PANEL KANAN: GARIS TERBAIK OLS -->
+  <rect x="478" y="76" width="398" height="328" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.5"/>
+  <text x="496" y="102" class="panel-t" fill="#6EE7B7">✓ Garis Terbaik OLS (Least Squares)</text>
+  <text x="496" y="120" class="panel-s">Garis miring ikuti tren → kotak error menyusut minimum!</text>
+
+  <!-- Axes right: x 514..849, y 325..140 -->
+  <line x1="514" y1="325" x2="849" y2="325" stroke="#475569" stroke-width="1.4"/>
+  <line x1="514" y1="325" x2="514" y2="140" stroke="#475569" stroke-width="1.4"/>
+
+  <!-- Optimal OLS line passing close to points:
+       pts relative to left (+454):
+       (559, 289), (629, 259), (699, 213), (769, 178), (819, 155)
+       Line from (520, 307) to (842, 141): slope = -166/322 = -0.5155
+       Line y at x=559: 286.9 (e=+2.1); x=629: 250.8 (e=+8.2); x=699: 214.7 (e=-1.7); x=769: 178.6 (e=-0.6); x=819: 152.9 (e=+2.1)
+  -->
+  <line x1="520" y1="307" x2="842" y2="141" stroke="#34D399" stroke-width="3" stroke-linecap="round"/>
+  <text x="842" y="135" text-anchor="end" class="lbl" fill="#6EE7B7">Ŷ = a + bX (Optimal OLS)</text>
+
+  <!-- Tiny green error squares -->
+  <g class="sq-good" fill="#34D399" stroke="#34D399" stroke-width="1.2">
+    <rect x="559" y="282" width="9" height="9"/>
+    <rect x="629" y="249" width="12" height="12"/>
+    <rect x="699" y="207" width="8" height="8"/>
+    <rect x="769" y="174" width="7" height="7"/>
+    <rect x="819" y="150" width="8" height="8"/>
+  </g>
+  <g stroke="#FDE047" stroke-width="2">
+    <line x1="559" y1="291" x2="559" y2="282"/>
+    <line x1="629" y1="261" x2="629" y2="249"/>
+    <line x1="699" y1="207" x2="699" y2="215"/>
+    <line x1="769" y1="174" x2="769" y2="181"/>
+    <line x1="819" y1="158" x2="819" y2="150"/>
+  </g>
+  <!-- Data dots -->
+  <g fill="#38BDF8" stroke="#0F172A" stroke-width="1.5">
+    <circle cx="559" cy="291" r="5.5"/>
+    <circle cx="629" cy="261" r="5.5"/>
+    <circle cx="699" cy="207" r="5.5"/>
+    <circle cx="769" cy="174" r="5.5"/>
+    <circle cx="819" cy="158" r="5.5"/>
+  </g>
+
+  <!-- Annotation explaining residual -->
+  <rect x="526" y="142" width="218" height="54" rx="8" fill="#1E293B" stroke="#FDE047" stroke-width="1"/>
+  <text x="536" y="160" class="lbl" fill="#FEF08A">Residual (eᵢ) = Aktual − Prediksi</text>
+  <text x="536" y="176" class="panel-s" style="font-size:10.5px;">Dikuadratkan (eᵢ²) agar error (+)</text>
+  <text x="536" y="190" class="panel-s" style="font-size:10.5px;">dan (−) tidak saling menghapus!</text>
+
+  <!-- Summary badge right -->
+  <rect x="496" y="342" width="362" height="48" rx="9" fill="#064E3B" stroke="#34D399" stroke-width="1.2"/>
+  <text x="677" y="362" text-anchor="middle" class="mono" fill="#D1FAE5">Total Luas Error (SSE = Σ eᵢ²) = MINIMUM!</text>
+  <text x="677" y="380" text-anchor="middle" class="panel-s" fill="#A7F3D0">Solusi eksak: b = Sₓᵧ / Sₓₓ   dan   a = Ȳ − b·X̄</text>
+
+  <text x="28" y="432" class="footer">Kenapa disebut "Least Squares"? Karena tujuan matematisnya membuat total luas kotak error (kuadrat) sekecil mungkin!</text>
+  <text x="876" y="432" text-anchor="end" class="footer">Modul 3 — Prodi S1 Bisnis Digital TUS</text>
+</svg>
