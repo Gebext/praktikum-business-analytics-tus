@@ -28,6 +28,8 @@ Melalui rangkaian praktikum ini, mahasiswa diharapkan mampu:
 | 02 | **Data Preparation & Data Cleaning** | Definisi Clean vs Dirty (6 Dimensi), Dampak *Garbage In Garbage Out*, 7 Teknik Cleaning (`drop_duplicates`, `strip/title`, `replace`, `to_numeric`, `dropna/fillna`) + Lab Interaktif & Animasi | [`modul-02`](./modul/modul-02/) | ✅ Tersedia |
 | 03 | **Data Modelling: Regresi Linier** | Konsep Regresi & OLS, 5 Jenis Regresi, Hitung Manual Iklan IoT ($Y=a+bX$, $r$, $R^2$), OLS Summary (`statsmodels`), Multiple Linear Regression (`scikit-learn`), Evaluasi `MAE/MSE/RMSE/R²` + Lab Interaktif & 4 Animasi SVG | [`modul-03`](./modul/modul-03/) | ✅ Tersedia |
 | 04 | **Data Modelling: Classification** | Konsep Klasifikasi, *Decision Tree* (Entropy, Gini, Information Gain) vs *Naive Bayes* (Teorema Bayes), One-Hot Encoding, Confusion Matrix, Precision/Recall/F1/Kappa & ROC-AUC pada *Customer Churn* + Lab Interaktif & 4 Animasi SVG | [`modul-04`](./modul/modul-04/) | ✅ Tersedia |
+| 05 | **Asistensi Project 1 (Tahap 1: Proposal & Metode)** | Alur CRISP-DM, Rumus 4-Pilar Latar Belakang & Urgensi, Tujuan SMART, Pohon Pemilihan Metode (Regresi vs Klasifikasi), Audit Dataset Colab + Wizard Interaktif & 4 Animasi SVG | [`modul-05`](./modul/modul-05/) | ✅ Tersedia |
+| 06 | **Asistensi Project 1 (Tahap 2: Modelling & Finalisasi)** | Blueprint Eksekusi Regresi vs Klasifikasi, Translasi Angka → Insight Bisnis, Diagnosa Overfit/Underfit, Template Laporan Akhir PDF, Notebook End-to-End + Simulasi Q&A & Model Doctor Lab | [`modul-06`](./modul/modul-06/) | ✅ Tersedia |
 | 10 | **Time Series Forecasting: Exponential Smoothing** | Konsep Forecasting, 4 Pola Time Series (Level, Trend, Seasonality, Noise), SES, Holt, Holt-Winters + Visualisasi Animasi | [`modul-10`](./modul/modul-10/) | ✅ Tersedia |
 
 ---
@@ -79,6 +81,16 @@ praktikum-business-analytics-tus/
     │   ├── Modul_04_Data_Modelling_Classification.ipynb     # Notebook Colab Klasifikasi Customer Churn (DT & GNB)
     │   ├── customer_churn.csv                               # Dataset Customer Churn 7.043 pelanggan (sep=';')
     │   ├── simulasi_interaktif.html                         # Interactive Classification Lab (Tree, Threshold ROC, Biaya)
+    │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
+    ├── modul-05/
+    │   ├── README.md                                        # Modul 5 + CRISP-DM + Latar Belakang/Urgensi + 4 animasi SVG
+    │   ├── Modul_05_Template_Proposal_dan_Audit_Dataset.ipynb # Notebook Colab Audit Dataset & Auto-Deteksi Metode
+    │   ├── simulasi_interaktif.html                         # Method Advisor Wizard + Proposal Generator & Checklist
+    │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
+    ├── modul-06/
+    │   ├── README.md                                        # Modul 6 + Blueprint Regresi/Klasifikasi + Laporan Akhir + 4 SVG
+    │   ├── Modul_06_Template_EndToEnd_Project1.ipynb        # Notebook Colab Template End-to-End Project 1 (2 Jalur)
+    │   ├── simulasi_interaktif.html                         # Simulasi 10 Q&A Asistensi + Dokter Model & Generator Bab C/E
     │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
     └── modul-10/
         ├── README.md                                        # Modul 10 + diagram alur Mermaid + animasi SVG

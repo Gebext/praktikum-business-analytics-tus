@@ -1,0 +1,113 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" role="img" aria-label="Animasi Alur Project 1 Berbasis CRISP-DM dari Modul 1 sampai Modul 6">
+  <defs>
+    <linearGradient id="bg51" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .bt { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .bs { font: 400 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .pulse-m5 { animation: glowM5 2.8s ease-in-out infinite; }
+      @keyframes glowM5 {
+        0%, 100% { stroke: #38BDF8; stroke-width: 2; }
+        50% { stroke: #7DD3FC; stroke-width: 3.6; }
+      }
+      .dot-run { animation: runDot 6s linear infinite; }
+      @keyframes runDot {
+        0% { cx: 194; opacity: 0; }
+        10% { opacity: 1; }
+        40% { cx: 446; }
+        75% { cx: 696; opacity: 1; }
+        100% { cx: 696; opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="440" rx="16" fill="url(#bg51)"/>
+  <text x="28" y="34" class="title">Peta Besar Project 1 (CRISP-DM): Dari Masalah Bisnis ke Keputusan Data</text>
+  <text x="28" y="55" class="subtitle">Analogi "Arsitek Membangun Rumah": Modul 5 menyusun denah &amp; pondasi, lalu Modul 6 membangun &amp; menguji bangunannya!</text>
+
+  <!-- 4 TAHAP HORIZONTAL -->
+  <!-- Tahap 1 -->
+  <rect x="24" y="84" width="194" height="176" rx="12" fill="#0C4A6E" fill-opacity="0.6" stroke="#38BDF8" class="pulse-m5"/>
+  <rect x="38" y="96" width="128" height="18" rx="9" fill="#0284C7"/>
+  <text x="102" y="108" text-anchor="middle" class="tag" fill="#F8FAFC">FOKUS MODUL 5 (INI!)</text>
+  <text x="38" y="132" class="bt">1. Business</text>
+  <text x="38" y="148" class="bt">Understanding</text>
+  <text x="38" y="170" class="bs">• Latar belakang &amp; urgensi</text>
+  <text x="38" y="186" class="bs">• Solusi bisnis yg diusulkan</text>
+  <text x="38" y="202" class="bs">• Tujuan project (SMART)</text>
+  <text x="38" y="218" class="bs">• Pemilihan metode tepat</text>
+  <text x="38" y="244" class="tag" fill="#7DD3FC">Output: Proposal Bab A &amp; B</text>
+
+  <line x1="218" y1="172" x2="246" y2="172" stroke="#38BDF8" stroke-width="2.4" stroke-dasharray="4 3"/>
+  <polygon points="248,172 238,166 238,178" fill="#38BDF8"/>
+
+  <!-- Tahap 2 -->
+  <rect x="250" y="84" width="194" height="176" rx="12" fill="#0B1220" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="264" y="96" width="116" height="18" rx="9" fill="#451A03"/>
+  <text x="322" y="108" text-anchor="middle" class="tag" fill="#FDE68A">MODUL 1 &amp; 2</text>
+  <text x="264" y="132" class="bt">2. Data Audit</text>
+  <text x="264" y="148" class="bt">&amp; Preparation</text>
+  <text x="264" y="170" class="bs">• Eksplorasi EDA (Modul 1)</text>
+  <text x="264" y="186" class="bs">• Cek NaN &amp; duplikat</text>
+  <text x="264" y="202" class="bs">• Cleaning &amp; standarisasi</text>
+  <text x="264" y="218" class="bs">• Encoding fitur kategori</text>
+  <text x="264" y="244" class="tag" fill="#FDE68A">Output: Dataset Siap Model</text>
+
+  <line x1="444" y1="172" x2="472" y2="172" stroke="#F59E0B" stroke-width="2.4" stroke-dasharray="4 3"/>
+  <polygon points="474,172 464,166 464,178" fill="#F59E0B"/>
+
+  <!-- Tahap 3 -->
+  <rect x="476" y="84" width="194" height="176" rx="12" fill="#0B1220" stroke="#C084FC" stroke-width="1.5"/>
+  <rect x="490" y="96" width="126" height="18" rx="9" fill="#3B0764"/>
+  <text x="553" y="108" text-anchor="middle" class="tag" fill="#E9D5FF">MODUL 3 / 4 → 6</text>
+  <text x="490" y="132" class="bt">3. Data Modelling</text>
+  <text x="490" y="148" class="bt">&amp; Evaluation</text>
+  <text x="490" y="170" class="bs">• Split Train &amp; Test set</text>
+  <text x="490" y="186" class="bs">• Jalur A: Regresi (OLS/ML)</text>
+  <text x="490" y="202" class="bs">• Jalur B: DT vs Naive Bayes</text>
+  <text x="490" y="218" class="bs">• Hitung R²/RMSE atau AUC</text>
+  <text x="490" y="244" class="tag" fill="#E9D5FF">Output: Model Teruji</text>
+
+  <line x1="670" y1="172" x2="698" y2="172" stroke="#34D399" stroke-width="2.4" stroke-dasharray="4 3"/>
+  <polygon points="700,172 690,166 690,178" fill="#34D399"/>
+
+  <!-- Tahap 4 -->
+  <rect x="702" y="84" width="174" height="176" rx="12" fill="#064E3B" fill-opacity="0.55" stroke="#34D399" stroke-width="1.5"/>
+  <rect x="716" y="96" width="112" height="18" rx="9" fill="#065F46"/>
+  <text x="772" y="108" text-anchor="middle" class="tag" fill="#A7F3D0">FOKUS MODUL 6</text>
+  <text x="716" y="132" class="bt">4. Insight Bisnis</text>
+  <text x="716" y="148" class="bt">&amp; Kesimpulan</text>
+  <text x="716" y="170" class="bs">• Prediksi skenario baru</text>
+  <text x="716" y="186" class="bs">• Terjemahkan angka</text>
+  <text x="716" y="202" class="bs">• Rekomendasi manajemen</text>
+  <text x="716" y="218" class="bs">• Validasi &amp; Laporan Final</text>
+  <text x="716" y="244" class="tag" fill="#6EE7B7">Output: Laporan Akhir</text>
+
+  <!-- Animated marker -->
+  <circle cx="232" cy="172" r="5" fill="#FDE047" class="dot-run"/>
+
+  <!-- BANNER BAWAH: PEMBAGIAN ASISTENSI MODUL 5 VS MODUL 6 -->
+  <rect x="24" y="280" width="416" height="118" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.3"/>
+  <text x="40" y="304" class="bt" fill="#7DD3FC">Target Asistensi Offline — Modul 5 (Pertemuan 5)</text>
+  <text x="40" y="325" class="bs">1. Menjelaskan Latar Belakang &amp; Urgensi masalah bisnis yang dipilih.</text>
+  <text x="40" y="343" class="bs">2. Menyampaikan Solusi analitik &amp; Tujuan Project yang terukur.</text>
+  <text x="40" y="361" class="bs">3. Menjustifikasi Pemilihan Metode (Regresi vs Klasifikasi) + dataset.</text>
+  <text x="40" y="379" class="bs" fill="#7DD3FC">4. Membawa draf Dokumen Laporan Project (Bab A–B) + pembagian tim.</text>
+
+  <rect x="460" y="280" width="416" height="118" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.3"/>
+  <text x="476" y="304" class="bt" fill="#6EE7B7">Target Asistensi Offline — Modul 6 (Pertemuan 6)</text>
+  <text x="476" y="325" class="bs">1. Menguasai konsep &amp; cara kerja metode Regresi / Klasifikasi.</text>
+  <text x="476" y="343" class="bs">2. Menunjukkan kode &amp; hasil model berjalan rapi di Google Colab.</text>
+  <text x="476" y="361" class="bs">3. Menganalisis &amp; menginterpretasikan hasil metrik ke bahasa bisnis.</text>
+  <text x="476" y="379" class="bs" fill="#6EE7B7">4. Menyimpulkan temuan akhir &amp; mencatat validasi asisten/dosen.</text>
+
+  <text x="28" y="422" class="footer">Kunci Sukses Project 1: Jangan langsung ngoding sebelum Masalah Bisnis, Target Y, dan Metode benar-benar jelas!</text>
+  <text x="876" y="422" text-anchor="end" class="footer">Modul 5 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

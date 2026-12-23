@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 1 Method Advisor &amp; Proposal Readiness Lab — Modul 5</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --panel: #0b1220; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --sky: #38bdf8; --emerald: #34d399;
+      --amber: #f59e0b; --rose: #fb7185; --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    h1 { font-size: 1.42rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .badge { background: rgba(56,189,248,0.14); border: 1px solid var(--sky); color: #e0f2fe; padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: rgba(56,189,248,0.16); border-color: var(--sky); color: #f8fafc; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .grid { display: grid; grid-template-columns: 380px 1fr; gap: 18px; }
+    @media (max-width: 900px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .card h2 { font-size: 1.02rem; margin: 0 0 12px; color: #e2e8f0; }
+    .field { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; }
+    .field label { display: block; font-size: 0.82rem; font-weight: 600; margin-bottom: 6px; color: #cbd5e1; }
+    select, input[type="text"], textarea {
+      width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #475569;
+      border-radius: 8px; padding: 8px 10px; font-size: 0.84rem; font-family: inherit;
+    }
+    textarea { resize: vertical; min-height: 62px; }
+    .rec-hero {
+      border-radius: 12px; padding: 16px 18px; margin-bottom: 14px;
+      background: linear-gradient(135deg, rgba(6,78,59,0.65), rgba(12,74,110,0.65));
+      border: 1.5px solid var(--emerald);
+    }
+    .rec-title { font-size: 1.28rem; font-weight: 800; color: #6ee7b7; margin: 4px 0 6px; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 700; margin-right: 6px; margin-bottom: 6px; background: rgba(56,189,248,0.16); border: 1px solid var(--sky); color: #bae6fd; }
+    .info-block { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px; margin-bottom: 10px; font-size: 0.85rem; line-height: 1.55; }
+    .chk-item {
+      display: flex; align-items: flex-start; gap: 10px; background: var(--panel);
+      border: 1px solid var(--border); border-radius: 9px; padding: 9px 11px; margin-bottom: 8px; cursor: pointer;
+    }
+    .chk-item.done { border-color: var(--emerald); background: rgba(6,78,59,0.28); }
+    .chk-item input { margin-top: 3px; accent-color: var(--emerald); transform: scale(1.15); }
+    .score-track { width: 100%; height: 14px; background: var(--panel); border: 1px solid var(--border); border-radius: 999px; overflow: hidden; margin: 8px 0 12px; }
+    .score-fill { height: 100%; background: linear-gradient(90deg, #fb7185, #f59e0b, #34d399); transition: width 0.3s ease; }
+    pre.draft {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px;
+      white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; color: #e2e8f0; line-height: 1.55;
+    }
+    button.btn { background: #064e3b; color: #d1fae5; border: 1px solid var(--emerald); padding: 9px 14px; border-radius: 9px; font-weight: 700; font-size: 0.83rem; cursor: pointer; }
+    button.btn:hover { background: #047857; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🧭 Project 1 Method Advisor &amp; Proposal Readiness Lab — Modul 5</h1>
+        <p class="sub">Tentukan metode yang tepat (Regresi vs Klasifikasi), susun draf Bab Pendahuluan, &amp; cek kesiapan kelompok sebelum Asistensi Offline!</p>
+      </div>
+      <span class="badge">Prodi S1 Bisnis Digital — Telkom University Surabaya</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-wiz">1. 🧭 Wizard Pemilih Metode Project 1</button>
+      <button class="tab-btn" data-tab="tab-prop">2. 📋 Checklist Kesiapan &amp; Generator Draf Bab A</button>
+    </div>
+
+    <!-- TAB 1: METHOD WIZARD -->
+    <section id="tab-wiz" class="tab-panel active">
+      <div class="grid">
+        <div class="card">
+          <h2>❓ Jawab 4 Pertanyaan Studi Kasus Anda</h2>
+
+          <div class="field">
+            <label>1. Bentuk kolom Target (Y) yang ingin diprediksi:</label>
+            <select id="qTarget">
+              <option value="numeric">Angka Kontinu (mis. Gaji Rp, Harga Rumah, Omzet, Unit Terjual)</option>
+              <option value="binary">Kategori 2 Kelas / Biner (mis. Churn/Stay, Lunas/Macet, Spam/Bukan)</option>
+              <option value="multi">Kategori >2 Kelas (mis. Segmen Low/Mid/High, Jenis Risiko)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>2. Berapa jumlah fitur prediktor (X) yang dipakai?</label>
+            <select id="qFeatures">
+              <option value="one">1 fitur utama saja (mis. Lama Iklan → Penjualan)</option>
+              <option value="multi" selected>Beberapa fitur (2–25 fitur, campuran angka &amp; teks)</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>3. Apa prioritas utama tim bisnis / manajemen?</label>
+            <select id="qPriority">
+              <option value="explain">Aturan/pengaruh yang mudah dijelaskan ke manajer (Transparan)</option>
+              <option value="recall">Menangkap sebanyak mungkin kasus berisiko (Minimalkan lolos / FN)</option>
+              <option value="balance" selected>Keseimbangan akurasi prediksi + interpretasi bisnis</option>
+            </select>
+          </div>
+
+          <div class="field">
+            <label>4. Kondisi dataset kelompok saat ini:</label>
+            <select id="qQuality">
+              <option value="dirty">Masih mentah (ada NaN, duplikat, atau kolom teks belum di-encode)</option>
+              <option value="clean">Sudah dibersihkan di Modul 2 (0 NaN, 0 duplikat)</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="rec-hero" id="recHero">
+            <div style="font-size:0.78rem;color:#bae6fd;font-weight:700;" id="recTrack">REKOMENDASI JALUR PROJECT 1</div>
+            <div class="rec-title" id="recMethod">—</div>
+            <div id="recPills"></div>
+          </div>
+
+          <div class="info-block">
+            <strong>🗣️ Cara Menjawab Saat Ditanya Asisten ("Kenapa pakai metode ini?"):</strong>
+            <p id="recDefense" style="margin:6px 0 0;color:#e2e8f0;"></p>
+          </div>
+
+          <div class="info-block">
+            <strong>📊 Metrik Evaluasi yang Wajib Masuk Bab C (Hasil &amp; Pembahasan):</strong>
+            <p id="recMetrics" style="margin:6px 0 0;color:#6ee7b7;font-family:ui-monospace,monospace;"></p>
+          </div>
+
+          <div class="info-block">
+            <strong>🛠️ Langkah Preprocessing Wajib Sebelum Modelling:</strong>
+            <p id="recPrep" style="margin:6px 0 0;color:#fde68a;"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 2: PROPOSAL CHECKLIST & GENERATOR -->
+    <section id="tab-prop" class="tab-panel">
+      <div class="grid">
+        <div class="card">
+          <h2>✅ Checklist Kesiapan Asistensi Modul 5</h2>
+          <div style="display:flex;justify-content:space-between;font-size:0.85rem;font-weight:700;">
+            <span>Skor Kesiapan Tim</span>
+            <span id="scoreText" style="color:#fb7185;">0% (0/8)</span>
+          </div>
+          <div class="score-track"><div class="score-fill" id="scoreBar" style="width:0%;"></div></div>
+          <div id="chkList"></div>
+        </div>
+
+        <div class="card">
+          <h2>📝 Generator Cepat Draf Bab A (Pendahuluan)</h2>
+          <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;">
+            <div class="field"><label>Topik / Objek Bisnis</label><input type="text" id="inObjek" value="Pelanggan layanan internet PT Telko Nusantara" /></div>
+            <div class="field"><label>Fakta Angka Masalah</label><input type="text" id="inFakta" value="26,5% pelanggan berhenti berlangganan (42,7% di kontrak bulanan)" /></div>
+            <div class="field"><label>Dampak / Urgensi Bisnis</label><input type="text" id="inUrgensi" value="biaya akuisisi pelanggan baru 5x lebih mahal dibanding retensi" /></div>
+            <div class="field"><label>Metode yang Dipilih</label><input type="text" id="inMetode" value="Klasifikasi (Decision Tree dan Gaussian Naive Bayes)" /></div>
+          </div>
+          <pre class="draft" id="draftOut"></pre>
+          <button class="btn" id="btnCopy">📋 Salin Draf ke Clipboard</button>
+          <span id="copyMsg" style="margin-left:10px;font-size:0.82rem;color:#6ee7b7;"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById(b.dataset.tab).classList.add('active');
+    }));
+
+    function updateWizard() {
+      const t = document.getElementById('qTarget').value;
+      const f = document.getElementById('qFeatures').value;
+      const p = document.getElementById('qPriority').value;
+      const q = document.getElementById('qQuality').value;
+
+      let track, method, pills, defense, metrics, prep;
+      if (t === 'numeric') {
+        track = 'JALUR A — REGRESI (MODUL 3)';
+        method = f === 'one' ? 'Simple Linear Regression (Y = a + bX)' : 'Multiple Linear Regression + Uji OLS (statsmodels)';
+        pills = ['Supervised Learning', 'Target Numerik Kontinu', 'OLS Feature Selection'];
+        defense = `Karena variabel target (Y) berupa angka kontinu, maka pendekatan yang tepat adalah ${method}. Kami terlebih dulu mengecek signifikansi fitur lewat OLS (P>|t| < 0,05) agar hanya prediktor yang benar-benar berpengaruh yang masuk ke model akhir, lalu memprediksi skenario bisnis baru.`;
+        metrics = 'R² (Train vs Test), Adjusted R², P-value OLS, MAE, MSE, RMSE, Scatter Actual vs Predicted, & Residual Plot';
+        prep = q === 'dirty'
+          ? 'WAJIB jalankan pipeline Modul 2 dulu: drop_duplicates(), koreksi invalid values, pd.to_numeric(), fillna() sesuai distribusi, lalu cek korelasi Pearson & multikolinearitas!'
+          : 'Dataset sudah bersih — pastikan seluruh fitur X bertipe numerik (encode kategori jika ikut dipakai) lalu lakukan train_test_split (80:20 atau 70:30).';
+      } else {
+        track = 'JALUR B — KLASIFIKASI (MODUL 4)';
+        const lead = p === 'recall' ? 'Gaussian Naive Bayes (unggul Recall & ROC-AUC)' : (p === 'explain' ? 'Decision Tree (aturan pohon transparan)' : 'Komparasi Decision Tree vs Gaussian Naive Bayes');
+        method = `Klasifikasi — Fokus Utama: ${lead}`;
+        pills = ['Supervised Learning', t === 'binary' ? 'Target Biner (0/1)' : 'Target Multi-Kelas', 'Komparasi 2 Model'];
+        defense = `Karena target (Y) berbentuk kategori/label, maka pendekatan yang tepat adalah Klasifikasi. Kami membandingkan Decision Tree (mudah dibaca manajer lewat flowchart pohon & Information Gain) dengan Naive Bayes (cepat & sensitif menangkap kasus berisiko lewat Teorema Bayes), lalu memilih pemenang berdasarkan dampak bisnis FP vs FN.`;
+        metrics = 'Confusion Matrix (TN, FP, FN, TP), Accuracy, Precision, Recall, F1-Score, Cohen’s Kappa, & Kurva ROC-AUC';
+        prep = q === 'dirty'
+          ? 'WAJIB bersihkan missing values (mis. median untuk angka), hapus kolom ID unik, lalu ubah semua kolom teks kategori menjadi angka 0/1 memakai OneHotEncoder(sparse_output=False)!'
+          : 'Lakukan OneHotEncoder(sparse_output=False) pada fitur kategori, drop kolom ID, lalu bagi data 70% Train : 30% Test!';
+      }
+
+      document.getElementById('recTrack').textContent = track;
+      document.getElementById('recMethod').textContent = method;
+      document.getElementById('recPills').innerHTML = pills.map(x => `<span class="pill">${x}</span>`).join('');
+      document.getElementById('recDefense').textContent = defense;
+      document.getElementById('recMetrics').textContent = metrics;
+      document.getElementById('recPrep').textContent = prep;
+    }
+    ['qTarget','qFeatures','qPriority','qQuality'].forEach(id => document.getElementById(id).addEventListener('change', updateWizard));
+
+    const CHECKS = [
+      'Latar belakang mencantumkan data/fakta nyata (bukan kalimat klise)',
+      'Urgensi menjelaskan kerugian bisnis bila masalah tidak diselesaikan',
+      'Solusi analitik menjawab langsung akar masalah bisnis',
+      'Tujuan project disusun SMART (spesifik & menyebut target metrik)',
+      'Dataset CSV sudah diaudit (.shape, .info, .isnull, .duplicated)',
+      'Kolom Fitur (X) dan Target (Y) serta alasan pilih metode sudah jelas',
+      'Cover & Lembar Kontribusi Kelompok terisi lengkap untuk semua anggota',
+      'Tabel Validasi (Bab D) disiapkan untuk mencatat masukan asisten di lab'
+    ];
+    const chkList = document.getElementById('chkList');
+    CHECKS.forEach((txt, idx) => {
+      const lbl = document.createElement('label');
+      lbl.className = 'chk-item';
+      lbl.innerHTML = `<input type="checkbox" data-i="${idx}" /> <span style="font-size:0.83rem;">${txt}</span>`;
+      chkList.appendChild(lbl);
+    });
+    function updateScore() {
+      const boxes = chkList.querySelectorAll('input');
+      let done = 0;
+      boxes.forEach(b => {
+        b.parentElement.classList.toggle('done', b.checked);
+        if (b.checked) done++;
+      });
+      const pct = Math.round((done / CHECKS.length) * 100);
+      document.getElementById('scoreBar').style.width = pct + '%';
+      document.getElementById('scoreText').textContent = `${pct}% (${done}/${CHECKS.length})`;
+      document.getElementById('scoreText').style.color = pct === 100 ? '#34d399' : (pct >= 60 ? '#f59e0b' : '#fb7185');
+    }
+    chkList.addEventListener('change', updateScore);
+
+    function updateDraft() {
+      const o = document.getElementById('inObjek').value.trim();
+      const f = document.getElementById('inFakta').value.trim();
+      const u = document.getElementById('inUrgensi').value.trim();
+      const m = document.getElementById('inMetode').value.trim();
+      document.getElementById('draftOut').textContent =
+`A. PENDAHULUAN
+
+1. Latar Belakang & Urgensi
+Pada studi kasus ${o}, ditemukan permasalahan nyata berdasarkan audit data awal yaitu ${f}. Kondisi ini bersifat mendesak (urgen) bagi keberlangsungan bisnis karena ${u}. Tanpa sistem prediksi dini berbasis data, keputusan manajemen hanya bersifat reaktif dan berisiko menimbulkan kerugian berkelanjutan.
+
+2. Solusi yang Diusulkan
+Sebagai solusi berbasis Business Analytics, kelompok kami mengusulkan pemodelan prediktif menggunakan metode ${m} pada Python (Google Colab) setelah melalui tahap eksplorasi dan pembersihan data (Data Preparation).
+
+3. Tujuan Project
+a. Mengidentifikasi faktor-faktor utama (prediktor) yang paling memengaruhi permasalahan bisnis.
+b. Membangun dan mengevaluasi performa model ${m} secara objektif pada data uji.
+c. Menghasilkan prediksi skenario baru serta rekomendasi strategis yang aplikatif bagi manajemen.`;
+    }
+    ['inObjek','inFakta','inUrgensi','inMetode'].forEach(id => document.getElementById(id).addEventListener('input', updateDraft));
+
+    document.getElementById('btnCopy').addEventListener('click', () => {
+      navigator.clipboard?.writeText(document.getElementById('draftOut').textContent);
+      document.getElementById('copyMsg').textContent = '✓ Draf tersalin!';
+      setTimeout(() => document.getElementById('copyMsg').textContent = '', 2000);
+    });
+
+    updateWizard();
+    updateScore();
+    updateDraft();
+  </script>
+</body>
+</html>

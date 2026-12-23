@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" role="img" aria-label="Animasi Jembatan Translasi Angka Teknis ke Insight dan Rekomendasi Bisnis">
+  <defs>
+    <linearGradient id="bg62" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .bt { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .bs { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .mono { font: 700 11.5px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .arrow-p { animation: aPulse 2.4s ease-in-out infinite; }
+      @keyframes aPulse {
+        0%, 100% { opacity: 0.65; }
+        50% { opacity: 1; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="450" rx="16" fill="url(#bg62)"/>
+  <text x="28" y="34" class="title">Rumus Emas Presentasi: Ubah Angka Python → Insight → Aksi Bisnis!</text>
+  <text x="28" y="55" class="subtitle">Dosen &amp; manajemen tidak membeli angka R² atau Recall — mereka butuh keputusan bisnis yang jelas!</text>
+
+  <!-- HEADER 3 KOLOM -->
+  <rect x="24" y="74" width="256" height="30" rx="8" fill="#1E3A8A"/>
+  <text x="152" y="93" text-anchor="middle" class="tag" fill="#DBEAFE">1. ANGKA OUTPUT PYTHON</text>
+
+  <rect x="322" y="74" width="256" height="30" rx="8" fill="#451A03"/>
+  <text x="450" y="93" text-anchor="middle" class="tag" fill="#FEF3C7">2. TERJEMAHAN BAHASA AWAM</text>
+
+  <rect x="620" y="74" width="256" height="30" rx="8" fill="#064E3B"/>
+  <text x="748" y="93" text-anchor="middle" class="tag" fill="#D1FAE5">3. REKOMENDASI AKSI BISNIS</text>
+
+  <!-- CONTOH 1: REGRESI -->
+  <rect x="24" y="118" width="256" height="132" rx="11" fill="#0B1220" stroke="#38BDF8" stroke-width="1.4"/>
+  <text x="38" y="140" class="tag" fill="#7DD3FC">CONTOH JALUR A (REGRESI)</text>
+  <text x="38" y="162" class="mono" fill="#F8FAFC">coef LamaKerja = +223.669</text>
+  <text x="38" y="182" class="mono" fill="#F8FAFC">coef Divisi p  = 0,2055</text>
+  <text x="38" y="202" class="mono" fill="#6EE7B7">R² = 60,3% | RMSE = 945 rb</text>
+  <text x="38" y="226" class="bs">Prediksi(30th, 5th) = Rp 6,34 jt</text>
+
+  <g class="arrow-p">
+    <line x1="284" y1="184" x2="316" y2="184" stroke="#38BDF8" stroke-width="2.6"/>
+    <polygon points="320,184 310,178 310,190" fill="#38BDF8"/>
+  </g>
+
+  <rect x="322" y="118" width="256" height="132" rx="11" fill="#0B1220" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="336" y="140" class="bt" fill="#FDE68A">Makna di Dunia Nyata:</text>
+  <text x="336" y="162" class="bs">• Tiap +1 thn pengalaman kerja</text>
+  <text x="336" y="178" class="bs">  menaikkan gaji ~Rp 224 ribu.</text>
+  <text x="336" y="198" class="bs">• Divisi tak memengaruhi gaji.</text>
+  <text x="336" y="218" class="bs">• 60,3% variasi gaji dijelaskan</text>
+  <text x="336" y="234" class="bs">  oleh Usia &amp; LamaKerja.</text>
+
+  <g class="arrow-p">
+    <line x1="582" y1="184" x2="614" y2="184" stroke="#34D399" stroke-width="2.6"/>
+    <polygon points="618,184 608,178 608,190" fill="#34D399"/>
+  </g>
+
+  <rect x="620" y="118" width="256" height="132" rx="11" fill="#064E3B" fill-opacity="0.5" stroke="#34D399" stroke-width="1.5"/>
+  <text x="634" y="140" class="bt" fill="#D1FAE5">Keputusan Tim HR:</text>
+  <text x="634" y="162" class="bs">• Jadikan Rp 6,34 jt (±945 rb)</text>
+  <text x="634" y="178" class="bs">  patokan offering kandidat mid.</text>
+  <text x="634" y="198" class="bs">• Prioritaskan masa kerja dalam</text>
+  <text x="634" y="214" class="bs">  skala kenaikan gaji tahunan.</text>
+  <text x="634" y="234" class="bs">• Tambah fitur KPI/sertifikasi!</text>
+
+  <!-- CONTOH 2: KLASIFIKASI -->
+  <rect x="24" y="266" width="256" height="138" rx="11" fill="#0B1220" stroke="#C084FC" stroke-width="1.4"/>
+  <text x="38" y="288" class="tag" fill="#E9D5FF">CONTOH JALUR B (KLASIFIKASI)</text>
+  <text x="38" y="310" class="mono" fill="#F8FAFC">Naive Bayes Recall = 81,6%</text>
+  <text x="38" y="330" class="mono" fill="#F8FAFC">Decision Tree Rec  = 38,1%</text>
+  <text x="38" y="350" class="mono" fill="#FDE68A">AUC NB 0,846 vs DT 0,811</text>
+  <text x="38" y="374" class="bs">Root Tree: Kontrak Bulanan +</text>
+  <text x="38" y="390" class="bs">Fiber + ≤14 bln = 70,1% Churn</text>
+
+  <g class="arrow-p">
+    <line x1="284" y1="335" x2="316" y2="335" stroke="#C084FC" stroke-width="2.6"/>
+    <polygon points="320,335 310,329 310,341" fill="#C084FC"/>
+  </g>
+
+  <rect x="322" y="266" width="256" height="138" rx="11" fill="#0B1220" stroke="#F59E0B" stroke-width="1.4"/>
+  <text x="336" y="288" class="bt" fill="#FDE68A">Makna di Dunia Nyata:</text>
+  <text x="336" y="310" class="bs">• Naive Bayes menangkap 8 dari</text>
+  <text x="336" y="326" class="bs">  10 pelanggan yang mau kabur</text>
+  <text x="336" y="342" class="bs">  (DT hanya menangkap 4 dari 10).</text>
+  <text x="336" y="364" class="bs">• Pelanggan baru (≤14 bln) pakai</text>
+  <text x="336" y="380" class="bs">  Fiber bulanan paling rentan!</text>
+
+  <g class="arrow-p">
+    <line x1="582" y1="335" x2="614" y2="335" stroke="#34D399" stroke-width="2.6"/>
+    <polygon points="618,335 608,329 608,341" fill="#34D399"/>
+  </g>
+
+  <rect x="620" y="266" width="256" height="138" rx="11" fill="#064E3B" fill-opacity="0.5" stroke="#34D399" stroke-width="1.5"/>
+  <text x="634" y="288" class="bt" fill="#D1FAE5">Keputusan Tim Marketing:</text>
+  <text x="634" y="310" class="bs">• Pakai Naive Bayes sebagai</text>
+  <text x="634" y="326" class="bs">  sistem peringatan dini bulanan.</text>
+  <text x="634" y="348" class="bs">• Tawarkan promo upgrade ke</text>
+  <text x="634" y="364" class="bs">  kontrak 1 tahun + gratis proteksi</text>
+  <text x="634" y="380" class="bs">  bagi segmen Fiber ≤14 bulan!</text>
+
+  <text x="28" y="432" class="footer">Ingat Ketentuan Repo: Kode &amp; grafik tanpa interpretasi bisnis di Bab C dianggap BELUM LENGKAP!</text>
+  <text x="876" y="432" text-anchor="end" class="footer">Modul 6 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

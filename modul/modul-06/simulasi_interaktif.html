@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project 1 Defense Q&amp;A &amp; Model Doctor Lab — Modul 6</title>
+  <style>
+    :root {
+      --bg: #0f172a; --card: #1e293b; --panel: #0b1220; --border: #334155;
+      --text: #f8fafc; --muted: #94a3b8; --sky: #38bdf8; --emerald: #34d399;
+      --amber: #f59e0b; --rose: #fb7185; --purple: #c084fc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: var(--bg); color: var(--text); padding: 20px; }
+    .container { max-width: 1160px; margin: 0 auto; }
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 16px; }
+    h1 { font-size: 1.42rem; margin: 0 0 4px; }
+    .sub { color: var(--muted); font-size: 0.9rem; margin: 0; }
+    .badge { background: rgba(52,211,153,0.14); border: 1px solid var(--emerald); color: #d1fae5; padding: 6px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600; }
+    .tabs { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 16px; }
+    .tab-btn { background: var(--card); color: var(--muted); border: 1px solid var(--border); padding: 10px 16px; border-radius: 10px; font-size: 0.88rem; font-weight: 700; cursor: pointer; }
+    .tab-btn.active { background: rgba(52,211,153,0.16); border-color: var(--emerald); color: #f8fafc; }
+    .tab-panel { display: none; }
+    .tab-panel.active { display: block; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; margin-bottom: 16px; }
+    .card h2 { font-size: 1.04rem; margin: 0 0 12px; color: #e2e8f0; }
+
+    .filter-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 14px; }
+    button.pill-btn { background: var(--panel); color: var(--muted); border: 1px solid var(--border); padding: 7px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; cursor: pointer; }
+    button.pill-btn.active { background: rgba(56,189,248,0.18); border-color: var(--sky); color: #e0f2fe; }
+
+    .qa-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 12px;
+      padding: 14px 16px; margin-bottom: 10px;
+    }
+    .qa-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; cursor: pointer; }
+    .qa-q { font-weight: 700; font-size: 0.92rem; color: #f8fafc; }
+    .qa-tag { font-size: 0.72rem; font-weight: 700; padding: 3px 9px; border-radius: 999px; white-space: nowrap; }
+    .tag-reg { background: rgba(52,211,153,0.16); color: #6ee7b7; border: 1px solid var(--emerald); }
+    .tag-cls { background: rgba(192,132,252,0.16); color: #e9d5ff; border: 1px solid var(--purple); }
+    .tag-gen { background: rgba(56,189,248,0.16); color: #7dd3fc; border: 1px solid var(--sky); }
+    .qa-ans {
+      display: none; margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border);
+      font-size: 0.85rem; line-height: 1.55; color: #cbd5e1;
+    }
+    .qa-card.open .qa-ans { display: block; }
+    .qa-card.mastered { border-color: var(--emerald); }
+
+    .grid2 { display: grid; grid-template-columns: 370px 1fr; gap: 18px; }
+    @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+    .field { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; margin-bottom: 10px; }
+    .field label { display: flex; justify-content: space-between; font-size: 0.82rem; font-weight: 600; margin-bottom: 5px; color: #cbd5e1; }
+    .field input[type="range"] { width: 100%; accent-color: var(--emerald); }
+    .field select { width: 100%; background: #1e293b; color: #f8fafc; border: 1px solid #475569; border-radius: 8px; padding: 8px; font-size: 0.84rem; }
+    .diag-hero { border-radius: 12px; padding: 16px; margin-bottom: 12px; border: 1.5px solid var(--emerald); background: rgba(6,78,59,0.4); }
+    .diag-hero.warn { border-color: var(--amber); background: rgba(69,26,3,0.45); }
+    .diag-hero.bad { border-color: var(--rose); background: rgba(76,5,25,0.5); }
+    pre.out { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 14px; white-space: pre-wrap; font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 0.8rem; color: #e2e8f0; line-height: 1.55; }
+    button.btn { background: #064e3b; color: #d1fae5; border: 1px solid var(--emerald); padding: 8px 14px; border-radius: 9px; font-weight: 700; font-size: 0.82rem; cursor: pointer; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>🎤 Project 1 Defense Q&amp;A &amp; Model Doctor Lab — Modul 6</h1>
+        <p class="sub">Latihan tanya-jawab sidang asistensi offline + diagnosa otomatis kesehatan model &amp; generator kalimat kesimpulan bisnis!</p>
+      </div>
+      <span class="badge">Prodi S1 Bisnis Digital — Telkom University Surabaya</span>
+    </header>
+
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="tab-qa">1. 🎤 Simulasi 10 Pertanyaan Asisten / Dosen (Q&amp;A)</button>
+      <button class="tab-btn" data-tab="tab-doc">2. 🩺 Dokter Kesehatan Model &amp; Generator Bab C / E</button>
+    </div>
+
+    <!-- TAB 1: Q&A SIMULATOR -->
+    <section id="tab-qa" class="tab-panel active">
+      <div class="card">
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;margin-bottom:12px;">
+          <h2 style="margin:0;">Klik kartu pertanyaan untuk mengintip Jawaban Profesional!</h2>
+          <span id="qaProgress" style="font-size:0.84rem;font-weight:700;color:#6ee7b7;">Dikuasai: 0 / 10</span>
+        </div>
+        <div class="filter-row">
+          <button class="pill-btn active" data-f="all">Semua (10)</button>
+          <button class="pill-btn" data-f="reg">Jalur Regresi</button>
+          <button class="pill-btn" data-f="cls">Jalur Klasifikasi</button>
+          <button class="pill-btn" data-f="gen">Umum &amp; Bisnis</button>
+        </div>
+        <div id="qaList"></div>
+      </div>
+    </section>
+
+    <!-- TAB 2: MODEL HEALTH DOCTOR -->
+    <section id="tab-doc" class="tab-panel">
+      <div class="grid2">
+        <div class="card">
+          <h2>🎛️ Masukkan Skor Model Kelompok Anda</h2>
+          <div class="field">
+            <label>Jalur Model Project 1:</label>
+            <select id="docMode">
+              <option value="reg">Jalur A — Regresi Linier (R² Train vs R² Test)</option>
+              <option value="cls">Jalur B — Klasifikasi (Accuracy, Precision, Recall, AUC)</option>
+            </select>
+          </div>
+
+          <div id="inputsReg">
+            <div class="field">
+              <label><span>R² Training Set</span><span id="vR2Tr" style="color:#38bdf8;">62%</span></label>
+              <input type="range" id="sR2Tr" min="10" max="99" value="62" />
+            </div>
+            <div class="field">
+              <label><span>R² Testing Set</span><span id="vR2Te" style="color:#34d399;">60%</span></label>
+              <input type="range" id="sR2Te" min="5" max="99" value="60" />
+            </div>
+          </div>
+
+          <div id="inputsCls" style="display:none;">
+            <div class="field">
+              <label><span>Accuracy</span><span id="vAcc" style="color:#38bdf8;">75%</span></label>
+              <input type="range" id="sAcc" min="30" max="99" value="75" />
+            </div>
+            <div class="field">
+              <label><span>Precision</span><span id="vPrec" style="color:#c084fc;">51%</span></label>
+              <input type="range" id="sPrec" min="10" max="99" value="51" />
+            </div>
+            <div class="field">
+              <label><span>Recall</span><span id="vRec" style="color:#f59e0b;">82%</span></label>
+              <input type="range" id="sRec" min="10" max="99" value="82" />
+            </div>
+            <div class="field">
+              <label><span>ROC-AUC</span><span id="vAuc" style="color:#34d399;">0.85</span></label>
+              <input type="range" id="sAuc" min="50" max="99" value="85" />
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="diag-hero" id="diagBox">
+            <div style="font-size:0.78rem;font-weight:700;color:#bae6fd;">HASIL DIAGNOSA KESEHATAN MODEL</div>
+            <div id="diagTitle" style="font-size:1.3rem;font-weight:800;margin:4px 0;">—</div>
+            <div id="diagSub" style="font-size:0.86rem;color:#e2e8f0;">—</div>
+          </div>
+          <h2>📝 Draf Kalimat Interpretasi &amp; Kesimpulan (Bab C / E)</h2>
+          <pre class="out" id="diagDraft"></pre>
+          <button class="btn" id="btnCopyDoc">📋 Salin Draf Analisis</button>
+          <span id="copyDocMsg" style="margin-left:10px;font-size:0.82rem;color:#6ee7b7;"></span>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    document.querySelectorAll('.tab-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.tab-btn').forEach(x => x.classList.remove('active'));
+      document.querySelectorAll('.tab-panel').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      document.getElementById(b.dataset.tab).classList.add('active');
+    }));
+
+    const QAS = [
+      { f: 'gen', q: '1. Kenapa data harus dibagi menjadi Training Set dan Testing Set sebelum melatih model?',
+        a: 'Agar evaluasi objektif! Training Set dipakai sebagai "buku belajar", sedangkan Testing Set adalah "soal ujian baru" yang belum pernah dilihat model. Jika diuji di data yang sama dengan data latih, model yang cuma menghafal (overfitting) akan tampak sempurna padahal gagal di dunia nyata.' },
+      { f: 'gen', q: '2. Bagaimana kalian tahu apakah model kalian mengalami Overfitting atau Underfitting?',
+        a: 'Dengan membandingkan skor Training vs Testing! Jika Train sangat tinggi (mis. 98%) tapi Test anjlok (mis. 55%), itu Overfitting. Jika keduanya sama-sama rendah (<45%), itu Underfitting. Jika keduanya cukup tinggi dan selisihnya tipis (<5–10%), berarti model Good Fit (sehat)!' },
+      { f: 'reg', q: '3. Apa arti angka Intercept (a) dan Koefisien/Slope (b) pada hasil Regresi Linier kalian?',
+        a: 'Intercept (a) adalah nilai dasar prediksi Y ketika seluruh fitur X bernilai 0. Koefisien (b) menunjukkan seberapa besar kenaikan atau penurunan Y setiap kali fitur X bertambah 1 satuan (dengan asumsi fitur lain tetap). Contoh: coef LamaKerja = +223.669 artinya tiap tambah 1 tahun kerja, gaji diprediksi naik ~Rp 224 ribu.' },
+      { f: 'reg', q: '4. Kenapa pada uji OLS kalian membuang fitur tertentu (misalnya Divisi)?',
+        a: 'Karena pada tabel OLS Summary nilai P>|t| fitur tersebut >= 0,05 (mis. Divisi p = 0,2055), yang artinya pengaruhnya tidak signifikan secara statistik (bisa jadi sekadar kebetulan). Membuangnya membuat model lebih sederhana, stabil, dan fokus pada prediktor yang benar-benar terbukti berpengaruh.' },
+      { f: 'reg', q: '5. Apa bedanya MAE, MSE, dan RMSE? Mana yang paling gampang dijelaskan ke bos?',
+        a: 'MAE adalah rata-rata selisih absolut dalam satuan asli (mis. Rupiah) sehingga paling mudah dipahami manajemen. MSE mengkuadratkan error (satuan Rp²). RMSE adalah akar MSE (kembali ke Rupiah) namun memberi penalti jauh lebih berat jika ada error besar/outlier.' },
+      { f: 'cls', q: '6. Bagaimana cara Decision Tree memilih fitur mana yang ditaruh paling atas (Root Node)?',
+        a: 'Komputer menghitung tingkat ketidakmurnian (Entropy atau Gini Impurity) lalu mencari fitur dengan Information Gain tertinggi — yaitu fitur yang paling tajam memisahkan kelas target. Pada data churn, Contract punya IG tertinggi (0,1420 bit) sehingga otomatis menjadi Root Node.' },
+      { f: 'cls', q: '7. Kenapa algoritma Naive Bayes disebut "Naive" (polos)?',
+        a: 'Karena mengasumsikan setiap fitur prediktor saling independen (tidak saling memengaruhi). Meskipun di dunia nyata fitur bisa saling terkait, asumsi ini bikin komputasi super cepat dan di kasus churn justru menghasilkan Recall (81,6%) dan ROC-AUC (0,846) yang sangat tinggi!' },
+      { f: 'cls', q: '8. Accuracy Decision Tree (80,2%) lebih tinggi dari Naive Bayes (75,4%) — kenapa tetap boleh memilih Naive Bayes?',
+        a: 'Karena pada dataset tak seimbang (73,5% Stay vs 26,5% Churn), Accuracy bisa menipu! Di bisnis Customer Churn, False Negative (pelanggan kabur tak terdeteksi) jauh lebih mahal daripada False Positive (salah kirim promo). Naive Bayes menangkap 81,6% calon churn (Recall), 2x lebih banyak daripada Decision Tree (38,1%), dan punya F1 & ROC-AUC lebih unggul!' },
+      { f: 'cls', q: '9. Kenapa kolom teks seperti Contract dan PaymentMethod harus di-One-Hot Encoding dulu?',
+        a: 'Karena model matematika di scikit-learn hanya bisa memproses angka, bukan string teks. One-Hot Encoding mengubah tiap kategori menjadi kolom biner 0/1 tanpa menciptakan urutan angka palsu (seperti menganggap One Year > Two Year).' },
+      { f: 'gen', q: '10. Kalau kalian jadi manajer perusahaan besok pagi, aksi bisnis konkret apa yang diambil dari hasil model ini?',
+        a: 'Jawab spesifik berbasis hasil! Contoh Regresi: gunakan rentang prediksi ±RMSE sebagai standar penawaran gaji kandidat baru dan prioritaskan masa kerja di struktur kenaikan gaji. Contoh Klasifikasi: jalankan model Naive Bayes tiap awal bulan dan berikan promo migrasi kontrak 1 tahun + gratis proteksi khusus segmen Fiber Optic bulanan ≤14 bulan!' }
+    ];
+
+    const mastered = new Set();
+    let activeFilter = 'all';
+    function renderQAs() {
+      const list = document.getElementById('qaList');
+      list.innerHTML = '';
+      QAS.filter(x => activeFilter === 'all' || x.f === activeFilter).forEach((item, idx) => {
+        const key = item.q;
+        const div = document.createElement('div');
+        div.className = 'qa-card' + (mastered.has(key) ? ' mastered' : '');
+        const tagCls = item.f === 'reg' ? 'tag-reg' : (item.f === 'cls' ? 'tag-cls' : 'tag-gen');
+        const tagTxt = item.f === 'reg' ? 'Regresi' : (item.f === 'cls' ? 'Klasifikasi' : 'Umum/Bisnis');
+        div.innerHTML = `
+          <div class="qa-top">
+            <span class="qa-q">${item.q}</span>
+            <span class="qa-tag ${tagCls}">${tagTxt}</span>
+          </div>
+          <div class="qa-ans">
+            <p style="margin:0 0 10px;"><strong>💡 Model Jawaban:</strong> ${item.a}</p>
+            <label style="display:inline-flex;align-items:center;gap:7px;cursor:pointer;font-size:0.8rem;color:#6ee7b7;font-weight:700;">
+              <input type="checkbox" ${mastered.has(key) ? 'checked' : ''} style="accent-color:#34d399;" /> Sudah saya kuasai!
+            </label>
+          </div>`;
+        div.querySelector('.qa-top').addEventListener('click', () => div.classList.toggle('open'));
+        div.querySelector('input').addEventListener('change', (e) => {
+          if (e.target.checked) mastered.add(key); else mastered.delete(key);
+          div.classList.toggle('mastered', e.target.checked);
+          document.getElementById('qaProgress').textContent = `Dikuasai: ${mastered.size} / ${QAS.length}`;
+        });
+        list.appendChild(div);
+      });
+    }
+    document.querySelectorAll('.pill-btn').forEach(b => b.addEventListener('click', () => {
+      document.querySelectorAll('.pill-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      activeFilter = b.dataset.f;
+      renderQAs();
+    }));
+
+    function updateDoctor() {
+      const mode = document.getElementById('docMode').value;
+      document.getElementById('inputsReg').style.display = mode === 'reg' ? 'block' : 'none';
+      document.getElementById('inputsCls').style.display = mode === 'cls' ? 'block' : 'none';
+      const box = document.getElementById('diagBox');
+      let title = '', sub = '', draft = '';
+
+      if (mode === 'reg') {
+        const tr = parseInt(document.getElementById('sR2Tr').value, 10);
+        const te = parseInt(document.getElementById('sR2Te').value, 10);
+        document.getElementById('vR2Tr').textContent = tr + '%';
+        document.getElementById('vR2Te').textContent = te + '%';
+        const gap = tr - te;
+        if (tr < 45 && te < 45) {
+          box.className = 'diag-hero warn';
+          title = '⚠️ Indikasi Underfitting (Daya Jelaskan Rendah)';
+          sub = `R² Train (${tr}%) dan R² Test (${te}%) sama-sama rendah — pola data belum tertangkap penuh.`;
+        } else if (gap > 15) {
+          box.className = 'diag-hero bad';
+          title = '🚨 Indikasi Overfitting (Selisih Train–Test > 15%)';
+          sub = `R² Train (${tr}%) jauh di atas R² Test (${te}%) — model menghafal data latih! Buang fitur tak signifikan atau pakai Ridge/Lasso.`;
+        } else {
+          box.className = 'diag-hero';
+          title = '✅ Model Sehat (Good Fit!)';
+          sub = `R² Train (${tr}%) dan R² Test (${te}%) seimbang (selisih ${Math.abs(gap)}%) — model stabil memprediksi data baru!`;
+        }
+        draft = `ANALISIS & KESIMPULAN MODEL REGRESI:\nModel regresi linier mencapai R² Training sebesar ${tr}% dan R² Testing sebesar ${te}% (selisih ${Math.abs(gap)}%). Hal ini menunjukkan bahwa ${te}% variasi variabel target pada data uji dapat dijelaskan oleh fitur-fitur signifikan yang dipilih, sedangkan ${100 - te}% sisanya dipengaruhi faktor eksternal di luar model.\n\nStatus model tergolong ${gap > 15 ? 'Overfitting (perlu seleksi fitur/regularisasi)' : (te < 45 ? 'Underfitting (perlu penambahan fitur relevan)' : 'Good Fit dan layak dijadikan acuan estimasi bisnis')}.`;
+      } else {
+        const acc = parseInt(document.getElementById('sAcc').value, 10);
+        const prec = parseInt(document.getElementById('sPrec').value, 10);
+        const rec = parseInt(document.getElementById('sRec').value, 10);
+        const auc = parseInt(document.getElementById('sAuc').value, 10) / 100;
+        const f1 = (2 * prec * rec) / (prec + rec);
+        document.getElementById('vAcc').textContent = acc + '%';
+        document.getElementById('vPrec').textContent = prec + '%';
+        document.getElementById('vRec').textContent = rec + '%';
+        document.getElementById('vAuc').textContent = auc.toFixed(2);
+
+        if (auc >= 0.80 && rec >= 70) {
+          box.className = 'diag-hero';
+          title = '✅ Model Kuat & Tanggap Risiko (High Recall + AUC Bagus!)';
+          sub = `AUC = ${auc.toFixed(2)}, Recall = ${rec}%, F1 = ${f1.toFixed(1)}% — sangat baik untuk mencegah kasus berisiko lolos (FN kecil)!`;
+        } else if (acc >= 75 && rec < 50) {
+          box.className = 'diag-hero warn';
+          title = '⚠️ Waspada Jebakan Accuracy! (Recall Rendah)';
+          sub = `Accuracy tampak bagus (${acc}%), tapi Recall hanya ${rec}% — lebih dari separuh kasus positif lolos tak terdeteksi!`;
+        } else if (auc < 0.65) {
+          box.className = 'diag-hero bad';
+          title = '🚨 Daya Pisah Lemah (AUC < 0,65)';
+          sub = `AUC = ${auc.toFixed(2)} mendekati tebak acak (0,50). Periksa kembali preprocessing, encoding, atau kualitas fitur!`;
+        } else {
+          box.className = 'diag-hero';
+          title = '✅ Model Cukup Seimbang';
+          sub = `Accuracy ${acc}%, Precision ${prec}%, Recall ${rec}%, F1 ${f1.toFixed(1)}%, AUC ${auc.toFixed(2)}.`;
+        }
+        draft = `ANALISIS & KESIMPULAN MODEL KLASIFIKASI:\nPada data uji, model menghasilkan Accuracy ${acc}%, Precision ${prec}%, Recall ${rec}%, F1-Score ${f1.toFixed(1)}%, dan ROC-AUC ${auc.toFixed(2)}.\n\nSecara bisnis, nilai Recall ${rec}% berarti model berhasil mendeteksi ${rec} dari setiap 100 kasus positif/berisiko sebelum terlambat, sementara Precision ${prec}% menunjukkan ketepatan alarm peringatan. Dengan ROC-AUC sebesar ${auc.toFixed(2)}, model dinilai ${auc >= 0.80 ? 'sangat baik dan layak diterapkan' : (auc >= 0.70 ? 'cukup baik sebagai pendukung keputusan awal' : 'masih perlu perbaikan fitur sebelum implementasi')} untuk mendukung strategi bisnis.`;
+      }
+      document.getElementById('diagTitle').textContent = title;
+      document.getElementById('diagSub').textContent = sub;
+      document.getElementById('diagDraft').textContent = draft;
+    }
+
+    ['docMode','sR2Tr','sR2Te','sAcc','sPrec','sRec','sAuc'].forEach(id => {
+      document.getElementById(id).addEventListener('input', updateDoctor);
+      document.getElementById(id).addEventListener('change', updateDoctor);
+    });
+    document.getElementById('btnCopyDoc').addEventListener('click', () => {
+      navigator.clipboard?.writeText(document.getElementById('diagDraft').textContent);
+      document.getElementById('copyDocMsg').textContent = '✓ Tersalin!';
+      setTimeout(() => document.getElementById('copyDocMsg').textContent = '', 2000);
+    });
+
+    renderQAs();
+    updateDoctor();
+  </script>
+</body>
+</html>

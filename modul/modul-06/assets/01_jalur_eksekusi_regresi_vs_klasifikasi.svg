@@ -1,0 +1,117 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 445" width="100%" role="img" aria-label="Animasi Dual Pipeline Eksekusi Project 1: Jalur Regresi vs Jalur Klasifikasi">
+  <defs>
+    <linearGradient id="bg61" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .bt { font: 700 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .bs { font: 400 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .dot-reg { animation: moveTrack 5.5s linear infinite; }
+      .dot-cls { animation: moveTrack 5.5s linear infinite; animation-delay: 1.2s; }
+      @keyframes moveTrack {
+        0% { cx: 180; opacity: 0; }
+        10% { opacity: 1; }
+        45% { cx: 446; }
+        85% { cx: 706; opacity: 1; }
+        100% { cx: 706; opacity: 0; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="445" rx="16" fill="url(#bg61)"/>
+  <text x="28" y="34" class="title">Blueprint Eksekusi Modul 6: Jalur Regresi vs Jalur Klasifikasi</text>
+  <text x="28" y="55" class="subtitle">Ikuti urutan langkah sesuai jalur Project 1 kelompok Anda — pastikan setiap tahap punya bukti output &amp; grafik!</text>
+
+  <!-- JALUR A: REGRESI -->
+  <text x="28" y="88" class="tag" fill="#6EE7B7">JALUR A — REGRESI LINIER (TARGET ANGKA KONTINU: GAJI, OMZET, PENJUALAN)</text>
+
+  <rect x="24" y="98" width="188" height="122" rx="11" fill="#0B1220" stroke="#34D399" stroke-width="1.4"/>
+  <text x="38" y="120" class="bt" fill="#6EE7B7">1. Cleaning &amp; EDA</text>
+  <text x="38" y="140" class="bs">• 0 NaN, 0 duplikat</text>
+  <text x="38" y="157" class="bs">• Semua fitur numerik</text>
+  <text x="38" y="174" class="bs">• Heatmap korelasi</text>
+  <text x="38" y="191" class="bs">• Cek outlier ekstrem</text>
+
+  <line x1="212" y1="159" x2="246" y2="159" stroke="#34D399" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="248,159 239,153 239,165" fill="#34D399"/>
+
+  <rect x="250" y="98" width="188" height="122" rx="11" fill="#0B1220" stroke="#34D399" stroke-width="1.4"/>
+  <text x="264" y="120" class="bt" fill="#6EE7B7">2. Seleksi Fitur OLS</text>
+  <text x="264" y="140" class="bs">• smf.ols('Y~X1+X2')</text>
+  <text x="264" y="157" class="bs">• Cek kolom P&gt;|t|</text>
+  <text x="264" y="174" class="bs">• p &lt; 0,05 → simpan</text>
+  <text x="264" y="191" class="bs">• p ≥ 0,05 → drop!</text>
+
+  <line x1="438" y1="159" x2="472" y2="159" stroke="#34D399" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="474,159 465,153 465,165" fill="#34D399"/>
+
+  <rect x="476" y="98" width="188" height="122" rx="11" fill="#0B1220" stroke="#34D399" stroke-width="1.4"/>
+  <text x="490" y="120" class="bt" fill="#6EE7B7">3. Fit &amp; Evaluasi</text>
+  <text x="490" y="140" class="bs">• train_test_split</text>
+  <text x="490" y="157" class="bs">• LinearRegression()</text>
+  <text x="490" y="174" class="bs">• Cek R² Train vs Test</text>
+  <text x="490" y="191" class="bs">• Hitung MAE &amp; RMSE</text>
+
+  <line x1="664" y1="159" x2="698" y2="159" stroke="#34D399" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="700,159 691,153 691,165" fill="#34D399"/>
+
+  <rect x="702" y="98" width="174" height="122" rx="11" fill="#064E3B" fill-opacity="0.7" stroke="#34D399" stroke-width="1.6"/>
+  <text x="716" y="120" class="bt" fill="#D1FAE5">4. Plot &amp; Prediksi</text>
+  <text x="716" y="140" class="bs">• regplot Actual-Pred</text>
+  <text x="716" y="157" class="bs">• Residual Plot</text>
+  <text x="716" y="174" class="bs">• Uji 3 skenario baru</text>
+  <text x="716" y="191" class="bs">• Interpretasi Rp/Unit</text>
+
+  <circle cx="228" cy="159" r="5" fill="#FDE047" class="dot-reg"/>
+
+  <!-- JALUR B: KLASIFIKASI -->
+  <text x="28" y="256" class="tag" fill="#E9D5FF">JALUR B — KLASIFIKASI (TARGET KATEGORI / LABEL: CHURN, KREDIT MACET, LOYALITAS)</text>
+
+  <rect x="24" y="266" width="188" height="126" rx="11" fill="#0B1220" stroke="#C084FC" stroke-width="1.4"/>
+  <text x="38" y="288" class="bt" fill="#E9D5FF">1. Prep &amp; Encoding</text>
+  <text x="38" y="308" class="bs">• Imputasi NaN (median)</text>
+  <text x="38" y="325" class="bs">• Drop kolom ID unik</text>
+  <text x="38" y="342" class="bs">• OneHotEncoder</text>
+  <text x="38" y="359" class="bs">  (sparse_output=False)</text>
+
+  <line x1="212" y1="329" x2="246" y2="329" stroke="#C084FC" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="248,329 239,323 239,335" fill="#C084FC"/>
+
+  <rect x="250" y="266" width="188" height="126" rx="11" fill="#0B1220" stroke="#C084FC" stroke-width="1.4"/>
+  <text x="264" y="288" class="bt" fill="#E9D5FF">2. Latih 2 Model</text>
+  <text x="264" y="308" class="bs">• Split 70% : 30%</text>
+  <text x="264" y="325" class="bs">• DecisionTreeClassifier</text>
+  <text x="264" y="342" class="bs">• GaussianNB()</text>
+  <text x="264" y="359" class="bs">• Visualisasi plot_tree</text>
+
+  <line x1="438" y1="329" x2="472" y2="329" stroke="#C084FC" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="474,329 465,323 465,335" fill="#C084FC"/>
+
+  <rect x="476" y="266" width="188" height="126" rx="11" fill="#0B1220" stroke="#C084FC" stroke-width="1.4"/>
+  <text x="490" y="288" class="bt" fill="#E9D5FF">3. Evaluasi Duel</text>
+  <text x="490" y="308" class="bs">• Confusion Matrix</text>
+  <text x="490" y="325" class="bs">• Acc, Prec, Rec, F1</text>
+  <text x="490" y="342" class="bs">• Cohen's Kappa</text>
+  <text x="490" y="359" class="bs">• Kurva ROC-AUC</text>
+
+  <line x1="664" y1="329" x2="698" y2="329" stroke="#C084FC" stroke-width="2.2" stroke-dasharray="4 3"/>
+  <polygon points="700,329 691,323 691,335" fill="#C084FC"/>
+
+  <rect x="702" y="266" width="174" height="126" rx="11" fill="#3B0764" fill-opacity="0.7" stroke="#C084FC" stroke-width="1.6"/>
+  <text x="716" y="288" class="bt" fill="#F3E8FF">4. Pilih &amp; Aksi</text>
+  <text x="716" y="308" class="bs">• Bandingkan FP vs FN</text>
+  <text x="716" y="325" class="bs">• Pilih model terbaik</text>
+  <text x="716" y="342" class="bs">• Uji 3 profil baru</text>
+  <text x="716" y="359" class="bs">• Strategi retensi!</text>
+
+  <circle cx="456" cy="329" r="5" fill="#FDE047" class="dot-cls"/>
+
+  <text x="28" y="426" class="footer">Tips Asistensi Modul 6: Jangan cuma Run All — pahami arti setiap baris kode &amp; angka outputnya!</text>
+  <text x="876" y="426" text-anchor="end" class="footer">Modul 6 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

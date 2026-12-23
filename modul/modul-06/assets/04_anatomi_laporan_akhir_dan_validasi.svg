@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" role="img" aria-label="Animasi Anatomi 5 Bab Wajib Laporan Akhir Project 1 Sesuai Template PDF">
+  <defs>
+    <linearGradient id="bg64" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .bt { font: 700 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .bs { font: 400 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .pulse-final { animation: pFinal 3s ease-in-out infinite; }
+      @keyframes pFinal {
+        0%, 100% { stroke: #34D399; stroke-width: 1.5; }
+        50% { stroke: #6EE7B7; stroke-width: 3; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="440" rx="16" fill="url(#bg64)"/>
+  <text x="28" y="34" class="title">Anatomi Lengkap Laporan Akhir Project 1 (Sesuai Template Resmi PDF)</text>
+  <text x="28" y="55" class="subtitle">Susun seluruh progres Modul 5 &amp; Modul 6 ke dalam 6 bagian resmi berikut agar siap divalidasi dosen/asisten!</text>
+
+  <!-- BARIS ATAS: 3 BAGIAN -->
+  <rect x="24" y="76" width="274" height="148" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="38" y="88" width="136" height="18" rx="9" fill="#0C4A6E"/>
+  <text x="106" y="100" text-anchor="middle" class="tag" fill="#7DD3FC">HALAMAN DEPAN</text>
+  <text x="38" y="124" class="bt">Cover &amp; Lembar Kontribusi</text>
+  <text x="38" y="144" class="bs">• Judul Project &amp; Nomor Kelompok</text>
+  <text x="38" y="160" class="bs">• Nama &amp; NIM seluruh anggota</text>
+  <text x="38" y="176" class="bs">• Nama Dosen Pengampu</text>
+  <text x="38" y="192" class="bs">• Tabel kontribusi tiap anggota</text>
+  <text x="38" y="212" class="tag" fill="#7DD3FC">Template PDF Hal. 72–73</text>
+
+  <rect x="313" y="76" width="274" height="148" rx="12" fill="#0B1220" stroke="#F59E0B" stroke-width="1.4"/>
+  <rect x="327" y="88" width="130" height="18" rx="9" fill="#451A03"/>
+  <text x="392" y="100" text-anchor="middle" class="tag" fill="#FDE68A">BAB A (MODUL 5)</text>
+  <text x="327" y="124" class="bt">A. Pendahuluan</text>
+  <text x="327" y="144" class="bs">• Latar belakang &amp; fakta masalah</text>
+  <text x="327" y="160" class="bs">• Urgensi dampak bisnis</text>
+  <text x="327" y="176" class="bs">• Solusi analitik yang diusulkan</text>
+  <text x="327" y="192" class="bs">• Tujuan Project (SMART)</text>
+  <text x="327" y="212" class="tag" fill="#FDE68A">Template PDF Hal. 74</text>
+
+  <rect x="602" y="76" width="274" height="148" rx="12" fill="#0B1220" stroke="#C084FC" stroke-width="1.4"/>
+  <rect x="616" y="88" width="144" height="18" rx="9" fill="#3B0764"/>
+  <text x="688" y="100" text-anchor="middle" class="tag" fill="#E9D5FF">BAB B (MODUL 5–6)</text>
+  <text x="616" y="124" class="bt">B. Prosedur Kerja</text>
+  <text x="616" y="144" class="bs">• Sumber &amp; kamus dataset CSV</text>
+  <text x="616" y="160" class="bs">• Tahap EDA &amp; Data Cleaning</text>
+  <text x="616" y="176" class="bs">• Justifikasi Regresi / Klasifikasi</text>
+  <text x="616" y="192" class="bs">• Diagram alur kerja &amp; split data</text>
+  <text x="616" y="212" class="tag" fill="#E9D5FF">Template PDF Hal. 75</text>
+
+  <!-- BARIS BAWAH: 3 BAGIAN -->
+  <rect x="24" y="240" width="274" height="156" rx="12" fill="#0B1220" stroke="#FB7185" stroke-width="1.5"/>
+  <rect x="38" y="252" width="148" height="18" rx="9" fill="#4C0519"/>
+  <text x="112" y="264" text-anchor="middle" class="tag" fill="#FDA4AF">BAB C (INTI MODUL 6)</text>
+  <text x="38" y="288" class="bt">C. Hasil dan Pembahasan</text>
+  <text x="38" y="308" class="bs">• Output model &amp; grafik visual</text>
+  <text x="38" y="324" class="bs">• Metrik evaluasi (R²/RMSE atau</text>
+  <text x="38" y="339" class="bs">  Confusion Matrix/Recall/AUC)</text>
+  <text x="38" y="355" class="bs">• Prediksi minimal 3 data baru</text>
+  <text x="38" y="371" class="bs">• Interpretasi &amp; saran bisnis!</text>
+  <text x="38" y="388" class="tag" fill="#FDA4AF">Bobot penilaian terbesar!</text>
+
+  <rect x="313" y="240" width="274" height="156" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.4"/>
+  <rect x="327" y="252" width="154" height="18" rx="9" fill="#0C4A6E"/>
+  <text x="404" y="264" text-anchor="middle" class="tag" fill="#7DD3FC">BAB D (BUKTI RESPONSI)</text>
+  <text x="327" y="288" class="bt">D. Validasi Dosen / Asisten</text>
+  <text x="327" y="308" class="bs">• Tabel log revisi asistensi:</text>
+  <text x="327" y="324" class="bs">  No | Masukan | Tindak Lanjut</text>
+  <text x="327" y="344" class="bs">• Bukti perbaikan dari Modul 5</text>
+  <text x="327" y="360" class="bs">  hingga finalisasi di Modul 6</text>
+  <text x="327" y="388" class="tag" fill="#7DD3FC">Template PDF Hal. 76</text>
+
+  <rect x="602" y="240" width="274" height="156" rx="12" fill="#064E3B" fill-opacity="0.55" stroke="#34D399" class="pulse-final"/>
+  <rect x="616" y="252" width="144" height="18" rx="9" fill="#065F46"/>
+  <text x="688" y="264" text-anchor="middle" class="tag" fill="#D1FAE5">BAB E (PENUTUP)</text>
+  <text x="616" y="288" class="bt" fill="#D1FAE5">E. Kesimpulan</text>
+  <text x="616" y="308" class="bs">• Menjawab langsung semua</text>
+  <text x="616" y="324" class="bs">  Tujuan di Bab A secara ringkas</text>
+  <text x="616" y="344" class="bs">• Ringkasan performa model</text>
+  <text x="616" y="360" class="bs">• Rekomendasi konkret bisnis</text>
+  <text x="616" y="388" class="tag" fill="#6EE7B7">✓ Siap dikumpulkan &amp; dinilai!</text>
+
+  <text x="28" y="424" class="footer">Pastikan file notebook (.ipynb) sudah dijalankan Run All (0 error) dan dilampirkan bersama dokumen laporan PDF!</text>
+  <text x="876" y="424" text-anchor="end" class="footer">Modul 6 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

@@ -1,0 +1,77 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 440" width="100%" role="img" aria-label="Animasi Checklist 4 Pilar Lolos Asistensi Project 1 Modul 5">
+  <defs>
+    <linearGradient id="bg54" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .bt { font: 700 13.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .bs { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .big { font: 800 20px ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .bar-p { animation: growP 4.5s ease-in-out infinite; }
+      @keyframes growP {
+        0%, 15% { width: 100%; }
+        25% { width: 25%; }
+        60%, 100% { width: 100%; }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="440" rx="16" fill="url(#bg54)"/>
+  <text x="28" y="34" class="title">Checklist 4 Syarat Wajib Lolos Asistensi Offline — Modul 5</text>
+  <text x="28" y="55" class="subtitle">Pastikan keempat komponen ini sudah siap di dokumen laporan sebelum maju ke meja asisten praktikum!</text>
+
+  <!-- 4 KARTU CHECKLIST (2x2 GRID) -->
+  <!-- Card 1 -->
+  <rect x="24" y="76" width="416" height="142" rx="12" fill="#0B1220" stroke="#38BDF8" stroke-width="1.5"/>
+  <rect x="40" y="90" width="96" height="20" rx="10" fill="#0C4A6E"/>
+  <text x="88" y="104" text-anchor="middle" class="tag" fill="#7DD3FC">POIN 1 (25%)</text>
+  <text x="148" y="104" class="bt">Latar Belakang &amp; Urgensi</text>
+  <text x="40" y="132" class="bs">[✓] Menyebut fenomena &amp; masalah nyata (bukan klise)</text>
+  <text x="40" y="152" class="bs">[✓] Didukung fakta/angka awal dari dataset kelompok</text>
+  <text x="40" y="172" class="bs">[✓] Menjelaskan dampak bisnis jika masalah dibiarkan</text>
+  <text x="40" y="198" class="tag" fill="#7DD3FC">Masuk ke: Bab A. Pendahuluan</text>
+
+  <!-- Card 2 -->
+  <rect x="460" y="76" width="416" height="142" rx="12" fill="#0B1220" stroke="#F59E0B" stroke-width="1.5"/>
+  <rect x="476" y="90" width="96" height="20" rx="10" fill="#451A03"/>
+  <text x="524" y="104" text-anchor="middle" class="tag" fill="#FDE68A">POIN 2 (25%)</text>
+  <text x="584" y="104" class="bt">Solusi &amp; Tujuan Project SMART</text>
+  <text x="476" y="132" class="bs">[✓] Solusi analitik menjawab langsung akar masalah</text>
+  <text x="476" y="152" class="bs">[✓] Tujuan spesifik &amp; terukur (ada target metrik/aksi)</text>
+  <text x="476" y="172" class="bs">[✓] Seluruh anggota paham manfaat bagi manajemen</text>
+  <text x="476" y="198" class="tag" fill="#FDE68A">Masuk ke: Bab A. Pendahuluan</text>
+
+  <!-- Card 3 -->
+  <rect x="24" y="232" width="416" height="142" rx="12" fill="#0B1220" stroke="#C084FC" stroke-width="1.5"/>
+  <rect x="40" y="246" width="96" height="20" rx="10" fill="#3B0764"/>
+  <text x="88" y="260" text-anchor="middle" class="tag" fill="#E9D5FF">POIN 3 (30%)</text>
+  <text x="148" y="260" class="bt">Pemilihan Metode &amp; Audit Dataset</text>
+  <text x="40" y="288" class="bs">[✓] Dataset CSV sudah dicek (.shape, .info, .isnull)</text>
+  <text x="40" y="308" class="bs">[✓] Kolom Fitur (X) dan Target (Y) ditentukan jelas</text>
+  <text x="40" y="328" class="bs">[✓] Alasan ilmiah memilih Regresi vs Klasifikasi jelas</text>
+  <text x="40" y="354" class="tag" fill="#E9D5FF">Masuk ke: Bab B. Prosedur Kerja</text>
+
+  <!-- Card 4 -->
+  <rect x="460" y="232" width="416" height="142" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.5"/>
+  <rect x="476" y="246" width="96" height="20" rx="10" fill="#064E3B"/>
+  <text x="524" y="260" text-anchor="middle" class="tag" fill="#6EE7B7">POIN 4 (20%)</text>
+  <text x="584" y="260" class="bt">Kesiapan Tim &amp; Dokumen Laporan</text>
+  <text x="476" y="288" class="bs">[✓] Seluruh anggota kelompok hadir offline di lab</text>
+  <text x="476" y="308" class="bs">[✓] Lembar Kontribusi Kelompok terisi transparan</text>
+  <text x="476" y="328" class="bs">[✓] Tabel Log Validasi siap mencatat revisi asisten</text>
+  <text x="476" y="354" class="tag" fill="#6EE7B7">Masuk ke: Cover, Lembar Kontribusi, &amp; Bab D</text>
+
+  <!-- Footer progress reminder -->
+  <rect x="24" y="388" width="852" height="22" rx="11" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <rect x="24" y="388" width="852" height="22" rx="11" fill="#065F46" fill-opacity="0.55"/>
+  <text x="450" y="403" text-anchor="middle" class="tag" fill="#D1FAE5">SEMUA 4 POIN LENGKAP → ACC MODUL 5 → LANJUT IMPLEMENTASI MODEL DI MODUL 6!</text>
+
+  <text x="28" y="429" class="footer">Gunakan Notebook Audit Dataset &amp; Wizard Interaktif Modul 5 untuk memeriksa kesiapan kelompok sebelum ke lab.</text>
+  <text x="876" y="429" text-anchor="end" class="footer">Modul 5 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

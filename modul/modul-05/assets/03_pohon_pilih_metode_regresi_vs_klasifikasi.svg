@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" role="img" aria-label="Animasi Pohon Keputusan Memilih Metode Project 1: Regresi vs Klasifikasi">
+  <defs>
+    <linearGradient id="bg53" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 18px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .subtitle { font: 400 12.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .bt { font: 700 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .bs { font: 400 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+
+      .dash-move { stroke-dasharray: 7 4; animation: dMove 2s linear infinite; }
+      @keyframes dMove { to { stroke-dashoffset: -22; } }
+    </style>
+  </defs>
+
+  <rect width="900" height="450" rx="16" fill="url(#bg53)"/>
+  <text x="28" y="34" class="title">Pohon Keputusan Memilih Metode Project 1 dalam 30 Detik!</text>
+  <text x="28" y="55" class="subtitle">Cukup lihat TIPE KOLOM TARGET (Y) yang ingin Anda prediksi — jangan sampai salah metode!</text>
+
+  <!-- ROOT QUESTION -->
+  <rect x="260" y="74" width="380" height="60" rx="12" fill="#1E3A8A" stroke="#38BDF8" stroke-width="1.8"/>
+  <text x="450" y="96" text-anchor="middle" class="tag" fill="#7DD3FC">PERTANYAAN KUNCI NOMOR 1</text>
+  <text x="450" y="118" text-anchor="middle" class="bt" style="font-size:14.5px;">Apa Bentuk Target Output (Y) di Dataset Anda?</text>
+
+  <!-- Branches from Root -->
+  <line x1="360" y1="134" x2="230" y2="178" stroke="#34D399" stroke-width="2.6" class="dash-move"/>
+  <line x1="540" y1="134" x2="670" y2="178" stroke="#C084FC" stroke-width="2.6" class="dash-move"/>
+
+  <rect x="172" y="144" width="178" height="22" rx="11" fill="#064E3B" stroke="#34D399" stroke-width="1"/>
+  <text x="261" y="159" text-anchor="middle" class="tag" fill="#D1FAE5">ANGKA KONTINU (Rp / Unit)</text>
+
+  <rect x="550" y="144" width="178" height="22" rx="11" fill="#3B0764" stroke="#C084FC" stroke-width="1"/>
+  <text x="639" y="159" text-anchor="middle" class="tag" fill="#F3E8FF">KATEGORI / LABEL (Ya/Tidak)</text>
+
+  <!-- LEFT TRACK: REGRESI -->
+  <rect x="24" y="180" width="414" height="228" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.6"/>
+  <rect x="40" y="194" width="166" height="20" rx="10" fill="#064E3B"/>
+  <text x="123" y="208" text-anchor="middle" class="tag" fill="#6EE7B7">JALUR A: REGRESI (MODUL 3)</text>
+  <text x="40" y="232" class="bt">Simple / Multiple Linear Regression</text>
+  <text x="40" y="252" class="bs">• 1 fitur X → Simple Linear (Y = a + bX)</text>
+  <text x="40" y="269" class="bs">• &gt;1 fitur X → Multiple Linear + cek OLS (P&gt;|t| &lt; 0,05)</text>
+  <text x="40" y="286" class="bs">• Opsional: bandingkan dengan Ridge / Lasso / Polinomial</text>
+
+  <rect x="40" y="300" width="382" height="44" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="52" y="318" class="tag" fill="#6EE7B7">CONTOH STUDI KASUS BISNIS:</text>
+  <text x="52" y="334" class="bs">Prediksi Gaji, Harga Rumah, Omzet Penjualan, Biaya Iklan</text>
+
+  <rect x="40" y="352" width="382" height="42" rx="8" fill="#064E3B" fill-opacity="0.45" stroke="#34D399" stroke-width="1"/>
+  <text x="52" y="370" class="tag" fill="#A7F3D0">METRIK WAJIB DILAPORKAN:</text>
+  <text x="52" y="385" class="bs">R² (Train vs Test), Adjusted R², MAE, MSE, RMSE, Residual Plot</text>
+
+  <!-- RIGHT TRACK: KLASIFIKASI -->
+  <rect x="462" y="180" width="414" height="228" rx="12" fill="#0B1220" stroke="#C084FC" stroke-width="1.6"/>
+  <rect x="478" y="194" width="186" height="20" rx="10" fill="#3B0764"/>
+  <text x="571" y="208" text-anchor="middle" class="tag" fill="#E9D5FF">JALUR B: KLASIFIKASI (MODUL 4)</text>
+  <text x="478" y="232" class="bt">Decision Tree vs Gaussian Naive Bayes</text>
+  <text x="478" y="252" class="bs">• Decision Tree → aturan transparan (flowchart pohon)</text>
+  <text x="478" y="269" class="bs">• Naive Bayes → cepat &amp; sering unggul di Recall / ROC-AUC</text>
+  <text x="478" y="286" class="bs">• Wajib: bandingkan kedua model pada dataset yang sama!</text>
+
+  <rect x="478" y="300" width="382" height="44" rx="8" fill="#1E293B" stroke="#334155" stroke-width="1"/>
+  <text x="490" y="318" class="tag" fill="#E9D5FF">CONTOH STUDI KASUS BISNIS:</text>
+  <text x="490" y="334" class="bs">Customer Churn, Kredit Macet, Deteksi Fraud, Loyalitas Pelanggan</text>
+
+  <rect x="478" y="352" width="382" height="42" rx="8" fill="#3B0764" fill-opacity="0.45" stroke="#C084FC" stroke-width="1"/>
+  <text x="490" y="370" class="tag" fill="#E9D5FF">METRIK WAJIB DILAPORKAN:</text>
+  <text x="490" y="385" class="bs">Confusion Matrix, Accuracy, Precision, Recall, F1, Kappa, ROC-AUC</text>
+
+  <text x="28" y="432" class="footer">Tips Asisten: Jangan pilih metode karena "ikut-ikutan teman" — sesuaikan dengan tipe Target Y dan tujuan bisnis!</text>
+  <text x="876" y="432" text-anchor="end" class="footer">Modul 5 — Prodi S1 Bisnis Digital TUS</text>
+</svg>
