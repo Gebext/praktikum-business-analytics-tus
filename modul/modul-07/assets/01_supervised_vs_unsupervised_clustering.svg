@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 450" width="100%" role="img" aria-label="Animasi Perbandingan Supervised Learning vs Unsupervised Learning K-Means Clustering">
+  <defs>
+    <linearGradient id="bg71" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <linearGradient id="supGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#1E3A8A" stop-opacity="0.55"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.88"/>
+    </linearGradient>
+    <linearGradient id="unsupGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#064E3B" stop-opacity="0.6"/>
+      <stop offset="100%" stop-color="#0F172A" stop-opacity="0.88"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .h2 { font: 700 15px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .body { font: 400 12px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 700 10.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: 0.4px; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .ring-pulse { animation: ringP 3.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      .ring-pulse2 { animation: ringP 3.6s ease-in-out 1.2s infinite; transform-box: fill-box; transform-origin: center; }
+      .ring-pulse3 { animation: ringP 3.6s ease-in-out 2.4s infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes ringP {
+        0%, 100% { stroke-opacity: 0.35; transform: scale(1); }
+        50% { stroke-opacity: 0.95; transform: scale(1.04); }
+      }
+      .dash-flow { stroke-dasharray: 6 5; animation: df 1.4s linear infinite; }
+      @keyframes df { from { stroke-dashoffset: 22; } to { stroke-dashoffset: 0; } }
+    </style>
+  </defs>
+
+  <rect width="900" height="450" rx="16" fill="url(#bg71)"/>
+
+  <text x="28" y="38" class="title">Supervised (Modul 3–4) vs Unsupervised Clustering (Modul 7)</text>
+  <text x="28" y="59" class="sub">Kunci perbedaannya ada pada SATU hal: apakah dataset punya kolom "Kunci Jawaban" (Target Y) atau TIDAK?</text>
+
+  <!-- LEFT CARD: SUPERVISED -->
+  <rect x="24" y="80" width="412" height="326" rx="14" fill="url(#supGrad)" stroke="#38BDF8" stroke-width="1.6"/>
+  <rect x="40" y="96" width="212" height="24" rx="12" fill="#0C4A6E"/>
+  <text x="146" y="112" text-anchor="middle" class="tag" fill="#7DD3FC">MODUL 3 &amp; 4 — SUPERVISED</text>
+
+  <text x="40" y="144" class="h2">Belajar dengan "Guru &amp; Kunci Jawaban"</text>
+  <text x="40" y="164" class="body">Dataset SUDAH punya kolom Target Y (Gaji / Churn).</text>
+
+  <!-- Mini visual: labeled points -->
+  <rect x="40" y="180" width="380" height="128" rx="10" fill="#0B1220" stroke="#1E3A8A" stroke-width="1"/>
+  <text x="56" y="200" class="tag" fill="#93C5FD">CONTOH DATA BERLABEL (ADA TARGET Y):</text>
+
+  <!-- Table snippet -->
+  <rect x="56" y="210" width="348" height="22" rx="4" fill="#1E293B"/>
+  <text x="70" y="225" class="mono" fill="#E2E8F0">Kontrak</text>
+  <text x="172" y="225" class="mono" fill="#E2E8F0">Tagihan</text>
+  <text x="278" y="225" class="mono" fill="#38BDF8">Target Y (Churn)</text>
+
+  <text x="70" y="248" class="mono" fill="#CBD5E1">Bulanan</text>
+  <text x="172" y="248" class="mono" fill="#CBD5E1">Rp 950rb</text>
+  <rect x="278" y="235" width="96" height="18" rx="9" fill="#881337"/>
+  <text x="326" y="248" text-anchor="middle" class="tag" fill="#FFE4E6">1 (CHURN)</text>
+
+  <text x="70" y="272" class="mono" fill="#CBD5E1">2 Tahun</text>
+  <text x="172" y="272" class="mono" fill="#CBD5E1">Rp 420rb</text>
+  <rect x="278" y="259" width="96" height="18" rx="9" fill="#064E3B"/>
+  <text x="326" y="272" text-anchor="middle" class="tag" fill="#A7F3D0">0 (BERTAHAN)</text>
+
+  <text x="56" y="297" class="body" fill="#93C5FD">Tujuan: Menebak Y baru (Regresi / Klasifikasi)</text>
+
+  <rect x="40" y="320" width="380" height="70" rx="10" fill="#0F172A" fill-opacity="0.75" stroke="#1E3A8A"/>
+  <text x="54" y="340" class="tag" fill="#38BDF8">ANALOGI KEHIDUPAN NYATA:</text>
+  <text x="54" y="359" class="body">Seperti siswa belajar mengerjakan latihan soal yang</text>
+  <text x="54" y="376" class="body">sudah ada kunci jawabannya di halaman belakang buku.</text>
+
+  <!-- VS BADGE -->
+  <circle cx="450" cy="243" r="22" fill="#0F172A" stroke="#F59E0B" stroke-width="2.2"/>
+  <text x="450" y="248" text-anchor="middle" class="h2" fill="#FDE68A">VS</text>
+
+  <!-- RIGHT CARD: UNSUPERVISED -->
+  <rect x="464" y="80" width="412" height="326" rx="14" fill="url(#unsupGrad)" stroke="#34D399" stroke-width="2"/>
+  <rect x="480" y="96" width="236" height="24" rx="12" fill="#064E3B"/>
+  <text x="598" y="112" text-anchor="middle" class="tag" fill="#6EE7B7">MODUL 7 — UNSUPERVISED (K-MEANS)</text>
+
+  <text x="480" y="144" class="h2">Menemukan Pola Sendiri Tanpa Label!</text>
+  <text x="480" y="164" class="body">Hanya ada fitur X (INCOME &amp; SPEND) — TIDAK ada kolom Y.</text>
+
+  <!-- Mini visual: scatter becoming 3 clusters -->
+  <rect x="480" y="180" width="380" height="128" rx="10" fill="#0B1220" stroke="#065F46" stroke-width="1"/>
+  <text x="496" y="199" class="tag" fill="#6EE7B7">KOMPUTER OTOMATIS MEMBENTUK SEGMEN:</text>
+
+  <!-- Cluster 1 (top-left emerald) -->
+  <circle cx="566" cy="236" r="29" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-width="1.6" stroke-dasharray="4 3" class="ring-pulse"/>
+  <circle cx="554" cy="228" r="4" fill="#34D399"/><circle cx="572" cy="224" r="4" fill="#34D399"/>
+  <circle cx="562" cy="242" r="4" fill="#34D399"/><circle cx="578" cy="240" r="4" fill="#34D399"/>
+  <rect x="562" y="232" width="8" height="8" fill="#FDE047" stroke="#0F172A" stroke-width="1"/>
+  <text x="566" y="279" text-anchor="middle" class="tag" fill="#6EE7B7">Royal Spender</text>
+
+  <!-- Cluster 2 (bottom-center amber) -->
+  <circle cx="668" cy="264" r="26" fill="#F59E0B" fill-opacity="0.14" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="4 3" class="ring-pulse2"/>
+  <circle cx="656" cy="259" r="4" fill="#FBBF24"/><circle cx="674" cy="256" r="4" fill="#FBBF24"/>
+  <circle cx="666" cy="272" r="4" fill="#FBBF24"/><circle cx="680" cy="269" r="4" fill="#FBBF24"/>
+  <rect x="664" y="260" width="8" height="8" fill="#FDE047" stroke="#0F172A" stroke-width="1"/>
+  <text x="668" y="301" text-anchor="middle" class="tag" fill="#FDE68A">Hemat / Diskon</text>
+
+  <!-- Cluster 3 (top-right violet) -->
+  <circle cx="776" cy="236" r="28" fill="#A855F7" fill-opacity="0.15" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="4 3" class="ring-pulse3"/>
+  <circle cx="764" cy="230" r="4" fill="#C084FC"/><circle cx="782" cy="225" r="4" fill="#C084FC"/>
+  <circle cx="772" cy="244" r="4" fill="#C084FC"/><circle cx="789" cy="241" r="4" fill="#C084FC"/>
+  <rect x="772" y="232" width="8" height="8" fill="#FDE047" stroke="#0F172A" stroke-width="1"/>
+  <text x="776" y="279" text-anchor="middle" class="tag" fill="#E9D5FF">Sultan Potensial</text>
+
+  <!-- Legend centroid -->
+  <rect x="496" y="290" width="8" height="8" fill="#FDE047"/>
+  <text x="510" y="298" class="body" fill="#94A3B8" font-size="10.5">= Centroid (Pusat)</text>
+
+  <rect x="480" y="320" width="380" height="70" rx="10" fill="#0F172A" fill-opacity="0.75" stroke="#065F46"/>
+  <text x="494" y="340" class="tag" fill="#34D399">ANALOGI SUPERMARKET (MODUL 7 PDF):</text>
+  <text x="494" y="359" class="body">Seperti manajer supermarket mengelompokkan ribuan</text>
+  <text x="494" y="376" class="body">pelanggan jadi "Setia", "Hemat", &amp; "VIP" dari pola belanja!</text>
+
+  <text x="28" y="432" class="footer">Prinsip Emas Clustering: Kemiripan DI DALAM cluster setinggi mungkin, kemiripan ANTAR cluster serendah mungkin!</text>
+  <text x="874" y="432" text-anchor="end" class="footer">Modul 7 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

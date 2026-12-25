@@ -30,6 +30,7 @@ Melalui rangkaian praktikum ini, mahasiswa diharapkan mampu:
 | 04 | **Data Modelling: Classification** | Konsep Klasifikasi, *Decision Tree* (Entropy, Gini, Information Gain) vs *Naive Bayes* (Teorema Bayes), One-Hot Encoding, Confusion Matrix, Precision/Recall/F1/Kappa & ROC-AUC pada *Customer Churn* + Lab Interaktif & 4 Animasi SVG | [`modul-04`](./modul/modul-04/) | ✅ Tersedia |
 | 05 | **Asistensi Project 1 (Tahap 1: Proposal & Metode)** | Alur CRISP-DM, Rumus 4-Pilar Latar Belakang & Urgensi, Tujuan SMART, Pohon Pemilihan Metode (Regresi vs Klasifikasi), Audit Dataset Colab + Wizard Interaktif & 4 Animasi SVG | [`modul-05`](./modul/modul-05/) | ✅ Tersedia |
 | 06 | **Asistensi Project 1 (Tahap 2: Modelling & Finalisasi)** | Blueprint Eksekusi Regresi vs Klasifikasi, Translasi Angka → Insight Bisnis, Diagnosa Overfit/Underfit, Template Laporan Akhir PDF, Notebook End-to-End + Simulasi Q&A & Model Doctor Lab | [`modul-06`](./modul/modul-06/) | ✅ Tersedia |
+| 07 | **Data Modelling: Clustering (*K-Means*)** | Konsep *Unsupervised Learning*, Algoritma *K-Means* (Hitung Manual 6 Pelanggan), *StandardScaler*, *Elbow Method (WCSS)*, *Silhouette Score*, Segmentasi 3 Persona Bisnis (`clustering.csv`) + Sandbox Interaktif & 4 Animasi SVG | [`modul-07`](./modul/modul-07/) | ✅ Tersedia |
 | 10 | **Time Series Forecasting: Exponential Smoothing** | Konsep Forecasting, 4 Pola Time Series (Level, Trend, Seasonality, Noise), SES, Holt, Holt-Winters + Visualisasi Animasi | [`modul-10`](./modul/modul-10/) | ✅ Tersedia |
 
 ---
@@ -52,6 +53,7 @@ praktikum-business-analytics-tus/
 │   ├── dataset_regresi_bersih.csv             # Dataset bersih karyawan hasil Modul 2 untuk Regresi (Modul 3)
 │   ├── data_iklan_iot.csv                     # Dataset studi kasus hitung manual Iklan IoT (Modul 3)
 │   ├── customer_churn.csv                     # Dataset pelanggan telekomunikasi 7.043 baris (Modul 4)
+│   ├── clustering.csv                         # Dataset pendapatan & belanja 303 pelanggan untuk K-Means (Modul 7)
 │   └── data_penjualan.csv                     # Dataset time series bulanan 2018–2023 (Modul 10)
 ├── templates/
 │   ├── template_modul.md                      # Template penyusunan modul baru
@@ -91,6 +93,12 @@ praktikum-business-analytics-tus/
     │   ├── README.md                                        # Modul 6 + Blueprint Regresi/Klasifikasi + Laporan Akhir + 4 SVG
     │   ├── Modul_06_Template_EndToEnd_Project1.ipynb        # Notebook Colab Template End-to-End Project 1 (2 Jalur)
     │   ├── simulasi_interaktif.html                         # Simulasi 10 Q&A Asistensi + Dokter Model & Generator Bab C/E
+    │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
+    ├── modul-07/
+    │   ├── README.md                                        # Modul 7 + Hitung Manual + Elbow/Silhouette + 3 Persona + 4 SVG
+    │   ├── Modul_07_Data_Modelling_Clustering_KMeans.ipynb  # Notebook Colab K-Means Clustering lengkap (clustering.csv)
+    │   ├── clustering.csv                                   # Dataset 303 pelanggan (Annual Income & Annual Spend)
+    │   ├── simulasi_interaktif.html                         # Sandbox K-Means Step-by-Step + Elbow/Silhouette + Prediksi Baru
     │   └── assets/                                          # 4 visualisasi animasi vektor (SVG)
     └── modul-10/
         ├── README.md                                        # Modul 10 + diagram alur Mermaid + animasi SVG

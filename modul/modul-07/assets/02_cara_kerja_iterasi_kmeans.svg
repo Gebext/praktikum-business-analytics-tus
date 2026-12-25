@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 455" width="100%" role="img" aria-label="Animasi 4 Langkah Iteratif Algoritma K-Means dan Rumus Jarak Euclidean">
+  <defs>
+    <linearGradient id="bg72" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <marker id="arr72" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#38BDF8"/>
+    </marker>
+    <marker id="arr72y" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#FBBF24"/>
+    </marker>
+    <style>
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .h2 { font: 700 14px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .body { font: 400 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: 0.4px; }
+      .mono { font: 600 11.5px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .step1 { animation: hi 6s infinite; }
+      .step2 { animation: hi 6s 1.5s infinite; }
+      .step3 { animation: hi 6s 3.0s infinite; }
+      .step4 { animation: hi 6s 4.5s infinite; }
+      @keyframes hi {
+        0%, 22% { stroke-width: 2.4; filter: drop-shadow(0 0 6px rgba(56,189,248,0.45)); }
+        28%, 100% { stroke-width: 1.4; filter: none; }
+      }
+      .c-move { animation: cmove 4.8s ease-in-out infinite; }
+      @keyframes cmove {
+        0%, 20% { transform: translate(0px, 0px); }
+        55%, 85% { transform: translate(20px, -14px); }
+        100% { transform: translate(0px, 0px); }
+      }
+      .dash-run { stroke-dasharray: 6 4; animation: dr 1.2s linear infinite; }
+      @keyframes dr { from { stroke-dashoffset: 20; } to { stroke-dashoffset: 0; } }
+    </style>
+  </defs>
+
+  <rect width="900" height="455" rx="16" fill="url(#bg72)"/>
+
+  <text x="28" y="38" class="title">Cara Kerja Algoritma K-Means: 4 Langkah Berulang Hingga Stabil!</text>
+  <text x="28" y="59" class="sub">Analogi "Menentukan Lokasi K Cabang Minimarket" agar jarak rata-rata seluruh warga ke cabang terdekat seminimal mungkin.</text>
+
+  <!-- STEP 1 -->
+  <rect x="24" y="80" width="196" height="205" rx="12" fill="#0B1220" stroke="#38BDF8" class="step1"/>
+  <rect x="38" y="94" width="96" height="22" rx="11" fill="#0C4A6E"/>
+  <text x="86" y="109" text-anchor="middle" class="tag" fill="#7DD3FC">LANGKAH 1</text>
+  <text x="38" y="138" class="h2">Pilih K Centroid</text>
+  <text x="38" y="156" class="body">Tentukan jumlah cluster</text>
+  <text x="38" y="172" class="body">(mis. K=3), lalu taruh titik</text>
+  <text x="38" y="188" class="body">pusat awal (<tspan fill="#7DD3FC">k-means++</tspan>).</text>
+  <!-- Mini plot -->
+  <rect x="38" y="200" width="168" height="72" rx="8" fill="#1E293B" fill-opacity="0.65"/>
+  <circle cx="62" cy="224" r="3.5" fill="#64748B"/><circle cx="76" cy="242" r="3.5" fill="#64748B"/>
+  <circle cx="94" cy="220" r="3.5" fill="#64748B"/><circle cx="152" cy="224" r="3.5" fill="#64748B"/>
+  <circle cx="168" cy="246" r="3.5" fill="#64748B"/><circle cx="182" cy="228" r="3.5" fill="#64748B"/>
+  <rect x="64" y="232" width="10" height="10" fill="#38BDF8" stroke="#FFF" stroke-width="1"/>
+  <rect x="158" y="232" width="10" height="10" fill="#C084FC" stroke="#FFF" stroke-width="1"/>
+
+  <!-- Arrow 1->2 -->
+  <line x1="220" y1="182" x2="240" y2="182" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr72)"/>
+
+  <!-- STEP 2 -->
+  <rect x="242" y="80" width="196" height="205" rx="12" fill="#0B1220" stroke="#34D399" class="step2"/>
+  <rect x="256" y="94" width="96" height="22" rx="11" fill="#064E3B"/>
+  <text x="304" y="109" text-anchor="middle" class="tag" fill="#6EE7B7">LANGKAH 2</text>
+  <text x="256" y="138" class="h2">Ukur Jarak (d)</text>
+  <text x="256" y="156" class="body">Hitung jarak setiap data ke</text>
+  <text x="256" y="172" class="body">semua centroid dengan</text>
+  <text x="256" y="188" class="body"><tspan fill="#6EE7B7">Rumus Euclidean</tspan>.</text>
+  <!-- Mini plot -->
+  <rect x="256" y="200" width="168" height="72" rx="8" fill="#1E293B" fill-opacity="0.65"/>
+  <line x1="286" y1="237" x2="328" y2="224" stroke="#34D399" stroke-width="1.8" class="dash-run"/>
+  <line x1="382" y1="237" x2="328" y2="224" stroke="#FB7185" stroke-width="1.4" stroke-dasharray="3 3"/>
+  <rect x="281" y="232" width="10" height="10" fill="#38BDF8" stroke="#FFF" stroke-width="1"/>
+  <rect x="377" y="232" width="10" height="10" fill="#C084FC" stroke="#FFF" stroke-width="1"/>
+  <circle cx="328" cy="224" r="5" fill="#FDE047"/>
+  <text x="301" y="220" class="mono" fill="#6EE7B7" font-size="9.5">d1=2.1</text>
+  <text x="348" y="220" class="mono" fill="#FDA4AF" font-size="9.5">d2=6.4</text>
+
+  <!-- Arrow 2->3 -->
+  <line x1="438" y1="182" x2="458" y2="182" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr72)"/>
+
+  <!-- STEP 3 -->
+  <rect x="460" y="80" width="196" height="205" rx="12" fill="#0B1220" stroke="#A855F7" class="step3"/>
+  <rect x="474" y="94" width="96" height="22" rx="11" fill="#3B0764"/>
+  <text x="522" y="109" text-anchor="middle" class="tag" fill="#E9D5FF">LANGKAH 3</text>
+  <text x="474" y="138" class="h2">Kelompokkan Data</text>
+  <text x="474" y="156" class="body">Tiap data otomatis masuk</text>
+  <text x="474" y="172" class="body">ke cluster dengan jarak</text>
+  <text x="474" y="188" class="body"><tspan fill="#E9D5FF">paling dekat (minimum)</tspan>.</text>
+  <!-- Mini plot -->
+  <rect x="474" y="200" width="168" height="72" rx="8" fill="#1E293B" fill-opacity="0.65"/>
+  <ellipse cx="514" cy="236" rx="30" ry="22" fill="#38BDF8" fill-opacity="0.14" stroke="#38BDF8" stroke-width="1.2"/>
+  <ellipse cx="604" cy="236" rx="30" ry="22" fill="#C084FC" fill-opacity="0.14" stroke="#C084FC" stroke-width="1.2"/>
+  <circle cx="498" cy="228" r="3.5" fill="#38BDF8"/><circle cx="510" cy="246" r="3.5" fill="#38BDF8"/><circle cx="528" cy="226" r="3.5" fill="#38BDF8"/>
+  <circle cx="590" cy="226" r="3.5" fill="#C084FC"/><circle cx="606" cy="246" r="3.5" fill="#C084FC"/><circle cx="620" cy="230" r="3.5" fill="#C084FC"/>
+  <rect x="502" y="234" width="9" height="9" fill="#38BDF8" stroke="#FFF" stroke-width="1"/>
+  <rect x="598" y="234" width="9" height="9" fill="#C084FC" stroke="#FFF" stroke-width="1"/>
+
+  <!-- Arrow 3->4 -->
+  <line x1="656" y1="182" x2="676" y2="182" stroke="#38BDF8" stroke-width="2.2" marker-end="url(#arr72)"/>
+
+  <!-- STEP 4 -->
+  <rect x="678" y="80" width="198" height="205" rx="12" fill="#0B1220" stroke="#F59E0B" class="step4"/>
+  <rect x="692" y="94" width="96" height="22" rx="11" fill="#451A03"/>
+  <text x="740" y="109" text-anchor="middle" class="tag" fill="#FDE68A">LANGKAH 4</text>
+  <text x="692" y="138" class="h2">Update Centroid</text>
+  <text x="692" y="156" class="body">Geser pusat cluster ke nilai</text>
+  <text x="692" y="172" class="body"><tspan fill="#FDE68A">rata-rata (mean)</tspan> seluruh</text>
+  <text x="692" y="188" class="body">anggotanya saat ini.</text>
+  <!-- Mini plot with animated moving centroid -->
+  <rect x="692" y="200" width="170" height="72" rx="8" fill="#1E293B" fill-opacity="0.65"/>
+  <circle cx="726" cy="252" r="3.5" fill="#FBBF24"/><circle cx="748" cy="224" r="3.5" fill="#FBBF24"/>
+  <circle cx="776" cy="218" r="3.5" fill="#FBBF24"/><circle cx="792" cy="238" r="3.5" fill="#FBBF24"/>
+  <!-- old ghost centroid -->
+  <rect x="734" y="244" width="9" height="9" fill="none" stroke="#94A3B8" stroke-dasharray="2 2"/>
+  <line x1="742" y1="246" x2="758" y2="234" stroke="#FBBF24" stroke-width="1.5" stroke-dasharray="3 2"/>
+  <g class="c-move">
+    <rect x="734" y="244" width="10" height="10" fill="#FDE047" stroke="#0F172A" stroke-width="1.2"/>
+  </g>
+  <text x="808" y="262" class="mono" fill="#FDE68A" font-size="9.5">Mean!</text>
+
+  <!-- LOOP BACK ARROW (Step 4 -> Step 2) -->
+  <path d="M 776 285 L 776 306 L 340 306 L 340 289" fill="none" stroke="#FBBF24" stroke-width="2" class="dash-run" marker-end="url(#arr72y)"/>
+  <rect x="448" y="295" width="234" height="22" rx="11" fill="#451A03" stroke="#F59E0B" stroke-width="1"/>
+  <text x="565" y="310" text-anchor="middle" class="tag" fill="#FDE68A">ULANGI 2–4 SAMPAI KONVERGEN!</text>
+
+  <!-- BOTTOM FORMULA BOXES -->
+  <rect x="24" y="330" width="420" height="92" rx="12" fill="#0B1220" stroke="#34D399" stroke-width="1.3"/>
+  <text x="40" y="352" class="tag" fill="#6EE7B7">RUMUS 1 — JARAK EUCLIDEAN (PYTHAGORAS 2D/MULTI-D):</text>
+  <text x="40" y="378" class="mono" fill="#F8FAFC" font-size="13">d(Xi, Ck) = √[ (X_inc - C_inc)² + (X_spd - C_spd)² ]</text>
+  <text x="40" y="402" class="body">Semakin kecil nilai <tspan fill="#6EE7B7">d</tspan>, semakin mirip pelanggan dengan pusat cluster itu!</text>
+
+  <rect x="458" y="330" width="418" height="92" rx="12" fill="#0B1220" stroke="#F59E0B" stroke-width="1.3"/>
+  <text x="474" y="352" class="tag" fill="#FDE68A">RUMUS 2 — PEMBARUAN CENTROID (MEAN ANGGOTA):</text>
+  <text x="474" y="378" class="mono" fill="#F8FAFC" font-size="13">Ck_baru = ( Σ X_anggota ) / N_anggota</text>
+  <text x="474" y="402" class="body">Berhenti saat posisi centroid <tspan fill="#FDE68A">tidak bergeser lagi</tspan> (0 data berpindah).</text>
+
+  <text x="28" y="443" class="footer">Catatan: Parameter init='k-means++' di Scikit-Learn memilih centroid awal secara cerdas agar tidak terjebak hasil buruk!</text>
+  <text x="874" y="443" text-anchor="end" class="footer">Modul 7 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

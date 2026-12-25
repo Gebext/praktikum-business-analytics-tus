@@ -1,0 +1,1022 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>K-Means Clustering &amp; Customer Segmentation Lab — Modul 7</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #0b1220;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --green: #10b981;
+      --amber: #f59e0b;
+      --violet: #a855f7;
+      --rose: #fb7185;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: linear-gradient(145deg, #0b1120 0%, #0f172a 55%, #162033 100%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 24px 18px 44px; }
+    header {
+      background: rgba(30, 41, 59, 0.78);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 18px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+    header h1 { margin: 0 0 4px; font-size: 1.4rem; }
+    header p { margin: 0; color: var(--muted); font-size: 0.9rem; }
+    .badge {
+      display: inline-block;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+    }
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .tab-btn:hover { color: var(--text); border-color: var(--accent); }
+    .tab-btn.active {
+      background: linear-gradient(135deg, #0284c7, #10b981);
+      color: #fff;
+      border-color: transparent;
+      box-shadow: 0 4px 14px rgba(16, 185, 129, 0.28);
+    }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 16px;
+    }
+    @media (max-width: 920px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: rgba(30, 41, 59, 0.8);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+    }
+    .card h2 { margin: 0 0 8px; font-size: 1.08rem; }
+    .card p.hint { margin: 0 0 12px; font-size: 0.84rem; color: var(--muted); }
+    canvas {
+      width: 100%;
+      height: auto;
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      display: block;
+    }
+    #kmeansCanvas { cursor: crosshair; }
+    .ctrl-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0;
+      align-items: center;
+    }
+    .btn {
+      background: #1e293b;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      border-radius: 9px;
+      padding: 8px 13px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.15s;
+    }
+    .btn:hover { border-color: var(--accent); background: #26354d; }
+    .btn.primary { background: #0284c7; border-color: #38bdf8; }
+    .btn.primary:hover { background: #0369a1; }
+    .btn.success { background: #059669; border-color: #34d399; }
+    .btn.success:hover { background: #047857; }
+    .btn.warn { background: #b45309; border-color: #f59e0b; }
+    .btn.warn:hover { background: #92400e; }
+    .btn.danger { background: #9f1239; border-color: #fb7185; }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 640px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+    .kpi {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .kpi .lbl { font-size: 0.72rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .kpi .val { font-size: 1.15rem; font-weight: 700; margin-top: 2px; font-family: ui-monospace, Menlo, monospace; }
+    .slider-box {
+      background: var(--panel);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    input[type="range"] { width: 100%; accent-color: #38bdf8; cursor: pointer; }
+    select {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid #475569;
+      font-size: 0.86rem;
+    }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin-top: 10px;
+    }
+    th, td {
+      padding: 7px 8px;
+      border-bottom: 1px solid #26354d;
+      text-align: left;
+    }
+    th { color: var(--muted); font-weight: 600; font-size: 0.76rem; text-transform: uppercase; }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .callout {
+      background: rgba(15, 23, 42, 0.85);
+      border-left: 4px solid var(--accent);
+      border-radius: 8px;
+      padding: 11px 14px;
+      font-size: 0.84rem;
+      margin-top: 12px;
+      color: #e2e8f0;
+    }
+    .callout.warn { border-left-color: var(--rose); background: rgba(76, 5, 25, 0.45); }
+    .callout.good { border-left-color: var(--green); background: rgba(6, 78, 59, 0.42); }
+    .k-pill-row { display: flex; gap: 6px; flex-wrap: wrap; margin: 10px 0 14px; }
+    .k-pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--panel);
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+    .k-pill.active { background: #10b981; color: #052e16; border-color: #6ee7b7; }
+    .persona-box {
+      border-radius: 12px;
+      padding: 16px;
+      border: 1.5px solid var(--green);
+      background: rgba(6, 78, 59, 0.35);
+      margin-top: 10px;
+    }
+    .persona-box h3 { margin: 0 0 6px; font-size: 1.1rem; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 0.8rem;
+      margin-top: 24px;
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div>
+      <span class="badge">MODUL 7 — INTERACTIVE K-MEANS LAB</span>
+      <h1>🧪 K-Means Clustering &amp; Customer Segmentation Lab</h1>
+      <p>Eksperimen langsung pada <strong>303 pelanggan nyata (<code>clustering.csv</code>)</strong> — pahami iterasi centroid, efek <code>StandardScaler</code>, Elbow &amp; Silhouette, hingga prediksi pelanggan baru!</p>
+    </div>
+    <div style="text-align:right;font-size:0.8rem;color:#94a3b8;">
+      Prodi S1 Bisnis Digital<br/>Telkom University Surabaya
+    </div>
+  </header>
+
+  <div class="tabs">
+    <button class="tab-btn active" data-tab="tab-sandbox">1. Sandbox K-Means Step-by-Step</button>
+    <button class="tab-btn" data-tab="tab-elbow">2. Elbow Method &amp; Silhouette (clustering.csv)</button>
+    <button class="tab-btn" data-tab="tab-predict">3. Simulator Prediksi Pelanggan Baru</button>
+  </div>
+
+  <!-- ================= TAB 1: SANDBOX ================= -->
+  <section id="tab-sandbox" class="tab-pane active">
+    <div class="grid-2">
+      <div class="card">
+        <h2>📍 Kanvas Interaktif K-Means (303 Titik Nyata + Klik untuk Tambah Pelanggan!)</h2>
+        <p class="hint">Klik di area grafik untuk menambah pelanggan kustom. Amati bagaimana titik <strong>Centroid (kotak kuning)</strong> bergeser ke rata-rata anggotanya sampai konvergen!</p>
+        <canvas id="kmeansCanvas" width="700" height="440"></canvas>
+
+        <div class="ctrl-row">
+          <button class="btn primary" id="btnInit">🎲 1. Init Centroid (k-means++)</button>
+          <button class="btn" id="btnAssign">📏 2. Assign Jarak</button>
+          <button class="btn warn" id="btnUpdate">📍 3. Update Mean</button>
+          <button class="btn success" id="btnAuto">⚡ Auto-Konvergen</button>
+          <button class="btn danger" id="btnReset">🔄 Reset</button>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi"><div class="lbl">Iterasi</div><div class="val" id="kpiIter">0</div></div>
+          <div class="kpi"><div class="lbl">Status</div><div class="val" id="kpiStatus" style="font-size:0.9rem;color:#7dd3fc;">Siap</div></div>
+          <div class="kpi"><div class="lbl">WCSS (Z)</div><div class="val" id="kpiWcss">—</div></div>
+          <div class="kpi"><div class="lbl">Silhouette</div><div class="val" id="kpiSil" style="color:#6ee7b7;">—</div></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>⚙️ Panel Kontrol Eksperimen</h2>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <span>Jumlah Cluster (K)</span>
+            <span class="mono" style="color:#38bdf8;">K = <span id="kVal">3</span></span>
+          </div>
+          <input type="range" id="kSlider" min="2" max="6" value="3" />
+          <div style="display:flex;justify-content:space-between;font-size:0.74rem;color:#64748b;">
+            <span>2</span><span>3 (Optimal PDF)</span><span>4</span><span>5</span><span>6</span>
+          </div>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head"><span>Eksperimen StandardScaler</span></div>
+          <select id="scaleMode">
+            <option value="scaled">✅ StandardScaler ON (Adil: z = (x - mean)/std)</option>
+            <option value="unscaled_big">⚠️ Tanpa Scaling (Simulasi Income ×100 — Rusak!)</option>
+          </select>
+        </div>
+
+        <div class="slider-box" style="display:flex;justify-content:space-between;align-items:center;">
+          <label for="chkLines" style="font-size:0.84rem;cursor:pointer;">Tampilkan garis jarak ke centroid</label>
+          <input type="checkbox" id="chkLines" checked style="transform:scale(1.2);cursor:pointer;" />
+        </div>
+
+        <div id="scaleAlert" class="callout good">
+          <strong>✅ StandardScaler Aktif:</strong> Sumbu <code>INCOME</code> dan <code>SPEND</code> disetarakan ke Z-score sehingga keduanya seimbang dalam menghitung jarak Euclidean!
+        </div>
+
+        <h2 style="margin-top:14px;">📊 Ringkasan Cluster Saat Ini (Skala Asli)</h2>
+        <table>
+          <thead>
+            <tr>
+              <th>Cluster</th>
+              <th>Jumlah</th>
+              <th>Rata² Income</th>
+              <th>Rata² Spend</th>
+            </tr>
+          </thead>
+          <tbody id="clusterTableBody">
+            <tr><td colspan="4" style="color:#94a3b8;text-align:center;">Klik "Assign" atau "Auto-Konvergen" untuk melihat ringkasan.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 2: ELBOW & SILHOUETTE ================= -->
+  <section id="tab-elbow" class="tab-pane">
+    <div class="card" style="margin-bottom:16px;">
+      <h2>📈 Bukti Ilmiah Memilih K Optimal pada <code>clustering.csv</code> (303 Pelanggan)</h2>
+      <p class="hint">Klik nilai <strong>K</strong> di bawah untuk menyorot titiknya pada kedua grafik sekaligus melihat alasan mengapa Modul 7 PDF memilih <strong>K = 3</strong>!</p>
+      <div class="k-pill-row" id="kPillRow"></div>
+      <div class="grid-2">
+        <div>
+          <h3 style="margin:0 0 8px;font-size:0.95rem;color:#7dd3fc;">1. Elbow Method — WCSS (Inertia)</h3>
+          <canvas id="elbowCanvas" width="540" height="300"></canvas>
+        </div>
+        <div>
+          <h3 style="margin:0 0 8px;font-size:0.95rem;color:#6ee7b7;">2. Silhouette Coefficient (-1 s.d. +1)</h3>
+          <canvas id="silCanvas" width="540" height="300"></canvas>
+        </div>
+      </div>
+      <div id="elbowInsight" class="callout good"></div>
+    </div>
+  </section>
+
+  <!-- ================= TAB 3: PREDICTOR ================= -->
+  <section id="tab-predict" class="tab-pane">
+    <div class="grid-2">
+      <div class="card">
+        <h2>🔮 Simulator Klasifikasi Segmen Pelanggan Baru (K = 3)</h2>
+        <p class="hint">Geser pendapatan dan belanja tahunan pelanggan baru! Sistem otomatis mengubahnya ke <code>StandardScaler</code> Z-score lalu mencari <strong>centroid terdekat</strong>.</p>
+
+        <div class="ctrl-row" style="margin-top:4px;">
+          <button class="btn success" data-preset="210,185">💎 Preset: Rina (Royal Spender)</button>
+          <button class="btn warn" data-preset="220,105">🏷️ Preset: Budi (Hemat)</button>
+          <button class="btn primary" data-preset="360,155">👑 Preset: Surya (Sultan)</button>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <span>Annual Income (Pendapatan Tahunan)</span>
+            <span class="mono" style="color:#38bdf8;" id="pIncVal">315</span>
+          </div>
+          <input type="range" id="pInc" min="126" max="420" value="315" />
+          <div style="font-size:0.76rem;color:#94a3b8;">Z-Score Income = <span class="mono" id="pIncZ">+1.44</span> (Mean = 245,27 | Std = 48,42)</div>
+        </div>
+
+        <div class="slider-box">
+          <div class="slider-head">
+            <span>Annual Spend (Pengeluaran Tahunan)</span>
+            <span class="mono" style="color:#34d399;" id="pSpdVal">155</span>
+          </div>
+          <input type="range" id="pSpd" min="70" max="205" value="155" />
+          <div style="font-size:0.76rem;color:#94a3b8;">Z-Score Spend = <span class="mono" id="pSpdZ">+0.23</span> (Mean = 149,65 | Std = 22,87)</div>
+        </div>
+
+        <h3 style="margin:12px 0 6px;font-size:0.94rem;">📏 Jarak Euclidean (di Ruang Z-Score) ke 3 Centroid:</h3>
+        <table>
+          <thead>
+            <tr><th>Segmen</th><th>Centroid Asli (Inc, Spd)</th><th>Jarak d(Z)</th><th>Status</th></tr>
+          </thead>
+          <tbody id="distTableBody"></tbody>
+        </table>
+
+        <div id="personaBox" class="persona-box"></div>
+      </div>
+
+      <div class="card">
+        <h2>🗺️ Posisi Pelanggan Baru pada Peta 3 Segmen</h2>
+        <p class="hint">Bintang putih-merah menunjukkan posisi pelanggan baru dan garis putus-putus menunjukkan jaraknya ke ketiga centroid nyata.</p>
+        <canvas id="predictCanvas" width="540" height="430"></canvas>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    Modul 7 — Data Modelling: Clustering (K-Means) · Prodi S1 Bisnis Digital, Telkom University Surabaya · 100% Offline Ready
+  </footer>
+</div>
+
+<script>
+// === REAL 303-ROW DATASET FROM clustering.csv ===
+const BASE_POINTS = [[233,150],[250,187],[204,172],[236,178],[354,163],[192,148],[294,153],[263,173],[199,162],[168,174],[239,160],[275,139],[266,171],[211,144],[283,162],[219,158],[340,172],[226,114],[247,171],[239,151],[234,161],[233,179],[226,178],[243,137],[199,178],[302,162],[212,157],[175,123],[417,157],[197,152],[198,168],[177,140],[219,188],[273,152],[213,125],[177,160],[304,170],[232,165],[269,148],[360,151],[308,142],[245,180],[208,148],[264,143],[321,182],[325,172],[235,180],[257,156],[216,115],[234,160],[256,149],[302,151],[231,146],[141,175],[252,172],[201,158],[222,186],[260,185],[182,174],[303,159],[265,130],[309,156],[186,190],[203,132],[211,165],[183,182],[222,143],[234,175],[220,170],[209,163],[258,147],[227,154],[204,202],[261,186],[213,165],[250,161],[245,166],[221,164],[205,184],[240,154],[250,179],[308,170],[318,160],[298,178],[265,122],[264,160],[277,151],[197,156],[214,158],[248,122],[255,175],[207,168],[223,169],[288,159],[160,138],[226,111],[394,157],[233,147],[315,162],[246,173],[244,178],[270,145],[195,179],[240,194],[196,163],[211,115],[234,131],[236,152],[244,162],[254,159],[325,154],[126,173],[313,133],[211,161],[262,155],[215,170],[214,168],[193,162],[204,172],[243,152],[303,122],[271,182],[268,172],[267,167],[199,179],[210,192],[204,143],[277,172],[196,169],[269,121],[201,163],[271,162],[295,162],[235,153],[306,163],[269,163],[178,96],[208,140],[201,126],[263,105],[295,157],[303,181],[209,173],[223,142],[197,116],[245,143],[242,149],[240,171],[226,169],[180,150],[228,138],[149,125],[227,155],[278,152],[220,152],[197,131],[253,179],[192,174],[220,144],[221,163],[240,169],[342,166],[157,182],[175,173],[175,173],[286,108],[229,129],[268,160],[254,147],[203,155],[256,142],[229,168],[284,160],[224,173],[206,132],[167,114],[230,160],[335,158],[177,120],[276,112],[353,132],[225,114],[330,169],[230,165],[243,128],[290,153],[253,144],[266,109],[233,163],[172,158],[305,142],[216,131],[188,113],[282,142],[185,155],[326,140],[231,147],[254,163],[267,99],[248,158],[197,177],[258,141],[270,111],[274,150],[164,145],[255,161],[239,142],[258,157],[188,139],[177,162],[229,150],[260,140],[219,140],[307,146],[249,144],[341,136],[263,97],[330,132],[254,127],[256,150],[407,154],[217,111],[282,174],[288,133],[239,126],[174,125],[281,103],[198,130],[288,159],[309,131],[243,152],[289,124],[289,145],[246,96],[322,109],[299,173],[300,171],[293,170],[304,162],[282,156],[269,112],[249,143],[212,132],[274,88],[184,105],[274,166],[409,150],[246,120],[283,195],[254,146],[298,122],[247,143],[294,106],[299,125],[273,125],[309,147],[259,130],[200,126],[244,154],[231,182],[228,165],[230,160],[282,95],[269,169],[206,108],[212,132],[327,117],[149,126],[286,116],[283,103],[249,144],[234,145],[237,71],[234,156],[275,118],[212,168],[218,105],[261,141],[319,152],[166,125],[315,125],[204,156],[218,134],[223,181],[207,138],[311,120],[204,162],[232,164],[335,143],[205,130],[203,161],[318,140],[225,146],[212,150],[169,144],[187,144],[197,136],[176,90],[241,123],[264,132],[193,141],[131,115],[236,174]];
+const COLORS = ['#10b981', '#f59e0b', '#a855f7', '#38bdf8', '#fb7185', '#eab308'];
+
+// Population mean & std of clustering.csv (exact StandardScaler parameters)
+const MEAN_INC = 245.27392739273927;
+const STD_INC  = 48.42016552988635;
+const MEAN_SPD = 149.64686468646866;
+const STD_SPD  = 22.867306808991944;
+
+// Real precomputed K=1..10 Elbow & Silhouette from clustering.csv (StandardScaler)
+const REAL_EVAL = [
+  { k: 1, wcss: 606.00, sil: null, note: 'Semua 303 pelanggan digabung dalam 1 kelompok besar — tidak ada segmentasi sama sekali.' },
+  { k: 2, wcss: 401.21, sil: 0.3410, note: 'Penurunan WCSS sangat tajam (-204,8), tapi baru memisahkan 2 segmen kasar (belum membedakan Sultan Potensial).' },
+  { k: 3, wcss: 253.56, sil: 0.3674, note: '🏆 OPTIMAL (Sesuai Modul 7 PDF)! Titik siku Elbow paling jelas (-147,7) sekaligus skor Silhouette TERTINGGI (0,3674) — menghasilkan 3 persona yang tajam: Royal Spender, Hemat, & Sultan Potensial!' },
+  { k: 4, wcss: 199.19, sil: 0.3614, note: 'Penurunan WCSS mulai melandai (-54,4) dan Silhouette sedikit turun (0,3614). Cocok hanya jika tim marketing ingin memecah segmen Hemat lebih detail (4 segmen).' },
+  { k: 5, wcss: 155.77, sil: 0.3474, note: 'Penurunan WCSS makin landai (-43,4) & Silhouette turun ke 0,3474 — mulai terjadi pemecahan segmen yang berdekatan.' },
+  { k: 6, wcss: 131.20, sil: 0.3596, note: 'WCSS turun tipis (-24,6). Terlalu banyak segmen sering membuat tim marketing kesulitan menyiapkan kampanye berbeda-beda.' },
+  { k: 7, wcss: 114.66, sil: 0.3488, note: 'Kurva Elbow sudah sangat landai — penambahan cluster tidak lagi memberi pemisahan bisnis yang berarti.' },
+  { k: 8, wcss: 101.44, sil: 0.3608, note: 'Over-segmentation: tiap cluster makin kecil dan sulit ditindaklanjuti secara operasional.' },
+  { k: 9, wcss: 90.31,  sil: 0.3617, note: 'Over-segmentation: terlalu terpecah-pecah untuk 303 pelanggan.' },
+  { k: 10, wcss: 80.10, sil: 0.3600, note: 'Terlalu banyak cluster (rata-rata hanya ~30 orang per cluster).' },
+];
+
+// Real K=3 Centroids (in original & Z-score space)
+const REAL_SEGMENTS = [
+  {
+    name: 'Royal Spender (Loyalis Konsumtif)',
+    short: 'Royal Spender',
+    color: '#10b981',
+    bg: 'rgba(6, 78, 59, 0.42)',
+    incMean: 223.0, spdMean: 166.0,
+    zInc: -0.4600, zSpd: 0.7151,
+    pct: '44,2% (134 org)',
+    action: 'Berikan Program Loyalty Poin, Early Access koleksi terbaru, dan bundling berlangganan agar tetap betah & tidak berpindah ke kompetitor!'
+  },
+  {
+    name: 'Hemat / Sensitif Harga (Pemburu Diskon)',
+    short: 'Hemat / Diskon',
+    color: '#f59e0b',
+    bg: 'rgba(120, 53, 15, 0.38)',
+    incMean: 226.2, spdMean: 124.4,
+    zInc: -0.3939, zSpd: -1.1041,
+    pct: '30,7% (93 org)',
+    action: 'Targetkan dengan Flash Sale, voucher Cashback dengan minimal belanja (untuk menaikkan nilai keranjang/AOV), dan paket hemat.'
+  },
+  {
+    name: 'Sultan Potensial (High-Income Moderate)',
+    short: 'Sultan Potensial',
+    color: '#a855f7',
+    bg: 'rgba(88, 28, 135, 0.42)',
+    incMean: 307.9, spdMean: 151.8,
+    zInc: 1.2934, zSpd: 0.0942,
+    pct: '25,1% (76 org)',
+    action: 'TAMBANG EMAS UPSELLING! Penghasilan sangat tinggi tapi belanjanya masih menengah — tawarkan produk flagship/eksklusif, membership VIP, & layanan concierge personal.'
+  }
+];
+
+// ================= TAB SWITCHING =================
+document.querySelectorAll('.tab-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+    if (btn.dataset.tab === 'tab-elbow') drawElbowAndSil();
+    if (btn.dataset.tab === 'tab-predict') updatePredictor();
+  });
+});
+
+// ================= TAB 1: SANDBOX STATE =================
+let pts = BASE_POINTS.map(p => [p[0], p[1]]);
+let K = 3;
+let scaleMode = 'scaled';
+let centroids = []; // stored in original [inc, spd] coordinates for easy drawing
+let prevCentroids = [];
+let labels = [];
+let iter = 0;
+let converged = false;
+
+const kmCanvas = document.getElementById('kmeansCanvas');
+const kmCtx = kmCanvas.getContext('2d');
+const PAD = { l: 58, r: 22, t: 22, b: 46 };
+const MIN_X = 110, MAX_X = 435, MIN_Y = 60, MAX_Y = 215;
+
+function toCanvasX(inc) {
+  return PAD.l + ((inc - MIN_X) / (MAX_X - MIN_X)) * (kmCanvas.width - PAD.l - PAD.r);
+}
+function toCanvasY(spd) {
+  return kmCanvas.height - PAD.b - ((spd - MIN_Y) / (MAX_Y - MIN_Y)) * (kmCanvas.height - PAD.t - PAD.b);
+}
+function fromCanvasX(cx) {
+  return MIN_X + ((cx - PAD.l) / (kmCanvas.width - PAD.l - PAD.r)) * (MAX_X - MIN_X);
+}
+function fromCanvasY(cy) {
+  return MIN_Y + ((kmCanvas.height - PAD.b - cy) / (kmCanvas.height - PAD.t - PAD.b)) * (MAX_Y - MIN_Y);
+}
+
+function getStats(arr) {
+  const n = arr.length;
+  let mx = 0, my = 0;
+  for (const p of arr) { mx += p[0]; my += p[1]; }
+  mx /= n; my /= n;
+  let vx = 0, vy = 0;
+  for (const p of arr) { vx += (p[0]-mx)**2; vy += (p[1]-my)**2; }
+  return { mx, my, sx: Math.sqrt(vx/n) || 1, sy: Math.sqrt(vy/n) || 1 };
+}
+
+function transformPt(p, st) {
+  if (scaleMode === 'scaled') {
+    return [(p[0] - st.mx) / st.sx, (p[1] - st.my) / st.sy];
+  }
+  // Simulate unscaled dataset where Income is 100x larger (e.g. Rupiah vs Score)
+  return [p[0] * 100, p[1]];
+}
+
+function dist2(a, b) { return (a[0]-b[0])**2 + (a[1]-b[1])**2; }
+function dist(a, b) { return Math.sqrt(dist2(a, b)); }
+
+function initCentroids() {
+  const st = getStats(pts);
+  const tPts = pts.map(p => transformPt(p, st));
+  // k-means++ initialization
+  const chosenIdx = [Math.floor(Math.random() * pts.length)];
+  while (chosenIdx.length < K) {
+    const d2s = tPts.map(tp => Math.min(...chosenIdx.map(ci => dist2(tp, tPts[ci]))));
+    const sum = d2s.reduce((a, b) => a + b, 0);
+    let r = Math.random() * sum;
+    let picked = 0;
+    for (let i = 0; i < d2s.length; i++) {
+      r -= d2s[i];
+      if (r <= 0) { picked = i; break; }
+    }
+    chosenIdx.push(picked);
+  }
+  centroids = chosenIdx.map(i => [pts[i][0], pts[i][1]]);
+  prevCentroids = [];
+  labels = new Array(pts.length).fill(-1);
+  iter = 0;
+  converged = false;
+  setStatus('Centroid Siap', '#7dd3fc');
+  document.getElementById('kpiIter').textContent = '0';
+  document.getElementById('kpiWcss').textContent = '—';
+  document.getElementById('kpiSil').textContent = '—';
+  updateClusterTable();
+  drawSandbox();
+}
+
+function assignStep() {
+  if (centroids.length !== K) initCentroids();
+  const st = getStats(pts);
+  const tPts = pts.map(p => transformPt(p, st));
+  const tCtr = centroids.map(c => transformPt(c, st));
+  let moved = 0;
+  const newLabels = tPts.map((tp, idx) => {
+    let best = 0, bestD = Infinity;
+    for (let c = 0; c < K; c++) {
+      const d = dist2(tp, tCtr[c]);
+      if (d < bestD) { bestD = d; best = c; }
+    }
+    if (best !== labels[idx]) moved++;
+    return best;
+  });
+  labels = newLabels;
+  iter++;
+  converged = (moved === 0 && iter > 1);
+  setStatus(converged ? 'Konvergen! ✓' : `${moved} pindah`, converged ? '#6ee7b7' : '#fde68a');
+  computeMetrics();
+  updateClusterTable();
+  drawSandbox();
+  return moved;
+}
+
+function updateStep() {
+  if (labels.length === 0 || labels[0] === -1) assignStep();
+  prevCentroids = centroids.map(c => [c[0], c[1]]);
+  for (let c = 0; c < K; c++) {
+    let sx = 0, sy = 0, cnt = 0;
+    for (let i = 0; i < pts.length; i++) {
+      if (labels[i] === c) { sx += pts[i][0]; sy += pts[i][1]; cnt++; }
+    }
+    if (cnt > 0) centroids[c] = [sx / cnt, sy / cnt];
+  }
+  computeMetrics();
+  updateClusterTable();
+  drawSandbox();
+}
+
+function autoConverge() {
+  if (centroids.length !== K) initCentroids();
+  let safety = 0;
+  while (safety < 40) {
+    const moved = assignStep();
+    updateStep();
+    safety++;
+    if (moved === 0 && safety > 1) break;
+  }
+  setStatus('Konvergen! ✓', '#6ee7b7');
+}
+
+function computeMetrics() {
+  // Always compute WCSS & Silhouette in true StandardScaler space so comparisons are honest!
+  const st = getStats(pts);
+  const zPts = pts.map(p => [(p[0]-st.mx)/st.sx, (p[1]-st.my)/st.sy]);
+  const zCtr = centroids.map(c => [(c[0]-st.mx)/st.sx, (c[1]-st.my)/st.sy]);
+  let wcss = 0;
+  for (let i = 0; i < zPts.length; i++) {
+    if (labels[i] >= 0) wcss += dist2(zPts[i], zCtr[labels[i]]);
+  }
+  document.getElementById('kpiIter').textContent = String(iter);
+  document.getElementById('kpiWcss').textContent = wcss.toFixed(1);
+
+  // Silhouette score
+  const groups = Array.from({ length: K }, () => []);
+  labels.forEach((l, i) => { if (l >= 0) groups[l].push(i); });
+  const nonEmpty = groups.filter(g => g.length > 0).length;
+  if (nonEmpty < 2) {
+    document.getElementById('kpiSil').textContent = '0.000';
+    return;
+  }
+  let silSum = 0;
+  for (let i = 0; i < zPts.length; i++) {
+    const ci = labels[i];
+    const same = groups[ci];
+    if (same.length <= 1) continue;
+    let a = 0;
+    for (const j of same) if (j !== i) a += dist(zPts[i], zPts[j]);
+    a /= (same.length - 1);
+    let b = Infinity;
+    for (let c = 0; c < K; c++) {
+      if (c === ci || groups[c].length === 0) continue;
+      let dSum = 0;
+      for (const j of groups[c]) dSum += dist(zPts[i], zPts[j]);
+      const avg = dSum / groups[c].length;
+      if (avg < b) b = avg;
+    }
+    silSum += (b - a) / Math.max(a, b);
+  }
+  document.getElementById('kpiSil').textContent = (silSum / zPts.length).toFixed(4);
+}
+
+function setStatus(txt, color) {
+  const el = document.getElementById('kpiStatus');
+  el.textContent = txt;
+  el.style.color = color;
+}
+
+function updateClusterTable() {
+  const tbody = document.getElementById('clusterTableBody');
+  if (labels.length === 0 || labels[0] === -1) {
+    tbody.innerHTML = '<tr><td colspan="4" style="color:#94a3b8;text-align:center;">Klik "Assign Jarak" atau "Auto-Konvergen".</td></tr>';
+    return;
+  }
+  let htmlRows = '';
+  for (let c = 0; c < K; c++) {
+    let sx = 0, sy = 0, cnt = 0;
+    for (let i = 0; i < pts.length; i++) {
+      if (labels[i] === c) { sx += pts[i][0]; sy += pts[i][1]; cnt++; }
+    }
+    const pct = ((cnt / pts.length) * 100).toFixed(1);
+    const mi = cnt ? (sx / cnt).toFixed(1) : '—';
+    const ms = cnt ? (sy / cnt).toFixed(1) : '—';
+    htmlRows += `<tr>
+      <td><span class="dot" style="background:${COLORS[c % COLORS.length]}"></span><strong>Cluster ${c+1}</strong></td>
+      <td class="mono">${cnt} (${pct}%)</td>
+      <td class="mono">${mi}</td>
+      <td class="mono">${ms}</td>
+    </tr>`;
+  }
+  tbody.innerHTML = htmlRows;
+}
+
+function drawSandbox() {
+  const ctx = kmCtx;
+  const W = kmCanvas.width, H = kmCanvas.height;
+  ctx.clearRect(0, 0, W, H);
+
+  // Grid & axes
+  ctx.strokeStyle = '#1e293b';
+  ctx.lineWidth = 1;
+  for (let gx = 150; gx <= 400; gx += 50) {
+    const x = toCanvasX(gx);
+    ctx.beginPath(); ctx.moveTo(x, PAD.t); ctx.lineTo(x, H - PAD.b); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'center';
+    ctx.fillText(String(gx), x, H - PAD.b + 16);
+  }
+  for (let gy = 80; gy <= 200; gy += 20) {
+    const y = toCanvasY(gy);
+    ctx.beginPath(); ctx.moveTo(PAD.l, y); ctx.lineTo(W - PAD.r, y); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '11px ui-monospace, monospace'; ctx.textAlign = 'right';
+    ctx.fillText(String(gy), PAD.l - 8, y + 4);
+  }
+  ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
+  ctx.beginPath(); ctx.moveTo(PAD.l, PAD.t); ctx.lineTo(PAD.l, H - PAD.b); ctx.lineTo(W - PAD.r, H - PAD.b); ctx.stroke();
+
+  // Axis labels
+  ctx.fillStyle = '#94a3b8'; ctx.font = '600 12px -apple-system, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Annual Income (INCOME)', (PAD.l + W - PAD.r) / 2, H - 10);
+  ctx.save(); ctx.translate(16, (PAD.t + H - PAD.b) / 2); ctx.rotate(-Math.PI/2);
+  ctx.fillText('Annual Spend (SPEND)', 0, 0); ctx.restore();
+
+  // Optional distance lines to centroids
+  if (document.getElementById('chkLines').checked && labels.length === pts.length && labels[0] !== -1) {
+    ctx.lineWidth = 0.7;
+    for (let i = 0; i < pts.length; i++) {
+      const c = labels[i];
+      if (c < 0 || !centroids[c]) continue;
+      ctx.strokeStyle = COLORS[c % COLORS.length] + '33';
+      ctx.beginPath();
+      ctx.moveTo(toCanvasX(pts[i][0]), toCanvasY(pts[i][1]));
+      ctx.lineTo(toCanvasX(centroids[c][0]), toCanvasY(centroids[c][1]));
+      ctx.stroke();
+    }
+  }
+
+  // Data points
+  for (let i = 0; i < pts.length; i++) {
+    const x = toCanvasX(pts[i][0]), y = toCanvasY(pts[i][1]);
+    const c = labels[i];
+    ctx.fillStyle = (c >= 0) ? COLORS[c % COLORS.length] : '#64748b';
+    ctx.beginPath(); ctx.arc(x, y, i >= BASE_POINTS.length ? 5.2 : 3.7, 0, Math.PI * 2); ctx.fill();
+    if (i >= BASE_POINTS.length) {
+      ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 1.5; ctx.stroke();
+    }
+  }
+
+  // Previous centroid movement trail
+  for (let c = 0; c < prevCentroids.length; c++) {
+    if (!centroids[c]) continue;
+    ctx.strokeStyle = '#fde047';
+    ctx.lineWidth = 2;
+    ctx.setLineDash([4, 3]);
+    ctx.beginPath();
+    ctx.moveTo(toCanvasX(prevCentroids[c][0]), toCanvasY(prevCentroids[c][1]));
+    ctx.lineTo(toCanvasX(centroids[c][0]), toCanvasY(centroids[c][1]));
+    ctx.stroke();
+    ctx.setLineDash([]);
+  }
+
+  // Current Centroids (yellow squares with cluster label)
+  for (let c = 0; c < centroids.length; c++) {
+    const cx = toCanvasX(centroids[c][0]), cy = toCanvasY(centroids[c][1]);
+    ctx.fillStyle = '#fde047';
+    ctx.strokeStyle = '#0f172a';
+    ctx.lineWidth = 2.2;
+    ctx.fillRect(cx - 8, cy - 8, 16, 16);
+    ctx.strokeRect(cx - 8, cy - 8, 16, 16);
+    ctx.fillStyle = '#0f172a';
+    ctx.font = '700 10px ui-monospace, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText('C' + (c + 1), cx, cy + 3.5);
+  }
+}
+
+// Click canvas to add a new custom customer
+kmCanvas.addEventListener('click', (e) => {
+  const rect = kmCanvas.getBoundingClientRect();
+  const sx = kmCanvas.width / rect.width;
+  const sy = kmCanvas.height / rect.height;
+  const cx = (e.clientX - rect.left) * sx;
+  const cy = (e.clientY - rect.top) * sy;
+  if (cx < PAD.l || cx > kmCanvas.width - PAD.r || cy < PAD.t || cy > kmCanvas.height - PAD.b) return;
+  const inc = Math.round(fromCanvasX(cx));
+  const spd = Math.round(fromCanvasY(cy));
+  pts.push([inc, spd]);
+  labels.push(-1);
+  if (centroids.length === K) assignStep();
+  else drawSandbox();
+});
+
+document.getElementById('kSlider').addEventListener('input', (e) => {
+  K = parseInt(e.target.value, 10);
+  document.getElementById('kVal').textContent = String(K);
+  initCentroids();
+  autoConverge();
+});
+
+document.getElementById('scaleMode').addEventListener('change', (e) => {
+  scaleMode = e.target.value;
+  const alertEl = document.getElementById('scaleAlert');
+  if (scaleMode === 'scaled') {
+    alertEl.className = 'callout good';
+    alertEl.innerHTML = '<strong>✅ StandardScaler Aktif:</strong> Sumbu <code>INCOME</code> dan <code>SPEND</code> disetarakan ke Z-score sehingga keduanya seimbang dalam menghitung jarak Euclidean!';
+  } else {
+    alertEl.className = 'callout warn';
+    alertEl.innerHTML = '<strong>⚠️ BAHAYA Tanpa StandardScaler!</strong> Lihat kanvas: cluster terpotong menjadi <em>irisan vertikal</em>! Karena <code>INCOME</code> 100× lebih besar, K-Means mengabaikan <code>SPEND</code> dan skor Silhouette anjlok!';
+  }
+  initCentroids();
+  autoConverge();
+});
+
+document.getElementById('chkLines').addEventListener('change', drawSandbox);
+document.getElementById('btnInit').addEventListener('click', initCentroids);
+document.getElementById('btnAssign').addEventListener('click', assignStep);
+document.getElementById('btnUpdate').addEventListener('click', updateStep);
+document.getElementById('btnAuto').addEventListener('click', autoConverge);
+document.getElementById('btnReset').addEventListener('click', () => {
+  pts = BASE_POINTS.map(p => [p[0], p[1]]);
+  K = 3;
+  document.getElementById('kSlider').value = '3';
+  document.getElementById('kVal').textContent = '3';
+  scaleMode = 'scaled';
+  document.getElementById('scaleMode').value = 'scaled';
+  document.getElementById('scaleAlert').className = 'callout good';
+  document.getElementById('scaleAlert').innerHTML = '<strong>✅ StandardScaler Aktif:</strong> Sumbu <code>INCOME</code> dan <code>SPEND</code> disetarakan ke Z-score sehingga keduanya seimbang dalam menghitung jarak Euclidean!';
+  initCentroids();
+  autoConverge();
+});
+
+// ================= TAB 2: ELBOW & SILHOUETTE =================
+let selectedK = 3;
+const kPillRow = document.getElementById('kPillRow');
+for (let k = 1; k <= 10; k++) {
+  const b = document.createElement('button');
+  b.className = 'k-pill' + (k === 3 ? ' active' : '');
+  b.textContent = k === 3 ? 'K = 3 ★' : `K = ${k}`;
+  b.addEventListener('click', () => {
+    selectedK = k;
+    document.querySelectorAll('.k-pill').forEach(p => p.classList.remove('active'));
+    b.classList.add('active');
+    drawElbowAndSil();
+  });
+  kPillRow.appendChild(b);
+}
+
+function drawElbowAndSil() {
+  // 1. Elbow Canvas
+  const ec = document.getElementById('elbowCanvas');
+  const ex = ec.getContext('2d');
+  const W = ec.width, H = ec.height;
+  ex.clearRect(0, 0, W, H);
+  const pl = 52, pr = 20, pt = 22, pb = 38;
+  const mx = (k) => pl + ((k - 1) / 9) * (W - pl - pr);
+  const my = (w) => H - pb - (w / 650) * (H - pt - pb);
+
+  ex.strokeStyle = '#1e293b'; ex.lineWidth = 1;
+  for (let v = 0; v <= 600; v += 200) {
+    const y = my(v);
+    ex.beginPath(); ex.moveTo(pl, y); ex.lineTo(W - pr, y); ex.stroke();
+    ex.fillStyle = '#64748b'; ex.font = '11px ui-monospace, monospace'; ex.textAlign = 'right';
+    ex.fillText(String(v), pl - 8, y + 4);
+  }
+  ex.strokeStyle = '#475569'; ex.beginPath(); ex.moveTo(pl, pt); ex.lineTo(pl, H - pb); ex.lineTo(W - pr, H - pb); ex.stroke();
+
+  ex.strokeStyle = '#38bdf8'; ex.lineWidth = 2.6; ex.beginPath();
+  REAL_EVAL.forEach((d, idx) => {
+    const x = mx(d.k), y = my(d.wcss);
+    if (idx === 0) ex.moveTo(x, y); else ex.lineTo(x, y);
+  });
+  ex.stroke();
+
+  REAL_EVAL.forEach(d => {
+    const x = mx(d.k), y = my(d.wcss);
+    const isSel = d.k === selectedK;
+    ex.fillStyle = isSel ? '#fde047' : '#38bdf8';
+    ex.beginPath(); ex.arc(x, y, isSel ? 7 : 4.2, 0, Math.PI * 2); ex.fill();
+    if (isSel) {
+      ex.strokeStyle = '#f59e0b'; ex.lineWidth = 2.2; ex.stroke();
+      ex.fillStyle = '#fef3c7'; ex.font = '700 11px ui-monospace, monospace'; ex.textAlign = 'center';
+      ex.fillText(d.wcss.toFixed(1), x, y - 12);
+    }
+    ex.fillStyle = isSel ? '#fde047' : '#94a3b8';
+    ex.font = '600 11px ui-monospace, monospace'; ex.textAlign = 'center';
+    ex.fillText(String(d.k), x, H - pb + 18);
+  });
+
+  // 2. Silhouette Canvas
+  const sc = document.getElementById('silCanvas');
+  const sx = sc.getContext('2d');
+  sx.clearRect(0, 0, W, H);
+  const silList = REAL_EVAL.filter(d => d.sil !== null);
+  const sy = (v) => H - pb - ((v - 0.30) / 0.09) * (H - pt - pb);
+
+  sx.strokeStyle = '#1e293b'; sx.lineWidth = 1;
+  for (const v of [0.30, 0.33, 0.36, 0.39]) {
+    const y = sy(v);
+    sx.beginPath(); sx.moveTo(pl, y); sx.lineTo(W - pr, y); sx.stroke();
+    sx.fillStyle = '#64748b'; sx.font = '11px ui-monospace, monospace'; sx.textAlign = 'right';
+    sx.fillText(v.toFixed(2), pl - 8, y + 4);
+  }
+  sx.strokeStyle = '#475569'; sx.beginPath(); sx.moveTo(pl, pt); sx.lineTo(pl, H - pb); sx.lineTo(W - pr, H - pb); sx.stroke();
+
+  const bw = 32;
+  const step = (W - pl - pr - 20) / silList.length;
+  silList.forEach((d, idx) => {
+    const x = pl + 16 + idx * step;
+    const y = sy(d.sil);
+    const bh = (H - pb) - y;
+    const isSel = d.k === selectedK;
+    sx.fillStyle = isSel ? '#fde047' : (d.k === 3 ? '#10b981' : '#334155');
+    sx.fillRect(x, y, bw, bh);
+    sx.fillStyle = isSel ? '#fde047' : (d.k === 3 ? '#6ee7b7' : '#94a3b8');
+    sx.font = '600 10px ui-monospace, monospace'; sx.textAlign = 'center';
+    sx.fillText(d.sil.toFixed(3), x + bw/2, y - 6);
+    sx.fillText('K=' + d.k, x + bw/2, H - pb + 18);
+  });
+
+  const item = REAL_EVAL[selectedK - 1];
+  const silTxt = item.sil === null ? 'N/A (butuh K ≥ 2)' : item.sil.toFixed(4);
+  const box = document.getElementById('elbowInsight');
+  box.className = selectedK === 3 ? 'callout good' : 'callout';
+  box.innerHTML = `<strong>K = ${selectedK}</strong> · WCSS = <code>${item.wcss.toFixed(2)}</code> · Silhouette = <code>${silTxt}</code><br/>${item.note}`;
+}
+
+// ================= TAB 3: NEW CUSTOMER PREDICTOR =================
+const pIncEl = document.getElementById('pInc');
+const pSpdEl = document.getElementById('pSpd');
+const pCanvas = document.getElementById('predictCanvas');
+const pCtx = pCanvas.getContext('2d');
+
+document.querySelectorAll('[data-preset]').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const [inc, spd] = btn.dataset.preset.split(',').map(Number);
+    pIncEl.value = inc;
+    pSpdEl.value = spd;
+    updatePredictor();
+  });
+});
+pIncEl.addEventListener('input', updatePredictor);
+pSpdEl.addEventListener('input', updatePredictor);
+
+function updatePredictor() {
+  const inc = Number(pIncEl.value);
+  const spd = Number(pSpdEl.value);
+  const zInc = (inc - MEAN_INC) / STD_INC;
+  const zSpd = (spd - MEAN_SPD) / STD_SPD;
+
+  document.getElementById('pIncVal').textContent = String(inc);
+  document.getElementById('pSpdVal').textContent = String(spd);
+  document.getElementById('pIncZ').textContent = (zInc >= 0 ? '+' : '') + zInc.toFixed(2);
+  document.getElementById('pSpdZ').textContent = (zSpd >= 0 ? '+' : '') + zSpd.toFixed(2);
+
+  const dists = REAL_SEGMENTS.map(seg => Math.hypot(zInc - seg.zInc, zSpd - seg.zSpd));
+  const bestIdx = dists.indexOf(Math.min(...dists));
+  const winner = REAL_SEGMENTS[bestIdx];
+
+  const tbody = document.getElementById('distTableBody');
+  tbody.innerHTML = REAL_SEGMENTS.map((seg, i) => `
+    <tr style="${i === bestIdx ? 'background:rgba(16,185,129,0.16);' : ''}">
+      <td><span class="dot" style="background:${seg.color}"></span><strong>${seg.short}</strong></td>
+      <td class="mono">(${seg.incMean.toFixed(0)}, ${seg.spdMean.toFixed(0)})</td>
+      <td class="mono">${dists[i].toFixed(3)}</td>
+      <td>${i === bestIdx ? '<strong style="color:#6ee7b7;">✓ TERDEKAT!</strong>' : '<span style="color:#64748b;">Lebih jauh</span>'}</td>
+    </tr>
+  `).join('');
+
+  const pBox = document.getElementById('personaBox');
+  pBox.style.borderColor = winner.color;
+  pBox.style.background = winner.bg;
+  pBox.innerHTML = `
+    <h3 style="color:${winner.color};">🎯 Masuk Segmen: ${winner.name}</h3>
+    <div style="font-size:0.84rem;margin-bottom:6px;">Proporsi di dataset: <strong>${winner.pct}</strong> · Jarak Z-Score ke Centroid: <code class="mono">${dists[bestIdx].toFixed(3)}</code></div>
+    <div style="font-size:0.86rem;"><strong>💡 Rekomendasi Aksi Marketing:</strong> ${winner.action}</div>
+  `;
+
+  drawPredictMap(inc, spd, bestIdx);
+}
+
+function drawPredictMap(newInc, newSpd, bestIdx) {
+  const ctx = pCtx;
+  const W = pCanvas.width, H = pCanvas.height;
+  ctx.clearRect(0, 0, W, H);
+  const pl = 52, pr = 18, pt = 20, pb = 42;
+  const fx = (v) => pl + ((v - MIN_X) / (MAX_X - MIN_X)) * (W - pl - pr);
+  const fy = (v) => H - pb - ((v - MIN_Y) / (MAX_Y - MIN_Y)) * (H - pt - pb);
+
+  // Grid
+  ctx.strokeStyle = '#1e293b'; ctx.lineWidth = 1;
+  for (let gx = 150; gx <= 400; gx += 50) {
+    const x = fx(gx); ctx.beginPath(); ctx.moveTo(x, pt); ctx.lineTo(x, H - pb); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '10.5px ui-monospace, monospace'; ctx.textAlign = 'center';
+    ctx.fillText(String(gx), x, H - pb + 16);
+  }
+  for (let gy = 80; gy <= 200; gy += 20) {
+    const y = fy(gy); ctx.beginPath(); ctx.moveTo(pl, y); ctx.lineTo(W - pr, y); ctx.stroke();
+    ctx.fillStyle = '#64748b'; ctx.font = '10.5px ui-monospace, monospace'; ctx.textAlign = 'right';
+    ctx.fillText(String(gy), pl - 7, y + 4);
+  }
+  ctx.strokeStyle = '#475569'; ctx.beginPath(); ctx.moveTo(pl, pt); ctx.lineTo(pl, H - pb); ctx.lineTo(W - pr, H - pb); ctx.stroke();
+  ctx.fillStyle = '#94a3b8'; ctx.font = '600 11.5px -apple-system, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('Annual Income', (pl + W - pr)/2, H - 8);
+
+  // Base 303 points colored by nearest REAL_SEGMENTS centroid
+  for (const [inc, spd] of BASE_POINTS) {
+    const zi = (inc - MEAN_INC) / STD_INC, zs = (spd - MEAN_SPD) / STD_SPD;
+    let b = 0, bd = Infinity;
+    REAL_SEGMENTS.forEach((seg, idx) => {
+      const d = (zi - seg.zInc)**2 + (zs - seg.zSpd)**2;
+      if (d < bd) { bd = d; b = idx; }
+    });
+    ctx.fillStyle = REAL_SEGMENTS[b].color + '88';
+    ctx.beginPath(); ctx.arc(fx(inc), fy(spd), 3.3, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // Dashed lines from new customer to all 3 centroids
+  const nx = fx(newInc), ny = fy(newSpd);
+  REAL_SEGMENTS.forEach((seg, idx) => {
+    const cx = fx(seg.incMean), cy = fy(seg.spdMean);
+    ctx.strokeStyle = idx === bestIdx ? '#fde047' : '#64748b';
+    ctx.lineWidth = idx === bestIdx ? 2.4 : 1.2;
+    ctx.setLineDash(idx === bestIdx ? [6, 4] : [3, 4]);
+    ctx.beginPath(); ctx.moveTo(nx, ny); ctx.lineTo(cx, cy); ctx.stroke();
+    ctx.setLineDash([]);
+
+    // Centroid marker
+    ctx.fillStyle = '#fde047'; ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 2;
+    ctx.fillRect(cx - 7, cy - 7, 14, 14); ctx.strokeRect(cx - 7, cy - 7, 14, 14);
+    ctx.fillStyle = '#f8fafc'; ctx.font = '700 10.5px -apple-system, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(seg.short, cx, cy - 12);
+  });
+
+  // New customer pin
+  ctx.fillStyle = '#ef4444'; ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 2.5;
+  ctx.beginPath(); ctx.arc(nx, ny, 8.5, 0, Math.PI * 2); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#ffffff'; ctx.font = '700 11px -apple-system, sans-serif'; ctx.textAlign = 'center';
+  ctx.fillText('BARU', nx, ny - 13);
+}
+
+// Boot default views
+initCentroids();
+autoConverge();
+drawElbowAndSil();
+updatePredictor();
+</script>
+</body>
+</html>

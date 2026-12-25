@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 465" width="100%" role="img" aria-label="Animasi Hasil Segmentasi 3 Cluster Pelanggan Nyata clustering.csv dan Rekomendasi Strategi Bisnis">
+  <defs>
+    <linearGradient id="bg74" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+    <style>
+      .title { font: 700 20px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .sub { font: 400 13px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .h2 { font: 700 14.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #F8FAFC; }
+      .body { font: 400 11.5px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #CBD5E1; }
+      .tag { font: 700 10px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; letter-spacing: 0.4px; }
+      .mono { font: 600 11px ui-monospace, SFMono-Regular, Menlo, monospace; }
+      .footer { font: 500 11px -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; fill: #94A3B8; }
+      .c-blink { animation: cb 2.8s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+      @keyframes cb {
+        0%, 100% { transform: scale(1); }
+        50% { transform: scale(1.22); }
+      }
+    </style>
+  </defs>
+
+  <rect width="900" height="465" rx="16" fill="url(#bg74)"/>
+
+  <text x="28" y="38" class="title">Hasil Nyata K-Means (K = 3) pada clustering.csv → Aksi Strategi Bisnis!</text>
+  <text x="28" y="59" class="sub">303 pelanggan otomatis terbagi menjadi 3 persona bisnis yang jelas — setiap segmen butuh perlakuan marketing BERBEDA!</text>
+
+  <!-- LEFT: SCATTER MAP (x=24..438, y=78..430) -->
+  <rect x="24" y="78" width="414" height="354" rx="14" fill="#0B1220" stroke="#334155" stroke-width="1.5"/>
+  <text x="42" y="102" class="tag" fill="#94A3B8">PETA SEBARAN 3 CLUSTER (ANNUAL INCOME VS SPEND)</text>
+
+  <!-- Plot axes: x=76..412 (Income 120..420), y=122..374 (Spend 210..65) -->
+  <line x1="76" y1="122" x2="76" y2="374" stroke="#475569" stroke-width="1.4"/>
+  <line x1="76" y1="374" x2="412" y2="374" stroke="#475569" stroke-width="1.4"/>
+  <!-- Mean crosshairs (Income=245 -> x=216, Spend=150 -> y=226) -->
+  <line x1="216" y1="122" x2="216" y2="374" stroke="#334155" stroke-dasharray="4 4"/>
+  <line x1="76" y1="226" x2="412" y2="226" stroke="#334155" stroke-dasharray="4 4"/>
+  <text x="220" y="135" class="mono" fill="#64748B" font-size="9.5">Mean Inc=245</text>
+  <text x="412" y="220" text-anchor="end" class="mono" fill="#64748B" font-size="9.5">Avg=150</text>
+
+  <!-- Cluster 1 Zone: Royal Spender (Income~223 -> x=191, Spend~166 -> y=198) -->
+  <ellipse cx="191" cy="194" rx="66" ry="41" fill="#10B981" fill-opacity="0.14" stroke="#34D399" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <circle cx="145" cy="182" r="4" fill="#34D399"/><circle cx="164" cy="168" r="4" fill="#34D399"/>
+  <circle cx="178" cy="204" r="4" fill="#34D399"/><circle cx="205" cy="172" r="4" fill="#34D399"/>
+  <circle cx="222" cy="190" r="4" fill="#34D399"/><circle cx="195" cy="214" r="4" fill="#34D399"/>
+  <circle cx="158" cy="208" r="4" fill="#34D399"/><circle cx="236" cy="208" r="4" fill="#34D399"/>
+  <rect x="185" y="192" width="12" height="12" fill="#FDE047" stroke="#0F172A" stroke-width="1.5" class="c-blink"/>
+  <text x="136" y="144" class="tag" fill="#6EE7B7">C1: ROYAL SPENDER</text>
+
+  <!-- Cluster 2 Zone: Hemat (Income~226 -> x=195, Spend~124 -> y=271) -->
+  <ellipse cx="195" cy="282" rx="68" ry="50" fill="#F59E0B" fill-opacity="0.14" stroke="#FBBF24" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <circle cx="152" cy="264" r="4" fill="#FBBF24"/><circle cx="174" cy="288" r="4" fill="#FBBF24"/>
+  <circle cx="190" cy="254" r="4" fill="#FBBF24"/><circle cx="212" cy="278" r="4" fill="#FBBF24"/>
+  <circle cx="234" cy="296" r="4" fill="#FBBF24"/><circle cx="165" cy="312" r="4" fill="#FBBF24"/>
+  <circle cx="204" cy="316" r="4" fill="#FBBF24"/><circle cx="242" cy="262" r="4" fill="#FBBF24"/>
+  <rect x="189" y="265" width="12" height="12" fill="#FDE047" stroke="#0F172A" stroke-width="1.5" class="c-blink"/>
+  <text x="148" y="346" class="tag" fill="#FDE68A">C2: HEMAT / SENSITIF HARGA</text>
+
+  <!-- Cluster 3 Zone: Sultan Potensial (Income~308 -> x=286, Spend~152 -> y=222) -->
+  <ellipse cx="302" cy="222" rx="56" ry="42" fill="#A855F7" fill-opacity="0.15" stroke="#C084FC" stroke-width="1.6" stroke-dasharray="5 3"/>
+  <circle cx="268" cy="206" r="4" fill="#C084FC"/><circle cx="288" cy="194" r="4" fill="#C084FC"/>
+  <circle cx="312" cy="212" r="4" fill="#C084FC"/><circle cx="332" cy="202" r="4" fill="#C084FC"/>
+  <circle cx="344" cy="228" r="4" fill="#C084FC"/><circle cx="318" cy="242" r="4" fill="#C084FC"/>
+  <circle cx="282" cy="244" r="4" fill="#C084FC"/><circle cx="338" cy="244" r="4" fill="#C084FC"/>
+  <rect x="280" y="216" width="12" height="12" fill="#FDE047" stroke="#0F172A" stroke-width="1.5" class="c-blink"/>
+  <text x="272" y="172" class="tag" fill="#E9D5FF">C3: SULTAN POTENSIAL</text>
+
+  <!-- Axes Labels -->
+  <text x="244" y="396" text-anchor="middle" class="mono" fill="#94A3B8">Annual Income (126 → 417)</text>
+  <text x="69" y="138" text-anchor="end" class="mono" fill="#64748B">200</text>
+  <text x="69" y="229" text-anchor="end" class="mono" fill="#64748B">150</text>
+  <text x="69" y="368" text-anchor="end" class="mono" fill="#64748B">71</text>
+  <text x="38" y="250" text-anchor="middle" transform="rotate(-90 38 250)" class="mono" fill="#94A3B8">Annual Spend</text>
+  <rect x="92" y="408" width="10" height="10" fill="#FDE047" stroke="#0F172A"/>
+  <text x="108" y="417" class="body" fill="#94A3B8">= Centroid (Pusat Segmen K=3, Silhouette 0,3674)</text>
+
+  <!-- RIGHT: 3 BUSINESS PERSONA CARDS -->
+  <!-- Card 1: Royal Spender -->
+  <rect x="454" y="78" width="422" height="108" rx="12" fill="#064E3B" fill-opacity="0.48" stroke="#34D399" stroke-width="1.6"/>
+  <rect x="468" y="90" width="194" height="20" rx="10" fill="#064E3B"/>
+  <text x="565" y="104" text-anchor="middle" class="tag" fill="#6EE7B7">SEGMEN 1 — ROYAL SPENDER (44,2%)</text>
+  <text x="860" y="104" text-anchor="end" class="mono" fill="#A7F3D0">n = 134 org</text>
+  <text x="468" y="128" class="mono" fill="#ECFDF5">Rata-rata: Income = 223,0 | Spend = 166,0 (Tertinggi!)</text>
+  <text x="468" y="148" class="body">Aksi: Jaga retensi lewat <tspan fill="#6EE7B7">Loyalty Poin, Early Access</tspan>, &amp;</text>
+  <text x="468" y="165" class="body">paket langganan berkala — jangan sampai pindah ke kompetitor!</text>
+
+  <!-- Card 2: Hemat -->
+  <rect x="454" y="200" width="422" height="108" rx="12" fill="#451A03" fill-opacity="0.48" stroke="#F59E0B" stroke-width="1.6"/>
+  <rect x="468" y="212" width="212" height="20" rx="10" fill="#78350F"/>
+  <text x="574" y="226" text-anchor="middle" class="tag" fill="#FDE68A">SEGMEN 2 — HEMAT / DISKON (30,7%)</text>
+  <text x="860" y="226" text-anchor="end" class="mono" fill="#FEF3C7">n = 93 org</text>
+  <text x="468" y="250" class="mono" fill="#FFFBEB">Rata-rata: Income = 226,2 | Spend = 124,4 (Terendah!)</text>
+  <text x="468" y="270" class="body">Aksi: Dorong transaksi via <tspan fill="#FDE68A">Flash Sale, Cashback Min. Belanja</tspan>,</text>
+  <text x="468" y="287" class="body">&amp; paket hemat agar nilai keranjang belanja (AOV) naik.</text>
+
+  <!-- Card 3: Sultan Potensial -->
+  <rect x="454" y="322" width="422" height="110" rx="12" fill="#3B0764" fill-opacity="0.52" stroke="#C084FC" stroke-width="1.6"/>
+  <rect x="468" y="334" width="224" height="20" rx="10" fill="#581C87"/>
+  <text x="580" y="348" text-anchor="middle" class="tag" fill="#E9D5FF">SEGMEN 3 — SULTAN POTENSIAL (25,1%)</text>
+  <text x="860" y="348" text-anchor="end" class="mono" fill="#F3E8FF">n = 76 org</text>
+  <text x="468" y="372" class="mono" fill="#FAF5FF">Rata-rata: Income = 307,9 (Tertinggi!) | Spend = 151,8</text>
+  <text x="468" y="392" class="body">Aksi: <tspan fill="#E9D5FF">Tambang Emas Upselling!</tspan> Tawarkan produk premium,</text>
+  <text x="468" y="409" class="body">membership VIP, &amp; layanan eksklusif untuk gali daya beli besar.</text>
+
+  <text x="28" y="452" class="footer">Ingat: Label "Cluster 0/1/2" belum bermakna sebelum diterjemahkan jadi Persona &amp; Strategi Bisnis!</text>
+  <text x="874" y="452" text-anchor="end" class="footer">Modul 7 — Prodi S1 Bisnis Digital TUS</text>
+</svg>

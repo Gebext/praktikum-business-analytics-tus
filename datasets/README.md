@@ -111,3 +111,14 @@ Dataset pelanggan perusahaan telekomunikasi (`7.043 baris × 20 kolom`, pemisah 
 | `PaymentMethod` | `string` | Metode pembayaran (`Electronic check`, `Mailed check`, `Bank transfer`, `Credit card`) |
 | `MonthlyCharges`, `TotalCharges` | `numeric` | Tagihan bulanan & total (`TotalCharges` memiliki 11 *missing values* yang diimputasi dengan median) |
 | `Churn` | `integer` (`0`/`1`) | Target klasifikasi: `0` = Bertahan (`73,46%`), `1` = Berhenti Berlangganan (`26,54%`) |
+
+---
+
+## 8. `clustering.csv`
+
+Dataset segmentasi pelanggan (`303 baris × 2 kolom`, pemisah koma `,`, 0 *missing values*) yang digunakan pada **Modul 7 — Data Modelling: Clustering (*K-Means*)** (tersedia juga langsung di [`modul/modul-07/clustering.csv`](../modul/modul-07/clustering.csv)). Dataset ini bersifat *unsupervised* (tanpa kolom label target) dan paling optimal dibagi menjadi **$K = 3$ segmen** (*Silhouette Score* `0,3674`): *Royal Spender* (`44,2%`), *Hemat / Sensitif Harga* (`30,7%`), dan *Sultan Potensial* (`25,1%`).
+
+| Kolom | Tipe Data | Deskripsi |
+| :--- | :--- | :--- |
+| `INCOME` | `integer` | Pendapatan tahunan pelanggan (`126` s.d. `417`, rata-rata `245,27`, *std* `48,50`) |
+| `SPEND` | `integer` | Total pengeluaran belanja tahunan pelanggan (`71` s.d. `202`, rata-rata `149,65`, *std* `22,91`) |
